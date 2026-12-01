@@ -226,6 +226,7 @@ public static partial class TranslatedBuildShardEmitter
         var provenRamCounters = options.ProvenRamAccesses ? new ProvenRamAccessCounters() : null;
         IReadOnlySet<uint>? untrustedCallTargets = null;
         IReadOnlySet<uint>? abiUntrustedCallTargets = null;
+        IReadOnlySet<uint>? registerHelperTargets = null;
         if (options.ContextFlushElision != ContextFlushElisionMode.Off ||
             options.NonvolatileReloadElision != ContextFlushElisionMode.Off)
         {
@@ -238,8 +239,12 @@ public static partial class TranslatedBuildShardEmitter
             elisionCounters.UntrustedCallTargets = untrustedCallTargets.Count;
             // Only with the reload pass: without it the flush pass keeps the analysis validated in play.
             if (options.NonvolatileReloadElision != ContextFlushElisionMode.Off)
+            {
                 abiUntrustedCallTargets = ContextFlushElision.FindUntrustedCallTargets(
                     sources, winners, includeIndirectCallers: false);
+                registerHelperTargets = ContextFlushElision.FindRegisterHelperTargets(sources);
+                elisionCounters.RegisterHelperTargets = registerHelperTargets.Count;
+            }
         }
         var baseCommonShards = WriteFunctionShards(
             outputRoot, "base_common", portableCommonBase, options.BaseShardCount, baseTraits,
@@ -247,7 +252,8 @@ public static partial class TranslatedBuildShardEmitter
             frozenBoundaries: baseCommonBoundaries?.Table,
             elision: options.ContextFlushElision, elisionCounters: elisionCounters,
             untrustedCallTargets: untrustedCallTargets, provenRamCounters: provenRamCounters,
-            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets);
+            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets,
+            registerHelperTargets: registerHelperTargets);
         shards.AddRange(baseCommonShards);
         shards.AddRange(WriteFunctionShards(
             outputRoot, "base_portable_sensitive", portableSensitiveBase,
@@ -255,20 +261,23 @@ public static partial class TranslatedBuildShardEmitter
             "base profile", weightedSequential: false,
             elision: options.ContextFlushElision, elisionCounters: elisionCounters,
             untrustedCallTargets: untrustedCallTargets, provenRamCounters: provenRamCounters,
-            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets));
+            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets,
+            registerHelperTargets: registerHelperTargets));
         shards.AddRange(WriteFunctionShards(
             outputRoot, "retro_portable_sensitive", portableSensitiveBase,
             Math.Min(24, Math.Max(1, portableSensitiveBase.Length)), rrTraits,
             "Retro Rewind profile", weightedSequential: false,
             elision: options.ContextFlushElision, elisionCounters: elisionCounters,
             untrustedCallTargets: untrustedCallTargets, provenRamCounters: provenRamCounters,
-            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets));
+            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets,
+            registerHelperTargets: registerHelperTargets));
         shards.AddRange(WriteFunctionShards(
             outputRoot, "retro_mod", modRecords, options.ModShardCount, rrTraits,
             "Retro Rewind mod", weightedSequential: false,
             elision: options.ContextFlushElision, elisionCounters: elisionCounters,
             untrustedCallTargets: untrustedCallTargets, provenRamCounters: provenRamCounters,
-            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets));
+            reloadElision: options.NonvolatileReloadElision, abiUntrustedCallTargets: abiUntrustedCallTargets,
+            registerHelperTargets: registerHelperTargets));
 
         var baseRegistration = WriteRegistrationShards(
             outputRoot, "base", activeBase, baseTraits, options.RegistrationShardCount).ToList();
@@ -633,7 +642,8 @@ public static partial class TranslatedBuildShardEmitter
         IReadOnlySet<uint>? untrustedCallTargets = null,
         ProvenRamAccessCounters? provenRamCounters = null,
         ContextFlushElisionMode reloadElision = ContextFlushElisionMode.Off,
-        IReadOnlySet<uint>? abiUntrustedCallTargets = null)
+        IReadOnlySet<uint>? abiUntrustedCallTargets = null,
+        IReadOnlySet<uint>? registerHelperTargets = null)
     {
         if (functions.Count == 0) return Array.Empty<ShardInfo>();
         var shardCount = Math.Min(requestedShardCount, functions.Count);
@@ -701,7 +711,8 @@ public static partial class TranslatedBuildShardEmitter
                 if (provenRamCounters is not null)
                     functionSource = ContextFlushElision.LowerProvenRamAccesses(functionSource, provenRamCounters);
                 functionSource = ContextFlushElision.Apply(
-                    functionSource, elision, elisionCounters, untrustedCallTargets, reloadElision, abiUntrustedCallTargets);
+                    functionSource, elision, elisionCounters, untrustedCallTargets, reloadElision, abiUntrustedCallTargets,
+                    registerHelperTargets);
                 // Diagnostics only; the named file no longer exists on disk (sources live in the
                 // bundle), so only the bare file name is kept, not the emitting machine's path.
                 source.Append($"#line 1 \"{Escape(Path.GetFileName(function.SourcePath))}\"{Environment.NewLine}");

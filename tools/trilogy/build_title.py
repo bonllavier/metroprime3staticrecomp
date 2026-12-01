@@ -86,6 +86,17 @@ def configure(title: str, work: Path, qa: bool) -> None:
     run(work, *[part.replace(chr(92), "/") if part.startswith("-D") else part for part in command])
 
 
+def cpu_passes(title: str) -> list[str]:
+    """The translator's CPU passes of build_prime_runtime.sh/.ps1 (recomp/docs/rendimiento_cpu_pendiente.md,
+    C1 and C4), with the same MP3_* overrides (off|elide|verify, on|off). Only Trilogy's Metroid Prime 3:
+    the menu is light and keeps the plain shards (user's decision, 28/11/2026)."""
+    if title != "R3ME01_MP3":
+        return []
+    return ["--ctx-flush-elision", os.environ.get("MP3_CTX_FLUSH_ELISION", "elide"),
+            "--proven-ram-accesses", os.environ.get("MP3_PROVEN_RAM_ACCESSES", "on"),
+            "--nonvolatile-reload-elision", os.environ.get("MP3_NONVOLATILE_RELOAD_ELISION", "elide")]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("title", choices=("R3ME01_MP3", "R3ME01_FE"))
@@ -179,6 +190,7 @@ def main() -> None:
             "--base-metadata", f"recomp/generated/{title}_conservative/runtime_hooks/base_translation_output.json",
             "--base-functions-dir", f"recomp/generated/{title}_conservative",
             "--native-source-dir", "recomp/third_party/WiiCompiled/runtime/src",
+            *cpu_passes(title),
             "--out", f"recomp/generated/{title}_conservative/build_shards")
         print("shards done", flush=True)
     if start <= 4:

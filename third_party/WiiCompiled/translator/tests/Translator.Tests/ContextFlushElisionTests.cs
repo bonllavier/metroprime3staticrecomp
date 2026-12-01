@@ -428,8 +428,53 @@ public sealed class ContextFlushElisionTests
     }
 
     private static string[] ApplyReloads(string source, ContextFlushElisionMode reloadMode = ContextFlushElisionMode.Elide,
-        IReadOnlySet<uint>? untrusted = null) =>
-        ContextFlushElision.Apply(source, ContextFlushElisionMode.Off, null, untrusted, reloadMode).Split('\n');
+        IReadOnlySet<uint>? untrusted = null, IReadOnlySet<uint>? helpers = null) =>
+        ContextFlushElision.Apply(source, ContextFlushElisionMode.Off, null, untrusted, reloadMode, null, helpers).Split('\n');
+
+    [Fact]
+    public void RegisterRestoreHelpersAreFoundFromTheirText()
+    {
+        const string restore = "extern \"C\" void func_80401000(CpuContext* MKW_RESTRICT ctx)\n{\n" +
+            "    r30 = MemoryInline::FlatRead32((r11 + -8));\n    r31 = MemoryInline::FlatRead32((r11 + -4));\n}\n" +
+            "// RECOMP_GUEST_ABI gpr_read=0x00000800 gpr_write=0xC0000000 gpr_return=0x00000000\n";
+        const string save = "extern \"C\" void func_80400F00(CpuContext* MKW_RESTRICT ctx)\n{\n" +
+            "    MemoryInline::FlatWrite32((r11 + -4), r31);\n}\n" +
+            "// RECOMP_GUEST_ABI gpr_read=0x80000800 gpr_write=0x00000000 gpr_return=0x00000000\n";
+        // Loads r31 through r11 like a helper, but also reads r1: ordinary code.
+        const string ordinary = "extern \"C\" void func_80402000(CpuContext* MKW_RESTRICT ctx)\n{\n" +
+            "    r31 = MemoryInline::FlatRead32((r11 + -4));\n}\n" +
+            "// RECOMP_GUEST_ABI gpr_read=0x00000802 gpr_write=0x80000000 gpr_return=0x00000000\n";
+        var helpers = ContextFlushElision.FindRegisterHelperTargets(
+            new (uint, string, IEnumerable<uint>)[]
+            {
+                (0x80401000u, restore, Array.Empty<uint>()),
+                (0x80400F00u, save, Array.Empty<uint>()),
+                (0x80402000u, ordinary, Array.Empty<uint>()),
+            });
+
+        Assert.Equal(new HashSet<uint> { 0x80401000u }, helpers);
+    }
+
+    [Fact]
+    public void ReloadAfterAnotherTitlesRestoreHelperIsKept()
+    {
+        string Calling(uint target) => Function(
+            "loc_80001000:",
+            "{",
+            $"    InvokeDirectCpu<0x{target:X8}u>(ctx);",
+            "    r31 = ctx->gpr[31];",
+            "    return;",
+            "}");
+        var helpers = new HashSet<uint> { 0x80401000u };
+        var afterHelper = ApplyReloads(Calling(0x80401000u), helpers: helpers);
+        var afterOrdinary = ApplyReloads(Calling(0x80002000u), helpers: helpers);
+        // With the title's own set, RM3E01's fixed range no longer applies.
+        var afterRm3Range = ApplyReloads(Calling(0x80305A60u), helpers: helpers);
+
+        Assert.Contains("    r31 = ctx->gpr[31];", afterHelper);
+        Assert.DoesNotContain("    r31 = ctx->gpr[31];", afterOrdinary);
+        Assert.DoesNotContain("    r31 = ctx->gpr[31];", afterRm3Range);
+    }
 
     [Fact]
     public void NonvolatileReloadAfterDirectCallIsRemovedVolatileOneKept()

@@ -456,6 +456,31 @@ README y CHANGELOG públicos distinguen ya los dos modos:
 | 120 nativos | el juego calcula y dibuja 120 imágenes reales a la velocidad de la consola | CPU (el doble de trabajo del juego) y el doble de imágenes que dibujar | apagados |
 | Interpolado | la lógica sigue a 59,94 y se intercalan imágenes al presentar | GPU (cada imagen intercalada), algo más de latencia | disponibles |
 
+## 120 nativos: destellos de la sala de tiro que duran el doble (29 de noviembre de 2026)
+
+**Síntoma (usuario, 29/11/2026).** En la primera sala, los blancos de práctica caen y dejan destellos que tardan "un par de segundos" en irse a 120 nativos; a 60 desaparecen casi al momento. Los FPS de esa sala bajan a 70-90.
+
+**Medida.** Sonda `[rate-probe]` con 193 funciones del sistema de partículas (`0x80355000`-`0x80365000`, etiqueta `particles`) y `CAnimData::AdvanceParticles`. Dos sesiones del usuario en la sala de tiro: `/mnt/mp3port/builds/qa/manual/tiro_120_1129_191332` y `tiro_60_1129_192128` (91 ventanas de 5 s cada una; comparación en `/mnt/mp3port/analysis/tiro/compare.txt`, script `agg.py`). A 120 se actualizaban unos 6.240 generadores por segundo frente a 1.330 a 60 (4,7 veces), es decir, más del doble de sistemas vivos a la vez: de ahí también parte del bajón.
+
+**Causa (RM3E01, `CElementGen::InternalUpdate` = `fn_80359390`, mismo esquema que en Prime 1).** El generador avanza en fotogramas fijos de 1/60 s (`lbl_805851A8+0x10`). En cada fotograma llama a `UpdateChildParticleSystems` (`fn_8035B418`) con 1/60. Después, si su tiempo (`+0x90`) no coincide con el del último fotograma (`+0x88` × 1/60), da a los hijos (chispas, estelas, electricidad) el tiempo sobrante, `dt − fotogramas/60`; si coincide, iguala su tiempo al del fotograma y no les da nada. Con dt = 1/120:
+
+- primera llamada: un fotograma, hijos +1/60; sobrante 1/120 − 1/60 → hijos −1/120;
+- segunda llamada: ningún fotograma, los tiempos coinciden → hijos 0.
+
+Los hijos avanzan 1/120 cada 2/120 s, a la mitad de velocidad, y viven el doble. A 60 el sobrante es siempre 0 y las dos ramas dan lo mismo. La sonda lo confirma: `fn_8035B418` recibe f1 = 0,016667 en todas las llamadas positivas a 120 (las negativas no entran en la media) y se llama una vez por llamada a `fn_803591BC`/`fn_80359390`.
+
+**Corrección (`tools/prepare_prime_runtime_hooks.py`, `0x80359390`).** En la rama que iguala los tiempos (`loc_8035973C`), con `VI_HLE_NativeRateFactor() != 1` y un sobrante de al menos `lbl_805851A8+0x20` (1/60000), salta a la otra rama (`loc_8035974C`), que da el sobrante a los hijos y guarda la misma escala 1,0 (el tiempo ya está igualado). A 120 los hijos reciben entonces +1/60 − 1/120 + 1/120 = 1/60 cada dos llamadas, como el padre. A 60 no se ejecuta: el código del juego queda igual que el original. Validado por el usuario en la sala de tiro (sesión `tiro_120_fix_1130_193046`, 30/11/2026): los destellos desaparecen casi al momento, como a 60.
+
+## 120 nativos: blancos de la sala de tiro que se quedan flotando (30 de noviembre de 2026)
+
+**Síntoma (usuario, 30/11/2026).** A veces un blanco derribado sale volando y se queda quieto en el aire; solo vuelve a moverse si se le dispara otra vez o cuando empieza a desaparecer. A 60 no pasa. Capturas F7 en `/mnt/mp3port/builds/qa/manual/profile/UserData/Logs/captures/capture_20261130_1939*` (sesión `tiro_120_fix_1130_193046`).
+
+**Causa (RM3E01, leída con Ghidra sobre el `main.dol` original y en `decomp/build/RM3E01_00/asm`).** Los blancos son `CScriptDebris` (vtable `0x805959D8`). La gravedad es una fuerza constante (`+0x190..0x198` = (0, 0, −peso × propiedad `+0x80`)), así que `CPhysicsActor::WillMove` (`fn_801385F4`) no los para. Lo que los para es su `Think` (`fn_80205B50`): mientras el bit "movible" (`+0x15C` bit 7) está puesto, guarda la rapidez de cada paso en un historial de **8 muestras** (`+0x2B4` cuenta, `+0x2B8` valores). Si la media (`fn_8020670C` → `fn_80206764`) baja de la propiedad `+0x84`, llama a `fn_80207870`, que borra ese bit. `CGameCollision::Move` (`fn_800A2868`) deja entonces de mover el objeto hasta que algo lo reactiva, como un disparo. Las 8 muestras abarcan 8/60 s en consola y 8/120 s a 120 nativos. En lo alto de un vuelo la rapidez pasa cerca de cero; con la mitad de ventana la media baja del límite y el blanco "descansa" en el aire.
+
+**Corrección (`tools/prepare_prime_runtime_hooks.py`, `0x80205B50`).** Con `VI_HLE_NativeRateFactor() != 1`, el bloque del historial (`loc_80206478`) solo se ejecuta en los pasos pares de la vida del objeto (`round(+0x2D8 / lbl_8068258C)`). Las 8 muestras vuelven a estar separadas 1/60 s y a cubrir 8/60 s, como en consola. A 60 no cambia nada. Validado por el usuario en la sala de tiro (sesión `tiro_flotan_1130_210246`, 30/11/2026): ningún blanco se quedó flotando.
+
+**Trilogy (R3ME01 MP3) y publicación.** Las dos correcciones llegan al MP3 de Trilogy por la reescritura de `make_title_tree.py`: `0x80359390` → `0x803571E8`, `0x80205B50` → `0x80202660`, `lbl_8068258C` → `0x806746A4`, con las etiquetas internas trasladadas y las instrucciones esperadas iguales en el DOL de Trilogy. Entran en la v0.1.9.
+
 ## 120 nativos sin interpolación: evaluación y prueba privada (14 de noviembre de 2026)
 
 Pregunta del usuario: ya que el paso de lógica se puede cambiar (lo hace la versión PAL), ¿conviene desbloquear 120 FPS reales, con la versión PAL como referencia?

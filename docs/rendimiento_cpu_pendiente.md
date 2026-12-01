@@ -517,3 +517,26 @@ Tres partidas a mano con `play_variant.sh` en `RM3E01_00_runtime_linux_ctxverify
 - **Bajones aislados en otras escenas** (una ventana de ~55 FPS, p95 20-25 ms, ~25 imágenes): 18:18 ventanas 84, 145 y 259. Probablemente cargas de sala. El usuario no los notó.
 - **Funcionalidad:** el build final se jugó ~2 h en total sin cierres ni errores, con `full_stalls=0` en el hilo GX y ~2-3 bloques por publicación en las tandas.
 
+### 28/11/2026: pasadas del traductor en el Metroid Prime 3 de Trilogy (decisión del usuario)
+
+- **Qué ya tenía Trilogy en la 0.1.8:** las partes del runtime, porque los dos títulos se compilan con el mismo runtime y `MKW_GAME_PROFILE_RM3E01_00`. Son las tandas del FIFO (C2), la escritura en línea en la tubería de GX (C3) y la unión de los tramos de SSAO. No tenía las pasadas del traductor (C1 y C4): `build_title.py` llamaba a `emit-build-shards` sin opciones.
+- **Ahora:** `tools/trilogy/build_title.py` (`cpu_passes`) las pasa solo a `R3ME01_MP3`, con las mismas variables `MP3_CTX_FLUSH_ELISION`, `MP3_PROVEN_RAM_ACCESSES` y `MP3_NONVOLATILE_RELOAD_ELISION` (por defecto `elide`/`on`/`elide`). El menú (`R3ME01_FE`) se queda sin ellas: es ligero y no merece el riesgo.
+- **Problema encontrado antes de activarlo:** C4 excluía las funciones `_restgpr` (que cambian r14-r31 a propósito) con el rango fijo de RM3E01, 0x803059E4-0x80305B14. En el MP3 de Trilogy esas funciones están en 0x803039C4-0x803039F8, así que se habrían quitado las recargas justo después de restaurar los registros.
+  - Ahora `ContextFlushElision.FindRegisterHelperTargets` las detecta por su contrato: `RECOMP_GUEST_ABI gpr_read=0x00000800` (solo lee r11) y escribe alguno de r14-r31.
+  - Encuentra exactamente 14 en cada título. Una búsqueda por texto (cargas de r14-r31 relativas a r11) daba 2.021 en RM3E01 y se descartó.
+  - Sin el conjunto detectado, se sigue usando el rango antiguo.
+- **Corruption no cambia:** emitido sobre una copia de `build_shards`, el resultado es byte a byte igual al de la 0.1.8 (solo cambia la ruta en `shards.cmake`): 377.392 de 384.688 recargas eliminadas, 14 funciones detectadas. No hace falta recompilar Corruption en ninguna plataforma.
+- **MP3 de Trilogy:** quedan 47.241 recargas de r14-r31 en los shards, frente a 330.848 en el código traducido original. Las recargas después de 0x803039E0/0x803039F0 se conservan.
+- **Pruebas:** 722/722 del traductor (dos nuevas: detección por contrato, y la recarga después del `_restgpr` de otro título).
+- **Sin probar en juego:** no hay imagen de Trilogy en Linux.
+  - Validación recomendada en Windows: compilar con `MP3_CTX_FLUSH_ELISION=verify` y `MP3_NONVOLATILE_RELOAD_ELISION=verify`, jugar el MP3 de Trilogy por zonas variadas y comprobar que no aparece `[ctx-flush-check]` en el log.
+  - Después, compilar con los valores por defecto.
+- **Primera prueba en Linux (28/11, imagen de Trilogy USA del usuario):**
+  - Build de prueba: MP3 con `verify` y QA, menú con QA. Instalado en `RM3E01_00_runtime_linux` con `install_title_exes.py`.
+  - Prueba sin intervención con `menu_to_mp3.inputs.txt` sobre un perfil desechable (`/mnt/mp3port/backups/run_trilogy_verify.sh`). El menú pasa a MP3 a los 47 s y MP3 sigue 5 min.
+  - Resultado: `Corruption_3 PC 0.1.8 (test build)`, `id=R3ME01 readonly=1`, **0 `[ctx-flush-check]`**, sin errores, `full_stalls=0`.
+  - Los FPS (con `native_120fps` del perfil) bajan a 21-75 solo mientras se generan los ~16.800 shaders de fondo, y luego van estables a ~120.
+  - Cobertura corta: la repetición se queda sin entradas en el front end de MP3. Falta una partida a mano con el build de verificación.
+- **Partida a mano del usuario con el build de verificación (29/11, Linux, 120 nativos):** unos 15 min de MP3 de Trilogy, 500 entradas RSO, incluida la sala de prácticas de tiro. **0 `[ctx-flush-check]`**, sin errores, `full_stalls=0`. Media 108 imágenes/s; en la sala de prácticas, 76-112 durante ~5 min (build de verificación, más pesado). Para medir esa bajada sin el coste de la verificación queda instalado un MP3 QA con las pasadas en `elide` (188 MB).
+  - Ojo al lanzar pruebas: el lanzador abre el menú y termina. Hay que vigilar `^[^ ]*Corruption_3 (PC|Trilogy (Menu|MP3)) --`, anclado para que `pgrep`/`pkill -f` no encuentren el propio shell.
+

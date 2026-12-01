@@ -42,6 +42,7 @@ public sealed class ContextFlushElisionCounters
     public long ReloadsElided => Interlocked.Read(ref _reloadsElided);
     /// <summary>Call targets after which every pair is forgotten (see <see cref="ContextFlushElision.FindUntrustedCallTargets"/>).</summary>
     public int UntrustedCallTargets { get; set; }
+    public int RegisterHelperTargets { get; set; }
 
     public IReadOnlyDictionary<string, long> SkipReasons
     {
@@ -204,11 +205,33 @@ public static partial class ContextFlushElision
         return untrusted;
     }
 
+    /// <summary>
+    /// The register restore helpers of a title (<c>_restgpr_N</c> and their entry labels): functions that
+    /// load r14-r31 from the frame r11 points at, recognised by their contract (read only r11, write r14-r31). They change the caller's nonvolatile registers by
+    /// design, so the reload after a call to one is never elided. Found from the translated text, so the
+    /// same pass works on any title (RM3E01: 0x80305AC8-0x80305AFC; Trilogy's Metroid Prime 3: 0x803039C4-0x803039F8). Callers are not added: they restore what they saved and keep the ABI.
+    /// </summary>
+    public static HashSet<uint> FindRegisterHelperTargets(
+        IEnumerable<(uint Address, string Source, IEnumerable<uint> DirectCalls)> functions)
+    {
+        var helpers = new HashSet<uint>();
+        foreach (var (address, source, _) in functions)
+        {
+            // The generator's contract comment: reads only r11 and writes some of r14-r31. Ordinary code
+            // that loads registers through r11 also reads r1 or others (a text match found 2,021 in RM3E01).
+            var abi = RestoreHelperAbiRegex().Match(source);
+            if (abi.Success && (Convert.ToUInt32(abi.Groups["write"].Value, 16) & 0xFFFFC000u) != 0)
+                helpers.Add(address);
+        }
+        return helpers;
+    }
+
     public static string Apply(
         string source, ContextFlushElisionMode mode, ContextFlushElisionCounters? counters = null,
         IReadOnlySet<uint>? untrustedCallTargets = null,
         ContextFlushElisionMode reloadMode = ContextFlushElisionMode.Off,
-        IReadOnlySet<uint>? abiUntrustedCallTargets = null)
+        IReadOnlySet<uint>? abiUntrustedCallTargets = null,
+        IReadOnlySet<uint>? registerHelperTargets = null)
     {
         if (mode == ContextFlushElisionMode.Off && reloadMode == ContextFlushElisionMode.Off) return source;
         var newline = source.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
@@ -232,7 +255,7 @@ public static partial class ContextFlushElision
             counters?.AddFunction();
             var name = text[i][HeaderPrefix.Length..^HeaderSuffix.Length];
             AnalyzeFunction(text, i + 2, end, name, mode, replace, counters, untrustedCallTargets, reloadMode,
-                abiUntrustedCallTargets);
+                abiUntrustedCallTargets, registerHelperTargets);
             i = end;
         }
 
@@ -281,7 +304,7 @@ public static partial class ContextFlushElision
         string[] text, int bodyStart, int bodyEnd, string functionName, ContextFlushElisionMode mode,
         Dictionary<int, string?> replace, ContextFlushElisionCounters? counters,
         IReadOnlySet<uint>? untrustedCallTargets, ContextFlushElisionMode reloadMode,
-        IReadOnlySet<uint>? abiUntrustedCallTargets)
+        IReadOnlySet<uint>? abiUntrustedCallTargets, IReadOnlySet<uint>? registerHelperTargets)
     {
         string? Skip(string reason)
         {
@@ -520,7 +543,8 @@ public static partial class ContextFlushElision
         }
         counters?.AddAnalyzed(flushes, elided);
         if (reloadMode != ContextFlushElisionMode.Off)
-            ElideNonvolatileReloads(text, entryEnd, bodyEnd, functionName, reloadMode, function.Locals, inState, replace, counters);
+            ElideNonvolatileReloads(text, entryEnd, bodyEnd, functionName, reloadMode, function.Locals, inState, replace, counters,
+                registerHelperTargets);
     }
 
     /// <summary>
@@ -537,7 +561,7 @@ public static partial class ContextFlushElision
     private static void ElideNonvolatileReloads(
         string[] text, int entryEnd, int bodyEnd, string functionName, ContextFlushElisionMode mode,
         Dictionary<string, int> locals, UInt128[] inState, Dictionary<int, string?> replace,
-        ContextFlushElisionCounters? counters)
+        ContextFlushElisionCounters? counters, IReadOnlySet<uint>? registerHelperTargets)
     {
         long candidates = 0, elided = 0;
         for (var i = entryEnd; i < bodyEnd; i++)
@@ -551,7 +575,8 @@ public static partial class ContextFlushElision
             // The statement before the run of reloads this one belongs to must be one direct call.
             var k = i - 1;
             while (k >= entryEnd && ReloadRegex().IsMatch(text[k])) k--;
-            if (k < entryEnd || !IsSingleDirectCall(text[k], out var target) || IsRegisterHelperTarget(target)) continue;
+            if (k < entryEnd || !IsSingleDirectCall(text[k], out var target) ||
+                IsRegisterHelperTarget(target, registerHelperTargets)) continue;
             candidates++;
             if ((inState[i] & (UInt128.One << index)) == UInt128.Zero) continue;
             elided++;
@@ -572,8 +597,13 @@ public static partial class ContextFlushElision
         local.Length >= 2 && local[0] == 'r' && int.TryParse(local.AsSpan(1), out var n) &&
         (n is 1 or 2 || n is >= 13 and <= 31);
 
-    /// <summary><c>__save_fpr</c>, <c>__restore_fpr</c>, <c>__save_gpr</c> and <c>__restore_gpr</c> of RM3E01 and their entry labels.</summary>
-    private static bool IsRegisterHelperTarget(uint target) => target is >= 0x803059E4u and < 0x80305B14u;
+    /// <summary>
+    /// The title's register restore helpers (<see cref="FindRegisterHelperTargets"/>). Without that set
+    /// (callers that do not compute it), <c>__save_fpr</c>, <c>__restore_fpr</c>, <c>__save_gpr</c> and
+    /// <c>__restore_gpr</c> of RM3E01 and their entry labels.
+    /// </summary>
+    private static bool IsRegisterHelperTarget(uint target, IReadOnlySet<uint>? registerHelperTargets) =>
+        registerHelperTargets?.Contains(target) ?? target is >= 0x803059E4u and < 0x80305B14u;
 
     private static bool IsSingleDirectCall(string line, out uint target)
     {
@@ -778,6 +808,9 @@ public static partial class ContextFlushElision
 
     [GeneratedRegex(@"^\s*r(?:1|2|13) = (?:-?\d+|0x[0-9A-Fa-f]+)u?;\s*$", RegexOptions.Multiline)]
     private static partial Regex AbiBaseConstantRegex();
+
+    [GeneratedRegex(@"RECOMP_GUEST_ABI gpr_read=0x00000800 gpr_write=0x(?<write>[0-9A-Fa-f]{8})\b")]
+    private static partial Regex RestoreHelperAbiRegex();
 
     [GeneratedRegex(@"goto\s+(?<label>\w+)\s*;")]
     private static partial Regex GotoRegex();

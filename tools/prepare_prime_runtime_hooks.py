@@ -50,6 +50,11 @@ def main() -> None:
         0x801522E0: "9421ff30",  # CPlayer free-look pitch (mouse look post-hook)
         0x80151F64: "9421ff50",  # CPlayer free-look easing toward the target (mouse look post-hook)
         0x8036BC98: "9421fff0",  # smoothing filter step (raw pointer post-hook)
+        0x80205B50: "9421fdc0",  # CScriptDebris::Think (native 120: speed history sampled per console frame)
+        0x80206478: "881c015c",  # lbz r0,0x15c(r28): the movable bit before the speed history
+        0x80359390: "9421fea0",  # CElementGen::InternalUpdate (native 120: child systems' missing half step)
+        0x803596C4: "7f43d378",  # mr r3,r26 before the per-frame UpdateChildParticleSystems(1/60)
+        0x80359740: "dbfa0090",  # stfd f31,0x90(r26): the snap of the system's time to its last frame
         0x8007F904: "9421f8b0",  # first-person camera think (mouse look: exact look direction)
         # Modern lighting (hle/prime_engine_lights.h, docs/iluminacion_motor.md).
         0x801ACAB8: "9421fe60",  # the frame's dynamic light lists (post-hook: send the engine's lights)
@@ -166,7 +171,7 @@ def main() -> None:
             continue
         if address not in (0x803BBF38, 0x8054A6D8, 0x805013D4, 0x80259474, 0x80259978, 0x802598B0, 0x802599FC, 0x804EE4A8, 0x804EB174, 0x80353F70, 0x803540A8, 0x804F66B8, 0x804F6A2C, 0x804D9138, 0x804D9E20, 0x804E6BD4, 0x804E01C4, 0x804D2644, 0x8050D4A0, 0x804D9850, 0x804E6E14,
                            0x802ED6C4, 0x804E57C4, 0x804E5850, 0x803F6160,
-                           0x804DF8C8, 0x804DF8F4, 0x804DF924, 0x804DF954, 0x804DF980, 0x8017A4B4, 0x801799A8, 0x801522E0, 0x80151F64, 0x8036BC98, 0x8007F904,
+                           0x804DF8C8, 0x804DF8F4, 0x804DF924, 0x804DF954, 0x804DF980, 0x8017A4B4, 0x801799A8, 0x801522E0, 0x80151F64, 0x8036BC98, 0x8007F904, 0x80359390, 0x80205B50,
                            0x8009CF90, 0x8007F2A4, 0x802B2668, 0x80316A1C, 0x802EBAF4, 0x803E9A34, 0x802F1378, 0x803CDB38,
                            0x801ACAB8, 0x8000C918, 0x800BE034, 0x800BF0C4, 0x803EB060, 0x803E91D4, 0x803E9F78):
             continue
@@ -466,6 +471,47 @@ def main() -> None:
             if source[start:end].count(one)!=40 or source.count('(r2 + -13180)')!=40:
                 raise ValueError("Unexpected filler loop at 803E9B40")
             source=source[:start]+source[start:end].replace(one,'f0.d = 0.0;')+source[end:]
+        elif address == 0x80205B50:
+            # Native 120 (recomp/docs/fps_altos.md): debris (the shooting-range targets among them) keeps its
+            # last 8 speeds (+0x2B4 count, +0x2B8 samples) and, when their mean drops below its properties'
+            # +0x84, clears its movable bit (fn_80207870, +0x15C bit 7): CGameCollision::Move then skips it
+            # until a hit moves it again. 8 samples are 8/60 s on the console and 8/120 s at native 120, short
+            # enough to fall under the limit at the top of a throw: the targets stayed in mid-air. At native
+            # 120 the block runs on every second step of the object's life (+0x2D8 / logic step), so the
+            # samples again span 8/60 s at 1/60 s apart. At 60 nothing changes.
+            assert digest(original) == "7212cfe9f33762490310a6369ab22dfc7b1c5d567740bab708fa85f04c5d9ea3"
+            source=replace_once(source,'#include "guest_abi/guest_abi.h"',
+                '#include "guest_abi/guest_abi.h"\nint VI_HLE_NativeRateFactor();')
+            source=replace_once(source,'loc_80206478:\n{\n',
+                'loc_80206478:\n{\n'
+                '    if (VI_HLE_NativeRateFactor() != 1) {\n'
+                '        const float primeStep = MemoryInline::FlatReadFloat32(0x8068258Cu);\n'
+                '        if (primeStep > 0.0f &&\n'
+                '            (std::lround(MemoryInline::FlatReadFloat32((r28 + 728)) / primeStep) & 1) != 0)\n'
+                '            goto loc_80206618;\n'
+                '    }\n')
+        elif address == 0x80359390:
+            # Native 120 (recomp/docs/fps_altos.md): the particle generator steps in fixed frames of 1/60 s and
+            # passes its child systems (sparks, swooshes, electric) the time left over after the frames,
+            # dt - frames/60. With a step of 1/120 one call runs a frame and gives the children -1/120;
+            # the next runs none, snaps to the frame and gives them nothing. The children then advance at
+            # half speed: the sparks of the shooting-range targets lived twice as long, and more systems
+            # stayed alive at once. On the snap path the left-over time goes to the children as on the
+            # other path (which then also stores the same 1.0 time scale); at 60 it is zero and nothing runs.
+            assert digest(original) == "ab002082885231bd02719f0caee8a9bc21998bb51cd80c1a9f4ac7510eef6502"
+            source=replace_once(source,'#include "guest_abi/guest_abi.h"',
+                '#include "guest_abi/guest_abi.h"\nint VI_HLE_NativeRateFactor();')
+            source=replace_once(source,
+                '    MemoryInline::FlatWriteFloat64((r26 + 144), f31.d);\n'
+                '    MemoryInline::FlatWriteFloat32((r26 + 152), f0.d);\n'
+                '    goto loc_80359794;',
+                '    MemoryInline::FlatWriteFloat64((r26 + 144), f31.d);\n'
+                '    MemoryInline::FlatWriteFloat32((r26 + 152), f0.d);\n'
+                '    if (VI_HLE_NativeRateFactor() != 1 &&\n'
+                '        std::fabs(f30.d - static_cast<double>(static_cast<int32_t>(r27)) *\n'
+                '                  MemoryInline::FlatReadFloat64((r28 + 16))) >= MemoryInline::FlatReadFloat64((r28 + 32)))\n'
+                '        goto loc_8035974C;\n'
+                '    goto loc_80359794;')
         elif address == 0x8036BC98:
             # Raw pointer (prime_pointer_filter.cpp): the filter's input (f1 at
             # entry) replaces its output for the game's two pointer filters.

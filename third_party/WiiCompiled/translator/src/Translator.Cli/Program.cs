@@ -303,7 +303,8 @@ int RunEmitBuildShards(string[] argsTail)
             if (reloadMode != ContextFlushElisionMode.Off)
                 Console.WriteLine(
                     $"  nonvolatile reload elision ({reloadMode}): {elision.ReloadsElided:N0} of " +
-                    $"{elision.NonvolatileReloads:N0} r1/r2/r13-r31 reloads after direct calls");
+                    $"{elision.NonvolatileReloads:N0} r1/r2/r13-r31 reloads after direct calls; " +
+                    $"{elision.RegisterHelperTargets:N0} register restore helpers found");
             foreach (var (reason, count) in elision.SkipReasons.OrderByDescending(static pair => pair.Value))
                 Console.WriteLine($"    skipped {reason}: {count:N0}");
         }

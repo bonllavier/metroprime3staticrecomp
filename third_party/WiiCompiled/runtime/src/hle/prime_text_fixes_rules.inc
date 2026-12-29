@@ -13,872 +13,1094 @@
     {3, "pueden guardar datos de Metroid Prime 3", "tienen datos guardados de Metroid Prime 3"},  // 10
     {4, "&space;Stop&endlink;", "&space;Ferma&endlink;"},  // 11
     {4, "&space;Play&endlink;", "&space;Ascolta&endlink;"},  // 12
-    {3, "Toggle Bookmark", "Cambiar marcador"},  // 13
-    {3, "Planeta de la Federación", "Muelle de intercambiador Alfa"},  // 14
-    {3, "Semilla de Cielolab", "Semilla de Elysia"},  // 15
-    {3, "mapa de la área", "mapa del área"},  // 16
-    {1, "Piraten-Hussar", "Piraten-Husar"},  // 17
-    {3, "Saltón de Phazon", "Saltamontes de Phazon"},  // 18
-    {3, "Señor poseído", "Campeón poseído"},  // 19
-    {3, "Mounted Blast Shield", "Escudo fijo"},  // 20
-    {3, "Puerte", "Puerta"},  // 21
-    {3, "Homgo de Phazon", "Hongo de Phazon"},  // 22
-    {3, "Planet Éter", "Planeta Éter"},  // 23
-    {3, "Planet Tallon IV", "Planeta Tallon IV"},  // 24
-    {3, "Heavy Galactic Federation Crate", "Contenedor pesado de la Federación"},  // 25
-    {3, "via satélite", "vía satélite"},  // 26
-    {3, "Reiniciar al Unidad", "Reiniciar la Unidad"},  // 27
-    {3, "el traje antiácido", "el Campo Aislante"},  // 28
-    {3, "Abodar", "Abordar"},  // 29
-    {3, "Escudo antigas", "Campo Aislante"},  // 30
-    {4, "Mounted Blast Shield", "Scudo Raggi fisso"},  // 31
-    {4, "Multi-Lock Blast Shield", "Scudo Raggi multiblocco"},  // 32
-    {4, "Zipline Cable", "Cavo della Funivia"},  // 33
-    {4, "antiaree", "antiaeree"},  // 34
-    {3, "Este de Cielolab, isla", "Cielolab Este, Elysia"},  // 35
-    {3, "Rotar sí", "Mover sí"},  // 36
-    {3, "&space;Restore Default&space;", "&space;Valores predeterminados&space;"},  // 37
-    {3, "&pop; &just=left;", "&pop;\n&just=left;"},  // 38
-    {2, "complétement", "complètement"},  // 39
-    {3, "intentará proteger su punto débil, ", "protegerá su punto débil; "},  // 40
-    {3, "adémás de confundir al enemigo", "busca la forma de aturdirlo"},  // 41
-    {3, "y cogerle con la guardia baja.", "y dejarlo expuesto a un ataque mortal."},  // 42
-    {3, "Ridley Omega", "Omega Ridley"},  // 43
-    {1, "weich Körpermasse", "weiche Körpermasse"},  // 44
-    {1, "ausgreift", "ausgereift"},  // 45
-    {3, "repitilicus", "reptilicus"},  // 46
-    {3, ";Son vulnerables", "Son vulnerables"},  // 47
-    {3, "armas de Phazon-.", "armas de Phazon."},  // 48
-    {3, "Shriekbat.", "Shriekbat urtragiano."},  // 49
-    {3, "extramadamente", "extremadamente"},  // 50
-    {3, "&main-color=#E67E00FF;Shriekbat&pop;", "&main-color=#E67E00FF;Shriekbat urtragiano&pop;"},  // 51
-    {1, "Luftwabwehr", "Luftabwehr"},  // 52
-    {1, "Überadung", "Überladung"},  // 53
-    {3, "son invulnerables, pero pueden sobrecargarse para", "son vulnerables, aunque sobrecargarlas solo sirve para"},  // 54
-    {1, "Phazooid", "Phaazoid"},  // 55
-    {3, "Red Phaazoid&pop;", "Phaazoide carmesí&pop;"},  // 56
-    {1, "Voteil", "Vorteil"},  // 57
-    {3, "Phazee", "Phaaze"},  // 58
-    {3, "un un ataque", "un ataque"},  // 59
-    {3, "hace132,8", "hace 132,8"},  // 60
-    {1, "Materialen", "Materialien"},  // 61
-    {1, "Föderarion", "Föderation"},  // 62
-    {1, "großere", "größere"},  // 63
-    {1, "vorrüber", "vorüber"},  // 64
-    {2, "miliers", "milliers"},  // 65
-    {1, "vorrübergehend", "vorübergehend"},  // 66
-    {2, "Gragnol Adult", "Gragnol adulte"},  // 67
-    {3, "seres mezquinos", "seres feroces"},  // 68
-    {2, "organsime", "organisme"},  // 69
-    {1, "Morphology:", "Morphologie:"},  // 70
-    {1, "Verletzungsfgefahr", "Verletzungsgefahr"},  // 71
-    {3, "entrdo", "entrado"},  // 72
-    {2, "recommendé", "recommandé"},  // 73
-    {2, "recommendée", "recommandée"},  // 74
-    {3, "faacultad", "facultad"},  // 75
-    {3, "arrrogante", "arrogante"},  // 76
-    {3, "solitatario", "solitario"},  // 77
-    {1, "Ebenblider", "Ebenbilder"},  // 78
-    {3, "si no de robots", "sino de robots"},  // 79
-    {3, "kinéticos", "cinéticos"},  // 80
-    {3, "Escudo invulnerable.", "Crioquinesis limitada activa."},  // 81
-    {2, "d'arbordage", "d'abordage"},  // 82
-    {1, "Advanced Aerotrooper&pop;", "Aurora-Einheit 242&pop;"},  // 83
-    {3, "\"Cerebro Padre\"", "\"el Otro Cerebro\""},  // 84
-    {1, "Korrakks", "Korakks"},  // 85
-    {3, "Pazhita", "Phazita"},  // 86
-    {3, "Saltón del Phazon", "Saltamontes de Phazon"},  // 87
-    {3, "Este tipo de saltones", "Este tipo de saltamontes"},  // 88
-    {1, "emfindlich", "empfindlich"},  // 89
-    {1, "konstuiert", "konstruiert"},  // 90
-    {1, "ein Schwam", "ein Schwarm"},  // 91
-    {4, "Vehicle: T.T.C.", "Veicolo: T.T.C."},  // 92
-    {3, "Soldado de choque.\nBlindaje de", "Pirata de choque.\nBlindaje de"},  // 93
-    {3, "sobreexposión", "sobreexposición"},  // 94
-    {3, "y comparte la mayor parte", "y comparten la mayor parte"},  // 95
-    {1, "Aglität", "Agilität"},  // 96
-    {4, "Nuogolobot", "Nugolobot"},  // 97
-    {1, "widerstandfähig", "widerstandsfähig"},  // 98
-    {1, "Offensichtilich", "Offensichtlich"},  // 99
-    {1, "Enwicklungsteams", "Entwicklungsteams"},  // 100
-    {3, "proceso continua", "proceso continúa"},  // 101
-    {4, "riempendo", "riempiendo"},  // 102
-    {3, "casi todos tipos de disparo", "casi todo tipo de disparo"},  // 103
-    {3, "a dejado un punto", "ha dejado un punto"},  // 104
-    {3, "maquinaria que usada", "maquinaria que usa"},  // 105
-    {3, "Campeón Berseker", "Campeón poseído"},  // 106
-    {3, "surgen algún efecto", "surten algún efecto"},  // 107
-    {3, "devuelven os proyectiles", "devuelven los proyectiles"},  // 108
-    {3, "Volador, explosivo y rápido.\nEliminar a distancia.", "Acecha en el techo y se lanza\nen picado sobre quien se acerca."},  // 109
-    {3, "prganismo", "organismo"},  // 110
-    {1, "gifitge", "giftige"},  // 111
-    {3, "alimeta", "alimenta"},  // 112
-    {3, "loq ue", "lo que"},  // 113
-    {3, "descomposición. normalmente", "descomposición. Normalmente"},  // 114
-    {1, "Hussaren", "Husaren"},  // 115
-    {3, "Soldado de choque pavés", "Soldado pirata pavés"},  // 116
-    {3, "los soldados no son excepcionalmente listos y ", ""},  // 117
-    {1, "morpende", "morphende"},  // 118
-    {1, "Bedrophung", "Bedrohung"},  // 119
-    {1, "Degenaration", "Degeneration"},  // 120
-    {3, "Escupe veneno de Phazon.\nVulnerable a los ataques de frío.", "Ataca con espolones afilados.\nVulnerable a los ataques de frío."},  // 121
-    {3, "son los más ineptos soldados de todos los tiempos", "son, en su mayoría, soldados ineptos que aún no han muerto en combate"},  // 122
-    {3, "dfue", "fue"},  // 123
-    {3, "Phazite Armored Trooper&pop;", "Soldado de phazita&pop;"},  // 124
-    {3, "&just=left;la armadura de Phazita", "&just=left;La armadura de phazita"},  // 125
-    {3, "aún a costa", "aun a costa"},  // 126
-    {3, "con un pila de Phazon", "con una pila de Phazon"},  // 127
-    {3, "Rayo y Morfosfera activos", "Rayo y Turbosfera activos"},  // 128
-    {1, "Kriminiellen", "Kriminellen"},  // 129
-    {1, "Erfassungsystem", "Erfassungssystem"},  // 130
-    {3, "Alerta: nueva habilidad. \nRayo de Phazon detectado.", "Su armadura de phazita se destruye\ncon sus propios ataques de Phazon."},  // 131
-    {1, "Charaktersitk", "Charakteristik"},  // 132
-    {1, "im Nachkampf", "im Nahkampf"},  // 133
-    {3, "muy poco ejemplares", "muy pocos ejemplares"},  // 134
-    {1, "von unschätzbaren Wert", "von unschätzbarem Wert"},  // 135
-    {3, nullptr, "&push;&main-color=#E67E00FF;Grumete blindado pavés&pop;\n&just=left;Su armadura básica les da más resistencia, aunque es ligera y vulnerable a las explosiones. Sus escudos les resultan muy útiles en combate: resisten casi todas las armas ligeras, pero no los ataques de Phazon. Si se los arrancas, quedan expuestos."},  // 136
-    {1, "Verteidgungssysteme", "Verteidigungssysteme"},  // 137
-    {3, "además de confundir al enemigo", "busca la forma de aturdirlo"},  // 138
-    {3, "una armadura y su ha sido tratada", "una armadura que ha sido tratada"},  // 139
-    {2, "attibuts", "attributs"},  // 140
-    {3, "Boca vulnerable.\nAtaca con tentáculos acorazados.", "Si dañas el interior de su cabeza,\npodrás arrancarle los tentáculos."},  // 141
-    {3, "les hacen resistentes a muchos tipo de armas", "los hace resistentes a muchos tipos de armas"},  // 142
-    {2, "recommendées", "recommandées"},  // 143
-    {4, nullptr, "&push;&main-color=#E67E00FF;Scudo Raggi multiblocco&pop;\n&just=left;Questo tipo di Scudo Raggi è dotato di più meccanismi di chiusura. Per disattivarli e rimuovere lo scudo è necessario colpire tutti i bersagli contemporaneamente."},  // 144
-    {4, "Phazee", "Phaaze"},  // 145
-    {3, "brites", "brotes"},  // 146
-    {3, "Traje anticontaminación", "Campo Aislante"},  // 147
-    {3, "almecenamiento", "almacenamiento"},  // 148
-    {4, nullptr, "&push;&main-color=#E67E00FF;Scudo Raggi fisso&pop;\n&just=left;Gli Scudi Raggi fissi si distinguono perché spesso dispongono di un sistema di chiusura principale, di solito formato da più blocchi di sgancio da colpire in sequenza. Una volta disattivato il sistema di chiusura, lo scudo può essere rimosso. I colpi delle armi non bastano a danneggiarlo, ma si può strappare facilmente con una trazione decisa."},  // 149
-    {3, "la unidad ya cumplido", "la unidad ya ha cumplido"},  // 150
-    {2, "souffre&pop;", "soufre&pop;"},  // 151
-    {1, "hochentwicklte", "hochentwickelte"},  // 152
-    {3, "mientras uses el modo Lazo.", "mientras uses el modo Liana."},  // 153
-    {1, "widerstandsfähgien", "widerstandsfähigen"},  // 154
-    {3, "cantidad grandes", "cantidades grandes"},  // 155
-    {1, "duch", "durch"},  // 156
-    {1, "mit hochfrequentem Beam-Waffen", "mit hochfrequenten Beam-Waffen"},  // 157
-    {2, "peuvent être soulevé par", "peuvent être soulevés par"},  // 158
-    {1, "Exemplate", "Exemplare"},  // 159
-    {1, "Satelliteninformation zeigen", "Satelliteninformationen zeigen"},  // 160
-    {2, "détruisants", "détruisant"},  // 161
-    {3, "satelite", "satélite"},  // 162
-    {3, "los los habitantes", "los habitantes"},  // 163
-    {3, "ujna", "una"},  // 164
-    {3, "Cieloab", "Cielolab"},  // 165
-    {3, "Recupera 50 cápsulas.", "Recupera 25 unidades."},  // 166
-    {3, "que les permite resistir los rayos menos potentes", "que no resiste ni los rayos menos potentes"},  // 167
-    {3, "podrá a prueba", "pondrá a prueba"},  // 168
-    {1, "Galactische", "Galaktische"},  // 169
-    {3, "Visor de Combate&pop;&just=left;", "Visor de Combate&pop;\n&just=left;"},  // 170
-    {3, "Selector Rápido", "Visor General"},  // 171
-    {3, "Morfoesfera", "Morfosfera"},  // 172
-    {4, "immagazinato", "immagazzinato"},  // 173
-    {2, "piel d'énergie", "pile d'énergie"},  // 174
-    {3, "Visor Radiográfico", "Visor de Rayos X"},  // 175
-    {3, "detrás de una armadura de Phazon", "detrás de una armadura de phazita"},  // 176
-    {3, "Escudo Antigás", "Campo Aislante"},  // 177
-    {3, "gel combustible", "Gel Fuel"},  // 178
-    {3, "que puedo dar es limitado", "que puedes dar es limitado"},  // 179
-    {3, "La Bomba&pop;&just=left;", "La Bomba&pop;\n&just=left;"},  // 180
-    {3, "podré permanecer viva.", "podrás permanecer con vida."},  // 181
-    {3, "Puedo recargar los tanques", "Puedes recargar los tanques"},  // 182
-    {3, "Estaciones de Guardado o en mi nave.", "Estaciones de Guardado o en tu nave."},  // 183
-    {3, "Visor de Comando", "Visor de Órdenes"},  // 184
-    {3, "icono de comando", "icono de órdenes"},  // 185
-    {3, "Rayo Grúa - Nave", "Grúa de la nave"},  // 186
-    {1, "Extras-Menu", "Extras-Menü"},  // 187
-    {2, "inconu", "inconnu"},  // 188
-    {3, "puesto de&push;", "puesto de &push;"},  // 189
-    {3, "Puedo usar el Turbo", "Puedes usar el Turbo"},  // 190
-    {3, "lanzándome contra ellos", "lanzándote contra ellos"},  // 191
-    {3, "La Turbosfera&pop;&just=left;", "La Turbosfera&pop;\n&just=left;"},  // 192
-    {3, "de ellas, Mantén", "de ellas, mantén"},  // 193
-    {3, "para no mantener el rayo", "para mantener el rayo"},  // 194
-    {3, "Punto de Enganche Point", "Punto de Enganche"},  // 195
-    {3, "el Stick de Control", "la Palanca de Control"},  // 196
-    {3, "conectada a acceso de personal", "conectada al acceso de personal"},  // 197
-    {3, "Tarjetas de amigo&pop;&just=left;", "Tarjetas de amigo&pop;\n&just=left;"},  // 198
-    {4, "immagazinata", "immagazzinata"},  // 199
-    {3, "A medida que vaya adquiriendo nuevos módulos, podré usar", "A medida que adquieras nuevos módulos, podrás usar"},  // 200
-    {3, "Visor de Comando&pop;&just=left; se utiliza", "Visor de Órdenes&pop;\n&just=left;Se utiliza"},  // 201
-    {3, "iconos de comando", "iconos de órdenes"},  // 202
-    {3, "Misiles que encuentre aumentará", "Misiles que encuentres aumentará"},  // 203
-    {3, "Misiles que puedo llevar.", "Misiles que puedes llevar."},  // 204
-    {3, "no stá", "no está"},  // 205
-    {3, "anteriosres", "anteriores"},  // 206
-    {3, "desconocidoUnknown", "desconocido"},  // 207
-    {3, "Cuando use este visor, no podré disparar ninguna arma.", "Mientras uses este visor, no podrás disparar."},  // 208
-    {3, "permanerce", "permanecer"},  // 209
-    {3, "Necesito controlar mis reservas para lograr", "Controla tus reservas para"},  // 210
-    {3, "permanecer en Hiper-estado", "permanecer en hiperestado"},  // 211
-    {3, "créditos dorado", "créditos dorados"},  // 212
-    {3, "No debo olvidarme de recoger", "Recoge"},  // 213
-    {3, "la energía que encuentre para cargarlo.", "la energía que encuentres para recargarlo."},  // 214
-    {3, "prender reducir a cenizas", "reducir a cenizas"},  // 215
-    {3, "Cada expansión me permite", "Cada expansión te permite"},  // 216
-    {3, "Puedo recargar el Lanzamisiles", "Puedes recargar el Lanzamisiles"},  // 217
-    {3, "Estaciones de Munición o en mi nave.", "Estaciones de Munición o en tu nave."},  // 218
-    {3, "tanto a enemigos y como a", "tanto a enemigos como a"},  // 219
-    {3, ". también puedes", ". También puedes"},  // 220
-    {1, "diesen Rückschlagen", "diesen Rückschlägen"},  // 221
-    {3, "Elyssia", "Elysia"},  // 222
-    {3, "Gohr", "Ghor"},  // 223
-    {3, "estos contratiempo", "estos contratiempos"},  // 224
-    {3, "si no que también", "sino que también"},  // 225
-    {1, "in die Barberei", "in die Barbarei"},  // 226
-    {3, "Bryo", "Bryyo"},  // 227
-    {2, "Il ne nous fallu", "Il ne nous fallut"},  // 228
-    {3, "espacieles", "espaciales"},  // 229
-    {3, "enfretamiento", "enfrentamiento"},  // 230
-    {3, "confirmarion", "confirmaron"},  // 231
-    {3, "todo estaban contaminados", "todos estaban contaminados"},  // 232
-    {2, "la scienc,", "la science,"},  // 233
-    {3, "Samus oscura", "Samus Oscura"},  // 234
-    {4, "insaguinato", "insanguinato"},  // 235
-    {3, "absorbienron las contaminación", "absorbieron la contaminación"},  // 236
-    {1, "Loyaliät", "Loyalität"},  // 237
-    {3, "gigantesca nave interestelar", "gigantesca bestia interestelar"},  // 238
-    {3, "nuestra gloria líder", "nuestra gloriosa líder"},  // 239
-    {3, "por los Elysian,", "por los elysios,"},  // 240
-    {1, "Kampfapells", "Kampfappells"},  // 241
-    {1, "Gemäß der Sicherheitsprotokoll", "Gemäß dem Sicherheitsprotokoll"},  // 242
-    {3, "Un flota", "Una flota"},  // 243
-    {3, "naves. la propia", "naves. La propia"},  // 244
-    {4, "Data moved to Logbook for review.", "Dati scaricati nel Registro per ulteriore consultazione."},  // 245
-    {2, "J'ai construis", "J'ai construit"},  // 246
-    {2, "en s'adaptant", "en m'adaptant"},  // 247
-    {3, "600 llego", "600 llegó"},  // 248
-    {3, "VH-657", "VH-357"},  // 249
-    {3, "maniobras en Titus", "maniobras en Tivus"},  // 250
-    {2, "succés", "succès"},  // 251
-    {2, "developpement", "développement"},  // 252
-    {3, "Fichero FG AN-044.\n(Incidente Valhalla)", "Fichero FG AN-044.\n(Incidente de Anhur)"},  // 253
-    {3, "acabo cayendo", "acabó cayendo"},  // 254
-    {3, "Incidente de Anhur&pop;&just=left;", "Incidente de Anhur&pop;\n&just=left;"},  // 255
-    {1, "nichts entgegensetzen", "nichts entgegenzusetzen"},  // 256
-    {3, "un explosión", "una explosión"},  // 257
-    {3, "no puede repeler", "no pude repeler"},  // 258
-    {3, "fin de mundo", "fin del mundo"},  // 259
-    {3, "nuestro nobles", "nuestros nobles"},  // 260
-    {3, "reponsabilidad", "responsabilidad"},  // 261
-    {4, "primative", "primitive"},  // 262
-    {3, "camarotas", "camarotes"},  // 263
-    {3, "Como siempre, su plan sorprendentemente sencillo.", "Como siempre, su plan era único y excelente."},  // 264
-    {3, "Modificamos su gran nave y la llenamos", "Modificamos su gran bestia estelar y la llenamos"},  // 265
-    {1, "radioktives", "radioaktives"},  // 266
-    {3, "proviene de fuera del espacio de la Federación", "proviene de fuera de la galaxia"},  // 267
-    {2, "avons été témoin d'", "avons été témoins d'"},  // 268
-    {3, "regaloGift", "regalo"},  // 269
-    {1, "Freudesgesängen", "Freudengesängen"},  // 270
-    {3, "Bryonnis", "Bryyonnis"},  // 271
-    {2, "poursuivimes", "poursuivîmes"},  // 272
-    {3, "ciencia dejo de", "ciencia dejó de"},  // 273
-    {2, "traîté", "traité"},  // 274
-    {3, "Hace hace", "Hace"},  // 275
-    {1, "Mermale", "Merkmale"},  // 276
-    {1, "gößte", "größte"},  // 277
-    {3, "Fichero GD-202.\n(Cazarrecompensas Ghor)", "Fichero GD-202.\n(Cazarrecompensas Gandrayda)"},  // 278
-    {3, "vuelte", "vuelve"},  // 279
-    {1, "föderierten Freunden bei", "föderierten Freunde bei"},  // 280
-    {3, "cominucarse", "comunicarse"},  // 281
-    {3, "entre ella a grandes", "entre ellas a grandes"},  // 282
-    {1, "Observationssatteliten", "Observationssatelliten"},  // 283
-    {3, "informacióon", "información"},  // 284
-    {3, "hasta los piratas usan trajes especiales.", "los piratas usan un escudo especial en el traje que los protege."},  // 285
-    {3, "Con uno de esos trajes, se podría", "Con uno de esos escudos, se podría"},  // 286
-    {4, "porterla", "poterla"},  // 287
-    {3, "la NF Olimpo", "la NFG Olimpo"},  // 288
-    {3, "reiniciar al Unidad", "reiniciar la Unidad"},  // 289
-    {2, "platefrome", "plateforme"},  // 290
-    {3, "Para dejar de caer la bomba", "Para dejar caer la bomba"},  // 291
-    {4, "La boma", "La bomba"},  // 292
-    {2, "Cèlestius", "Célestius"},  // 293
-    {3, "INFORMATION:", "DATOS:"},  // 294
-    {3, "que hemos recuperado el cañón de plasma hay que", "que tienes el cañón de plasma, hay que"},  // 295
-    {3, "un sonda", "una sonda"},  // 296
-    {3, "La Federación sabía que puede contar contigo.", "Sabía que la Federación podía contar contigo."},  // 297
-    {3, "contigo. ya he dado", "contigo. Ya he dado"},  // 298
-    {3, "se estrello", "se estrelló"},  // 299
-    {3, "tendríamos accedo", "tendríamos acceso"},  // 300
-    {3, "una nave la Federación", "una nave de la Federación"},  // 301
-    {3, "el informa", "el informe"},  // 302
-    {3, "en Bryyo ha revelado", "en Bryyo han revelado"},  // 303
-    {4, "Perquisicilo", "Perquisiscilo"},  // 304
-    {3, "no es posible atacar a la cría.", "no es posible atacar la semilla."},  // 305
-    {3, "obligar a la cría a abrir", "obligar a la nave a abrir"},  // 306
-    {3, "&&push;", "&push;"},  // 307
-    {3, "ontener", "obtener"},  // 308
-    {1, "Postionen", "Positionen"},  // 309
-    {3, "¡Sacad los salvavidas!", "¡Lanzad las naves salvavidas!"},  // 310
-    {3, "volved a posición Zeta", "volved a la posición Theta"},  // 311
-    {1, "erinneren", "erinnern"},  // 312
-    {3, "Hay una Estación de Cargado el otro lado de la pasarela.", "Hay una Estación de Recarga al otro lado de la pasarela."},  // 313
-    {4, "per l'AU.", "per l'UA."},  // 314
-    {3, nullptr, "Gracias por tu ayuda, Samus. Las compuertas blindadas se han cerrado, así que tendrás que buscar otro camino para volver a tu nave."},  // 315
-    {3, "Puesto de observación del puerto", "Mirador de babor"},  // 316
-    {3, "con quienes se juegan los cuartos", "con quién se la están jugando"},  // 317
-    {3, "La escotilla de seguridad están montadas", "Las escotillas de seguridad están montadas"},  // 318
-    {3, "en sentido reloj", "en el sentido de las agujas del reloj"},  // 319
-    {3, "accededar", "acceder"},  // 320
-    {3, "en sentido antirreloj", "en sentido contrario a las agujas del reloj"},  // 321
-    {1, "als Kopfjäger", "als Kopfgeldjäger"},  // 322
-    {1, "Idividuums", "Individuums"},  // 323
-    {3, "punte", "puente"},  // 324
-    {4, "Il terminal controlla", "Il terminale controlla"},  // 325
-    {3, "También hay una Estación de Guardado por si la necesitases.", "También hay una Estación de Recarga por si la necesitas."},  // 326
-    {3, "Un medida", "Una medida"},  // 327
-    {3, "¿como van", "¿cómo van"},  // 328
-    {3, "En ese caso, es ciertamente una lástima.", "Entonces es una pena que no estuvieras."},  // 329
-    {3, "Pero aun somos", "Pero aún somos"},  // 330
-    {3, "Sector Zero", "Sector Cero"},  // 331
-    {4, "Multi torretta", "Multitorretta"},  // 332
-    {3, "trajes. llevaban", "trajes. Llevaban"},  // 333
-    {3, "desvastador", "devastador"},  // 334
-    {3, "la Pila de Phazon. Úsalo bien.", "la Pila de Phazon. Úsala bien."},  // 335
-    {3, "Puedes irte ya. ¡Gracias!", "Puedes irte ya. ¡Buena suerte!"},  // 336
-    {3, "Se han descargando", "Se han descargado"},  // 337
-    {3, "mecanismo e las", "mecanismo de las"},  // 338
-    {3, "Despósito", "Depósito"},  // 339
-    {3, "Los controles del casco", "Los controles de navegación"},  // 340
-    {3, "Curso fijo.", "Rumbo fijado."},  // 341
-    {1, "Traningsdrohnen", "Trainingsdrohnen"},  // 342
-    {3, "&just=center;Usar &image=", "&just=center;Usa &image="},  // 343
-    {1, "Wilkommen", "Willkommen"},  // 344
-    {3, "el Phazon que transportaba.", "el Phazon que transportaban."},  // 345
-    {3, "Esta cañón", "Este cañón"},  // 346
-    {3, "Sistema giroscópico activado.", "Sistema giroscópico desactivado."},  // 347
-    {3, "Está en modo automático.", "Parece que lo han apagado."},  // 348
-    {3, "Los tres raíles estén", "Los tres raíles están"},  // 349
-    {3, "forzaso", "forzoso"},  // 350
-    {4, "&else;Energy Cell&endif;", "&else;Nucleo Energia&endif;"},  // 351
-    {3, "La corteza de los brotes de Phazon parecen ser invulnerables", "La corteza de los brotes de Phazon parece ser invulnerable"},  // 352
-    {3, "suelen mostran", "suelen mostrar"},  // 353
-    {1, "&main-color=#B3B300;schimmernde&pop; Objekte erfassen.", "&push;&main-color=#B3B300;schimmernde&pop; Objekte zu erfassen."},  // 354
-    {1, "Übebrückung", "Überbrückung"},  // 355
-    {3, "Gracias, pastelito.", "Gracias, Sammy."},  // 356
-    {4, "&image=0xE8D9FB7A41321CE6;", "&image=0x669DE4B24CC08FFF;"},  // 357
-    {3, "envia", "envía"},  // 358
-    {3, "Eje del generador", "Pozo del generador"},  // 359
-    {3, "llegar arriba tiempo", "llegar arriba a tiempo"},  // 360
-    {3, nullptr, "¡Tranquila, que somos los buenos! La justicia siempre triunfa y todo eso... ¿verdad, Samus?"},  // 361
-    {1, "Wrack einers", "Wrack eines"},  // 362
-    {3, "grieta en el caso", "grieta en el casco"},  // 363
-    {3, "Parece un objeto", "Parece que un objeto"},  // 364
-    {3, "pedazos. la unidad", "pedazos. La unidad"},  // 365
-    {3, "perdió a vida", "perdió la vida"},  // 366
-    {3, "enrgía", "energía"},  // 367
-    {3, "pero aun funciona", "pero aún funciona"},  // 368
-    {3, "Quemaduras de primer grado.", "Quemaduras graves de energía."},  // 369
-    {1, "Austretrendes", "Austretendes"},  // 370
-    {3, "Cógido", "Código"},  // 371
-    {3, "las estructura", "la estructura"},  // 372
-    {3, "este informa", "este informe"},  // 373
-    {3, "Muerte causa por", "Muerte causada por"},  // 374
-    {3, "un gladiador primario", "un gladiador de los ejércitos primarios"},  // 375
-    {2, "Ceci représenté", "Ceci représente"},  // 376
-    {4, "acciacio", "acciaio"},  // 377
-    {3, "golem", "gólem"},  // 378
-    {3, "dependen de por completo", "dependen por completo"},  // 379
-    {3, "El panel está conectada", "El panel está conectado"},  // 380
-    {3, "El cañón pirata ha sido destruida", "El cañón pirata ha sido destruido"},  // 381
-    {3, "Necesitas mejor equipamiento para llegar a él.", "Un rayo de alta frecuencia podría atravesarlo."},  // 382
-    {3, "La bese", "La base"},  // 383
-    {3, "Un señal", "Una señal"},  // 384
-    {3, nullptr, "&just=center;Tira del mando hacia atrás y luego empújalo hacia delante para bombear."},  // 385
-    {3, "cernanas", "cercanas"},  // 386
-    {3, "La sistema", "El sistema"},  // 387
-    {1, "voll auslastet", "voll ausgelastet"},  // 388
-    {3, "bordes &push;&main-color=#4E9761;verde&pop;", "bordes &push;&main-color=#4E9761;verdes&pop;"},  // 389
-    {3, "enegía", "energía"},  // 390
-    {3, "laviatán", "leviatán"},  // 391
-    {3, "Cuebas", "Cuevas"},  // 392
-    {3, "Una arma", "Un arma"},  // 393
-    {3, "Barrra", "Barra"},  // 394
-    {3, "ultraresistente", "ultrarresistente"},  // 395
-    {3, "estás estatuas", "estas estatuas"},  // 396
-    {3, "Golem", "Gólem"},  // 397
-    {3, "con al configuración", "con la configuración"},  // 398
-    {2, "retractée", "rétractée"},  // 399
-    {3, "Para que intenta", "Parece que intenta"},  // 400
-    {3, "de la acantilado", "del acantilado"},  // 401
-    {3, "en este posición", "en esta posición"},  // 402
-    {3, "Puertas defensivas", "Patio antiguo"},  // 403
-    {3, "suministra energía el escudo", "suministra energía al escudo"},  // 404
-    {3, "estás armas", "estas armas"},  // 405
-    {3, "Pasaje de la torreta norte", "Patio de la torreta norte"},  // 406
-    {3, "Torreta norte", "Pasaje de la torreta norte"},  // 407
-    {3, "son\nvulnerable a las explosiones", "son\nvulnerables a las explosiones"},  // 408
-    {3, "mientas", "mientras"},  // 409
-    {1, "Waffenystem", "Waffensystem"},  // 410
-    {3, "las arms de", "las armas de"},  // 411
-    {3, "Golems", "Gólems"},  // 412
-    {1, "erneut aktiveren", "erneut aktivieren"},  // 413
-    {1, "Fließgeschwindgkeit", "Fließgeschwindigkeit"},  // 414
-    {3, "Torreta sur", "Patio de la torreta sur"},  // 415
-    {3, "para seguir saltando hacia la superficie", "para seguir saltando pared arriba"},  // 416
-    {1, "Errrichtung", "Errichtung"},  // 417
-    {3, "Estación Zipline", "Estación de tirolina"},  // 418
-    {3, "red principal e Cielolab", "red principal de Cielolab"},  // 419
-    {3, "Se detecta signos", "Se detectan signos"},  // 420
-    {3, "conctada", "conectada"},  // 421
-    {3, "Se la interrumpido", "Se ha interrumpido"},  // 422
-    {3, "componentes necesario", "componentes necesarios"},  // 423
-    {3, "isla espolón. Rápido, no queda mucho tiempo.", "isla espolón y vuelve aquí."},  // 424
-    {3, "Esta tarea debe hacerse en modo manual. Samus.", "Esta tarea debe hacerse manualmente, Samus."},  // 425
-    {4, "sono statti", "sono stati"},  // 426
-    {3, "Puente Heras", "Puente Hera"},  // 427
-    {3, "&image=0xF76434386E7D8B5C;Verduga", "Verduga"},  // 428
-    {3, "Verduga con estilo.", "Muerte con estilo."},  // 429
-    {3, "puerte", "puerta"},  // 430
-    {3, "a las sala de máquinas", "a la sala de máquinas"},  // 431
-    {2, "Puit de", "Puits de"},  // 432
-    {3, "mantenimiendo", "mantenimiento"},  // 433
-    {3, "En interruptor", "El interruptor"},  // 434
-    {3, "rampla", "rampa"},  // 435
-    {3, "Requiere un flujo de descargas\ncinéticas para su activación.", "Ya se ha activado y está\ndesconectada de forma permanente."},  // 436
-    {3, "se ha caido", "se ha caído"},  // 437
-    {3, "todos lo blancos", "todos los blancos"},  // 438
-    {4, "retrattitili", "retrattili"},  // 439
-    {3, "de la la isla", "de la isla"},  // 440
-    {3, "lanzarla la cápsula", "lanzar la cápsula"},  // 441
-    {1, "Stillegung", "Stilllegung"},  // 442
-    {3, "posición. parece que", "posición. Parece que"},  // 443
-    {2, "sécuríté", "sécurité"},  // 444
-    {3, "Haz blanco en todo simultáneamente", "Haz blanco en todos simultáneamente"},  // 445
-    {3, "macanismo", "mecanismo"},  // 446
-    {3, "El parece haber", "El sujeto parece haber"},  // 447
-    {3, "sindica", "indica"},  // 448
-    {3, "la victima", "la víctima"},  // 449
-    {3, "La forma de vida ha sufrido amputaciones durante el combate.", "La forma de vida quedó malherida en combate y no pudo ponerse a salvo."},  // 450
-    {3, "extraido", "extraído"},  // 451
-    {3, "especimen", "espécimen"},  // 452
-    {3, nullptr, "Organismo desconocido.\nSus tejidos han empezado a disolverse\ndebido a varios experimentos."},  // 453
-    {3, "frágil. un impacto", "frágil. Un impacto"},  // 454
-    {3, "concta", "conecta"},  // 455
-    {3, "Puente Atenes", "Puente Atenea"},  // 456
-    {3, "Cuidado..", "Cuidado."},  // 457
-    {3, "La torre fresadora", "La torre de distribución"},  // 458
-    {3, "Mejora del traje:\nCampo de energía.", "Mejora del traje:\nCampo Aislante."},  // 459
-    {3, "El disco fresador", "El disco de distribución"},  // 460
-    {3, "al Stick de Control", "la Palanca de Control"},  // 461
-    {3, "Pastor del tanque metroide activo.", "Barrera del tanque metroide activa."},  // 462
-    {1, "Aktualisierte Statusbericht", "Aktualisierter Statusbericht"},  // 463
-    {1, "Metroid-Project", "Metroid-Projekt"},  // 464
-    {3, "El proyecto metroide \"Terror\"", "El proyecto metroide \"Dread\""},  // 465
-    {4, "sufficiente pe distruggerlo", "sufficiente per distruggerlo"},  // 466
-    {3, "¡Hasta los piratas usan trajes especiales!", "He visto a los piratas usar un escudo especial en el traje que los protege de la lluvia."},  // 467
-    {3, "tránsito 4-A.\nDestino: Minas.", "tránsito 1-B.\nConecta las zonas del centro de investigación."},  // 468
-    {2, "ingénieurie", "ingénierie"},  // 469
-    {3, "Organismo: gusano de arena.", "Organismo desconocido sin vida."},  // 470
-    {3, "No se pude", "No se puede"},  // 471
-    {3, "tránsito 2-B.\nDestino: Centro de mando.", "tránsito 3-A.\nDestino: Centro de mando."},  // 472
-    {4, "&image=0x5FC17B1F30BAA7AE;", "&image=0xF4DCD3D318C1156C;"},  // 473
-    {3, "acceder el Visor", "acceder al Visor"},  // 474
-    {1, "angrenzendas", "angrenzenden"},  // 475
-    {1, "Verteidgungssystems", "Verteidigungssystems"},  // 476
-    {1, "Expresss", "Expresses"},  // 477
-    {3, "esta puerta. mantendremos", "esta puerta. Mantendremos"},  // 478
-    {3, "aleación talonina", "aleación talloniana"},  // 479
-    {3, "electricos", "eléctricos"},  // 480
-    {3, "semilla. te ayudaremos", "semilla. Te ayudaremos"},  // 481
-    {3, "Estamos tras de ti, ¡Samus! ¡Dales duro!", "¡Estamos contigo, Samus! ¡Dales duro!"},  // 482
-    {4, nullptr, "Il terminale è stato privato dell'energia.\nLo scudo vicino è stato disattivato.\nL'unità non può più essere usata."},  // 483
-    {4, "parete rocciose", "parete rocciosa"},  // 484
-    {1, "ziwschen", "zwischen"},  // 485
-    {3, "La reparación se ha debilitado", "El soporte se ha debilitado"},  // 486
-    {3, "con bombas. la verdad", "con bombas. La verdad"},  // 487
-    {3, "de de detrás", "de detrás"},  // 488
-    {3, "están blindado con", "están blindados con"},  // 489
-    {1, "Pilzssporen", "Pilzsporen"},  // 490
-    {3, "regista", "registra"},  // 491
-    {4, "Cavern Metroid", "Grotta Metroid"},  // 492
-    {3, "Está cáscara", "Esta cáscara"},  // 493
-    {3, "El bebé de Leviathan", "El bebé de leviatán"},  // 494
-    {3, "Un explosión", "Una explosión"},  // 495
-    {3, "matriz del Leviathan", "matriz del leviatán"},  // 496
-    {3, "ha huído", "ha huido"},  // 497
-    {3, "energénicas", "energéticas"},  // 498
-    {3, "generador de gusanos", "generador de agujeros de gusano"},  // 499
-    {3, "Núcleo del leviatán de Elysian", "Núcleo del leviatán de Elysia"},  // 500
-    {3, "esto aun no ha terminado", "esto aún no ha terminado"},  // 501
-    {1, "übermittlen", "übermitteln"},  // 502
-    {3, "por método convencionales", "por métodos convencionales"},  // 503
-    {3, "tele transporte", "teletransporte"},  // 504
-    {3, "abjetivos", "objetivos"},  // 505
-    {3, "Visor de rayos X", "Visor de Rayos X"},  // 506
-    {3, "El Misil de Hielo pueden", "El Misil de Hielo puede"},  // 507
-    {1, "Rundass", "Rundas'"},  // 508
-    {3, "del robot de asalto parecen frágiles", "del robot de defensa parecen frágiles"},  // 509
-    {3, "de helios", "de Helios"},  // 510
-    {3, "El Rayo Enganche debe usarse con objetos que brillen.", "El Rayo Enganche puede usarse con objetos que brillen."},  // 511
-    {1, "Magnetischiene", "Magnetschiene"},  // 512
-    {1, "ausgerichtetet", "ausgerichtet"},  // 513
-    {3, "Explora tu entorno y con qué objetos", "Explora tu entorno y descubre con qué objetos"},  // 514
-    {3, "Sobredosis de Phazon", "Sobrecarga de Phazon"},  // 515
-    {4, "Press&image=", "Premi &image="},  // 516
-    {4, "Tieni premuto Hold &image", "Tieni premuto &image"},  // 517
-    {3, "Volver a la pantalla de gestión de datos", "Volver al menú de Wii"},  // 518
-    {4, nullptr, "Questo file appartiene a una versione precedente del gioco. Se non lo elimini, il gioco potrebbe non funzionare correttamente."},  // 519
-    {4, nullptr, "Se salvi ora, questa partita di\nMetroid Prime 3: Corruption terminerà.\nQuando selezionerai di nuovo lo slot,\ninizierai una nuova partita.\n\nVuoi salvare?"},  // 520
-    {3, "¿me recibe alguien", "¿Me recibe alguien"},  // 521
-    {3, "atravesar al Lluvia ácida", "atravesar la lluvia ácida"},  // 522
-    {3, "cuénto", "cuánto"},  // 523
-    {3, "miles de agujeros de gusano", "cientos de agujeros de gusano"},  // 524
-    {3, "si Phaaze es lo que", "Si Phaaze es lo que"},  // 525
-    {1, "Seite zu kampfen", "Seite zu kämpfen"},  // 526
-    {3, "Espero que esta no sea a la última vez que combato", "Espero volver a combatir"},  // 527
-    {2, "jusqu'á", "jusqu'à"},  // 528
-    {2, "les cables", "les câbles"},  // 529
-    {3, "a a todos", "a todos"},  // 530
-    {3, "Todas provienen de la misma isla.", "Una de las islas emite lecturas de energía misteriosas."},  // 531
-    {3, "Por fin establecemos contacto!", "¡Por fin establecemos contacto!"},  // 532
-    {3, "Me encanta que los planes salgan bien.", "El plan ha funcionado."},  // 533
-    {3, "produce un choque anafiláctico", "reacciona de forma descontrolada"},  // 534
-    {3, "no te será posible enfrentarte", "no podrás enfrentarte"},  // 535
-    {3, "Samus Oscura con la Pila de de Phazon", "Samus Oscura sin la Pila de Phazon"},  // 536
-    {3, "Continua explorando", "Continúa explorando"},  // 537
-    {4, "chiuoa", "chiuso"},  // 538
-    {3, "Defiendela", "Defiéndela"},  // 539
-    {3, "Informa de estado", "Informe de estado"},  // 540
-    {1, "Use the Nunchuk stick to scroll list", "Bewege den Stick des Nunchuks, um durch die Liste zu blättern."},  // 541
-    {2, "Use the Nunchuk stick to scroll list", "Utilisez le Stick du Nunchuk pour faire défiler la liste."},  // 542
-    {3, "Use the Nunchuk stick to scroll list", "Usa la palanca del Nunchuk para desplazarte por la lista."},  // 543
-    {4, "Use the Nunchuk stick to scroll list", "Usa la levetta del Nunchuk per scorrere la lista."},  // 544
-    {3, "Como siempre, su plan es sorprendentemente sencillo.", "Como siempre, su plan era único y excelente."},  // 545
-    {1, "SPECIAL ACCESS CODES:", "SPEZIELLE ZUGANGSCODES:"},  // 546
-    {2, "SPECIAL ACCESS CODES:", "CODES D'ACCES SPECIAUX:"},  // 547
-    {3, "SPECIAL ACCESS CODES:", "CÓDIGOS DE ACCESO ESPECIALES:"},  // 548
-    {4, "SPECIAL ACCESS CODES:", "CODICI DI ACCESSO SPECIALI:"},  // 549
-    {1, nullptr, "Schiffsbefehl empfangen.\nFracht wird an ihren Ursprungsort\nzurückgebracht, neuer\nSchiffsbefehl wird ausgeführt."},  // 550
-    {2, nullptr, "Commande du vaisseau reçue.\nRetour de la cargaison à son\nemplacement d'origine et exécution\nde la nouvelle commande."},  // 551
-    {3, nullptr, "Orden para la nave recibida.\nDevolviendo la carga a su\nubicación original y ejecutando\nla nueva orden."},  // 552
-    {4, nullptr, "Comando della nave ricevuto.\nIl carico torna alla posizione\noriginale e viene eseguito il\nnuovo comando."},  // 553
-    {1, nullptr, "Türsystem mit dem Hauptverteiler\ndieses Raums verbunden.\nVerteiler derzeit außer Betrieb."},  // 554
-    {2, nullptr, "Système de porte relié au\ndistributeur principal de cette salle.\nDistributeur actuellement hors service."},  // 555
-    {3, nullptr, "Sistema de la puerta conectado al\ndistribuidor principal de esta sala.\nDistribuidor desactivado."},  // 556
-    {4, nullptr, "Sistema della porta collegato al\ndistributore principale di questa sala.\nDistributore al momento disattivato."},  // 557
-    {1, nullptr, "Türschild wegen Energieverlust\naktiviert. Verteiler mit Energie\nversorgen, um die Sperre zu öffnen."},  // 558
-    {2, nullptr, "Bouclier de porte activé suite à\nune perte d'énergie. Alimentez le\ndistributeur pour le déverrouiller."},  // 559
-    {3, nullptr, "Escudo de la puerta activado por\npérdida de energía. Restablece la energía\ndel distribuidor para abrirlo."},  // 560
-    {4, nullptr, "Scudo della porta attivato per\nperdita di energia. Ripristina l'energia\ndel distributore per sbloccarlo."},  // 561
-    {1, nullptr, "Schaltkreis im Projektor repariert.\nProjektor über die Steuereinheit\naktivieren."},  // 562
-    {2, nullptr, "Circuit du projecteur réparé.\nUtilisez l'unité de contrôle\npour activer le projecteur."},  // 563
-    {3, nullptr, "Circuito del proyector reparado.\nUsa la unidad de control\npara activar el proyector."},  // 564
-    {4, nullptr, "Circuito del proiettore riparato.\nUsa l'unità di controllo\nper attivare il proiettore."},  // 565
-    {1, nullptr, "Hauptaufzugssystem aktiv.\nZugang zum Lastenaufzug gestattet.\nHologramm betreten, um den Aufzug zu starten."},  // 566
-    {2, nullptr, "Système d'ascenseur principal opérationnel.\nAccès au monte-charge autorisé.\nEntrez dans l'hologramme pour l'activer."},  // 567
-    {3, nullptr, "Sistema de elevación principal activo.\nAcceso al montacargas permitido.\nEntra en el holograma para activarlo."},  // 568
-    {4, nullptr, "Sistema di sollevamento primario attivo.\nAccesso al montacarichi consentito.\nEntra nell'ologramma per attivarlo."},  // 569
-    {1, nullptr, "Terminal abgeschaltet.\nZugang zum nahen Aufzug\nist jetzt gestattet."},  // 570
-    {2, nullptr, "Terminal hors tension.\nAccès à l'ascenseur voisin\nautorisé."},  // 571
-    {3, nullptr, "Terminal apagado.\nYa se puede acceder al\nascensor cercano."},  // 572
-    {4, nullptr, "Terminale spento.\nOra è possibile accedere\nall'ascensore vicino."},  // 573
-    {1, nullptr, "Aufzug aktiviert.\nSteuerkonsole des Aufzugs\nist jetzt außer Betrieb."},  // 574
-    {2, nullptr, "Ascenseur activé.\nLa console de contrôle de\nl'ascenseur est hors service."},  // 575
-    {3, nullptr, "Ascensor activado.\nLa consola de control del\nascensor ya no funciona."},  // 576
-    {4, nullptr, "Ascensore attivato.\nLa console di controllo\ndell'ascensore è disattivata."},  // 577
-    {1, nullptr, "Steuerkonsole hat die\nZugangstüren geöffnet. Konsole\nkann nicht mehr benutzt werden."},  // 578
-    {2, nullptr, "La console de contrôle a ouvert\nles portes d'accès. Elle ne peut\nplus être utilisée."},  // 579
-    {3, nullptr, "La consola de control ha abierto\nlas puertas de acceso. Ya no\nse puede volver a usar."},  // 580
-    {4, nullptr, "La console di controllo ha aperto\nle porte di accesso. Non può\npiù essere usata."},  // 581
-    {1, nullptr, "Umleitung des Förderbands abgeschlossen.\nSteuerterminal kann nicht\nmehr benutzt werden."},  // 582
-    {2, nullptr, "Redirection du convoyeur terminée.\nLe terminal de contrôle ne peut\nplus être utilisé."},  // 583
-    {3, nullptr, "Desvío de la cinta transportadora completado.\nEl terminal de control ya no\nse puede usar."},  // 584
-    {4, nullptr, "Deviazione del nastro trasportatore completata.\nIl terminale di controllo non può\npiù essere usato."},  // 585
-    {1, nullptr, "Terminal hat die Schilde des\nEnergiekerns deaktiviert und kann\nnicht mehr benutzt werden."},  // 586
-    {2, nullptr, "Le terminal a abaissé les boucliers\ndu noyau d'énergie et ne peut\nplus être utilisé."},  // 587
-    {3, nullptr, "El terminal ha desactivado los\nescudos del núcleo de energía y\nya no se puede usar."},  // 588
-    {4, nullptr, "Il terminale ha disattivato gli\nscudi del Nucleo Energia e non\npuò più essere usato."},  // 589
-    {1, nullptr, "Terminal hat den nahen\nEnergieschild deaktiviert. Terminal\nkann nicht mehr benutzt werden."},  // 590
-    {2, nullptr, "Le terminal a désactivé le bouclier\nd'énergie voisin. Il ne peut\nplus être utilisé."},  // 591
-    {3, nullptr, "El terminal ha desactivado el\nescudo de energía cercano. Ya no\nse puede usar."},  // 592
-    {4, nullptr, "Il terminale ha disattivato lo\nscudo di energia vicino. Non può\npiù essere usato."},  // 593
-    {1, nullptr, "Steuerterminal hat die nahe\nTür geöffnet. Steuerterminal kann\nnicht mehr benutzt werden."},  // 594
-    {2, nullptr, "Le terminal de contrôle a ouvert\nla porte voisine. Il ne peut\nplus être utilisé."},  // 595
-    {3, nullptr, "El terminal de control ha abierto\nla puerta cercana. Ya no\nse puede usar."},  // 596
-    {4, nullptr, "Il terminale di controllo ha aperto\nla porta vicina. Non può\npiù essere usato."},  // 597
-    {1, nullptr, "Steuerterminal hat die nahe\nTür geöffnet. Terminal kann\nnicht mehr benutzt werden."},  // 598
-    {2, nullptr, "Le terminal de contrôle a ouvert\nla porte voisine. Le terminal\nne peut plus être utilisé."},  // 599
-    {3, nullptr, "El terminal de control ha abierto\nla puerta cercana. El terminal\nya no se puede usar."},  // 600
-    {4, nullptr, "Il terminale di controllo ha aperto\nla porta vicina. Il terminale\nnon può più essere usato."},  // 601
-    {1, nullptr, "&just=center;Damit die Wii-Pinnwand nicht zu schnell voll wird, mache nicht zu viele Bildschirmfotos."},  // 602
-    {2, nullptr, "&just=center;Pour que le bureau Wii ne se remplisse pas trop vite, évitez de prendre trop de captures d'écran."},  // 603
-    {3, nullptr, "&just=center;Para que el tablón de Wii no se llene demasiado rápido, evita hacer demasiadas capturas de pantalla."},  // 604
-    {4, nullptr, "&just=center;Per evitare che la bacheca Wii si riempia troppo in fretta, non catturare troppe immagini."},  // 605
-    {1, nullptr, "&just=center;Damit die Wii-Pinnwand nicht zu schnell voll wird, veröffentliche nicht zu viele Bildschirmfotos.\n"},  // 606
-    {2, nullptr, "&just=center;Pour que le bureau Wii ne se remplisse pas trop vite, évitez de publier trop de captures d'écran.\n"},  // 607
-    {3, nullptr, "&just=center;Para que el tablón de Wii no se llene demasiado rápido, evita publicar demasiadas capturas de pantalla.\n"},  // 608
-    {4, nullptr, "Sei sicuro?"},  // 609
-    {4, nullptr, "&just=center;Per evitare che la bacheca Wii si riempia troppo in fretta, non pubblicare troppe immagini.\n"},  // 610
-    {1, nullptr, "&just=center;Die Nutzung der Netzwerkfunktionen ist eingeschränkt. Bitte überprüfe die Einstellungen der Altersbeschränkungen in den Wii-Optionen."},  // 611
-    {2, nullptr, "&just=center;L'utilisation des fonctions réseau est restreinte. Veuillez vérifier les paramètres du contrôle parental dans les Paramètres Wii."},  // 612
-    {3, nullptr, "&just=center;El uso de las funciones de red está restringido. Revisa la configuración del control parental en las Opciones de Wii."},  // 613
-    {4, nullptr, "&just=center;L'uso delle funzioni di rete è limitato. Controlla le impostazioni del Filtro famiglia nelle Opzioni Wii."},  // 614
-    {3, "Espero que esta no sea la última vez que combato", "Espero volver a combatir"},  // 615
-    {3, "se produce un choque anafiláctico", "reacciona de forma descontrolada"},  // 616
-    {1, "[ Play Game ]", "[ Spielen ]"},  // 617
-    {1, "[ Start Game ]", "[ Spiel beginnen ]"},  // 618
-    {1, "[ Play Single Player ]", "[ Einzelspieler ]"},  // 619
-    {1, "[ Start Single Player ]", "[ Einzelspieler beginnen ]"},  // 620
-    {1, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Mehrspieler ]"},  // 621
-    {1, "Select game to be erased…", "Welche Datei soll gelöscht werden?"},  // 622
-    {1, "Single Player Games", "Einzelspieler-Spielstände"},  // 623
-    {1, "[ Back ]", "[ Zurück ]"},  // 624
-    {1, "[ Erase ]", "[ Löschen ]"},  // 625
-    {1, "Select Level", "Level wählen"},  // 626
-    {1, "[ GF Ship ]", "[ Schiff der GF ]"},  // 627
-    {1, "[ Skytown ]", "[ Himmelsstadt ]"},  // 628
-    {1, "&space;Locked&pop;", "&space;Gesperrt&pop;"},  // 629
-    {1, "MP2 - Promo Art Package", "MP2 - Werbegrafiken"},  // 630
-    {1, "MP2 - Character Package", "MP2 - Charaktere"},  // 631
-    {1, "MP2 - Creature Package", "MP2 - Kreaturen"},  // 632
-    {1, "MP2 - Boss Package", "MP2 - Bosse"},  // 633
-    {1, "MP2 - Sketch Package", "MP2 - Skizzen"},  // 634
-    {1, "MP2 - Storyboard Package", "MP2 - Storyboards"},  // 635
-    {1, "Music from", "Musik aus"},  // 636
-    {1, "Flaaghra", "Flaahgra"},  // 637
-    {1, "Use the Nunchuk Control Stick to scroll list", "Bewege den Control Stick des Nunchuks, um durch die Liste zu blättern."},  // 638
-    {1, "&space;Unlocked&endif;", "&space;Freigeschaltet&endif;"},  // 639
-    {1, "MP1 - World Gallery", "MP1 - Welten"},  // 640
-    {1, "MP1 - Biology Gallery", "MP1 - Lebensformen"},  // 641
-    {1, "MP1 - Samus Gallery", "MP1 - Samus"},  // 642
-    {1, "MP1 - Extra Gallery", "MP1 - Extras"},  // 643
-    {1, "MP1 Fusion Suit", "MP1 - Fusion Suit"},  // 644
-    {1, "Metroid Prime Theme", "Metroid Prime - Thema"},  // 645
-    {1, "Parasite Queen", "Mutterparasit"},  // 646
-    {1, "Tallon Overworld", "Tallon-Oberwelt"},  // 647
-    {1, "Chozo Shrine", "Chozo-Tempel"},  // 648
-    {1, "Chozo Ruins", "Chozo-Ruinen"},  // 649
-    {1, "Magmoor Caverns", "Höhlen von Magmoor"},  // 650
-    {1, "Phendrana Drifts", "Eiswüste von Phendrana"},  // 651
-    {1, "Phendrana Battle", "Kampf in Phendrana"},  // 652
-    {1, "Crashed Ship", "Havarierte Fregatte"},  // 653
-    {1, "Phazon Mines", "Phazon-Minen"},  // 654
-    {1, "Space Pirates", "Weltraumpiraten"},  // 655
-    {1, "Omega Pirate", "Omegapirat"},  // 656
-    {1, "Meta Ridley", "Meta-Ridley"},  // 657
-    {1, "Metroid Prime Battle", "Kampf gegen Metroid Prime"},  // 658
-    {1, "Metroid Prime Credits", "Metroid Prime - Abspann"},  // 659
-    {1, "Metroid Prime 2: Echoes Theme", "Metroid Prime 2: Echoes - Thema"},  // 660
-    {1, "Splinter Hive", "Splinter-Bau"},  // 661
-    {1, "Dark Trooper", "Dunkler Soldat"},  // 662
-    {1, "Luminoth Temple", "Tempel der Luminoth"},  // 663
-    {1, "The Luminoth", "Die Luminoth"},  // 664
-    {1, "Dark Temple", "Dunkler Tempel"},  // 665
-    {1, "Agon Wastes", "Ödland von Agon"},  // 666
-    {1, "Dark Agon Wastes", "Ödland vom dunklen Agon"},  // 667
-    {1, "Torvus Catacombs", "Torvus-Katakomben"},  // 668
-    {1, "Ing Battle", "Kampf gegen die Ing"},  // 669
-    {1, "Sanctuary Fortress", "Geheiligte Festung"},  // 670
-    {1, "Dark Samus", "Dunkle Samus"},  // 671
-    {1, "MP3: Corruption Theme", "MP3: Corruption - Thema"},  // 672
-    {1, "Aurora Unit 313", "Aurora-Einheit 313"},  // 673
-    {1, "MP1 Track", "MP1 - Stück"},  // 674
-    {1, "MP2 Track", "MP2 - Stück"},  // 675
-    {1, "MP3 Track", "MP3 - Stück"},  // 676
-    {1, "File 1&endif;", "Datei 1&endif;"},  // 677
-    {1, "&else;Slot 1&endif;", "&else;Speicherplatz 1&endif;"},  // 678
-    {1, "File 2&endif;", "Datei 2&endif;"},  // 679
-    {1, "&else;Slot 2&endif;", "&else;Speicherplatz 2&endif;"},  // 680
-    {1, "File 3&endif;", "Datei 3&endif;"},  // 681
-    {1, "&else;Slot 3&endif;", "&else;Speicherplatz 3&endif;"},  // 682
-    {2, "[ Play Game ]", "[ Jouer ]"},  // 683
-    {2, "[ Start Game ]", "[ Commencer ]"},  // 684
-    {2, "[ Play Single Player ]", "[ Un joueur ]"},  // 685
-    {2, "[ Start Single Player ]", "[ Commencer en solo ]"},  // 686
-    {2, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Multijoueur ]"},  // 687
-    {2, "Select game to be erased…", "Choisissez la sauvegarde à effacer."},  // 688
-    {2, "Single Player Games", "Parties en solo"},  // 689
-    {2, "[ Back ]", "[ Retour ]"},  // 690
-    {2, "[ Erase ]", "[ Effacer ]"},  // 691
-    {2, "Select Level", "Sélectionnez un niveau"},  // 692
-    {2, "[ GF Ship ]", "[ Vaisseau de la FG ]"},  // 693
-    {2, "[ Skytown ]", "[ Célestius ]"},  // 694
-    {2, "&space;Locked&pop;", "&space;Bloqué&pop;"},  // 695
-    {2, "MP2 - Promo Art Package", "MP2 - Art promotionnel"},  // 696
-    {2, "MP2 - Character Package", "MP2 - Personnages"},  // 697
-    {2, "MP2 - Creature Package", "MP2 - Créatures"},  // 698
-    {2, "MP2 - Boss Package", "MP2 - Boss"},  // 699
-    {2, "MP2 - Sketch Package", "MP2 - Croquis"},  // 700
-    {2, "MP2 - Storyboard Package", "MP2 - Storyboards"},  // 701
-    {2, "Music from", "Musique de"},  // 702
-    {2, "Flaaghra", "Flaahgra"},  // 703
-    {2, "Use the Nunchuk Control Stick to scroll list", "Utilisez le Stick du Nunchuk pour faire défiler la liste."},  // 704
-    {2, "MP1 - World Gallery", "MP1 - Galerie des mondes"},  // 705
-    {2, "MP1 - Biology Gallery", "MP1 - Galerie biologique"},  // 706
-    {2, "MP1 - Samus Gallery", "MP1 - Galerie de Samus"},  // 707
-    {2, "MP1 - Extra Gallery", "MP1 - Galerie bonus"},  // 708
-    {2, "MP1 Fusion Suit", "MP1 - Costume Fusion"},  // 709
-    {2, "Metroid Prime Theme", "Thème de Metroid Prime"},  // 710
-    {2, "Parasite Queen", "Reine parasite"},  // 711
-    {2, "Tallon Overworld", "Surface de Tallon"},  // 712
-    {2, "Chozo Shrine", "Temple Chozo"},  // 713
-    {2, "Chozo Ruins", "Ruines Chozo"},  // 714
-    {2, "Magmoor Caverns", "Cavernes du Magmoor"},  // 715
-    {2, "Phendrana Drifts", "Monts de Phendrana"},  // 716
-    {2, "Phendrana Battle", "Combat dans Phendrana"},  // 717
-    {2, "Crashed Ship", "Frégate échouée"},  // 718
-    {2, "Phazon Mines", "Mines de Phazon"},  // 719
-    {2, "Space Pirates", "Pirates de l'espace"},  // 720
-    {2, "Omega Pirate", "Pirate oméga"},  // 721
-    {2, "Meta Ridley", "Méta Ridley"},  // 722
-    {2, "Metroid Prime Battle", "Combat contre Metroid Prime"},  // 723
-    {2, "Metroid Prime Credits", "Générique de Metroid Prime"},  // 724
-    {2, "Metroid Prime 2: Echoes Theme", "Thème de Metroid Prime 2: Echoes"},  // 725
-    {2, "Splinter Hive", "Ruche de Splinters"},  // 726
-    {2, "Dark Trooper", "Soldat Sombre"},  // 727
-    {2, "Luminoth Temple", "Temple Luminoth"},  // 728
-    {2, "The Luminoth", "Les Luminoth"},  // 729
-    {2, "Dark Temple", "Temple Sombre"},  // 730
-    {2, "Agon Wastes", "Désert d'Agon"},  // 731
-    {2, "Dark Agon Wastes", "Désert d'Agon Sombre"},  // 732
-    {2, "Torvus Catacombs", "Catacombes de Torvus"},  // 733
-    {2, "Ing Battle", "Combat contre les Ing"},  // 734
-    {2, "Sanctuary Fortress", "Forteresse du Sanctuaire"},  // 735
-    {2, "Dark Samus", "Samus Sombre"},  // 736
-    {2, "MP3: Corruption Theme", "Thème de MP3: Corruption"},  // 737
-    {2, "Aurora Unit 313", "Unité Aurora 313"},  // 738
-    {2, "MP1 Track", "MP1 - Piste"},  // 739
-    {2, "MP2 Track", "MP2 - Piste"},  // 740
-    {2, "MP3 Track", "MP3 - Piste"},  // 741
-    {2, "File 1&endif;", "Fichier 1&endif;"},  // 742
-    {2, "&else;Slot 1&endif;", "&else;Emplacement 1&endif;"},  // 743
-    {2, "File 2&endif;", "Fichier 2&endif;"},  // 744
-    {2, "&else;Slot 2&endif;", "&else;Emplacement 2&endif;"},  // 745
-    {2, "File 3&endif;", "Fichier 3&endif;"},  // 746
-    {2, "&else;Slot 3&endif;", "&else;Emplacement 3&endif;"},  // 747
-    {3, "[ Play Game ]", "[ Continuar partida ]"},  // 748
-    {3, "[ Start Game ]", "[ Empezar partida ]"},  // 749
-    {3, "[ Play Single Player ]", "[ Un jugador ]"},  // 750
-    {3, "[ Start Single Player ]", "[ Empezar Un jugador ]"},  // 751
-    {3, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Multijugador ]"},  // 752
-    {3, "Select game to be erased…", "¿Qué partida quieres borrar?"},  // 753
-    {3, "Single Player Games", "Partidas de Un jugador"},  // 754
-    {3, "[ Back ]", "[ Atrás ]"},  // 755
-    {3, "[ Erase ]", "[ Borrar ]"},  // 756
-    {3, "Select Level", "Selecciona un nivel"},  // 757
-    {3, "[ GF Ship ]", "[ Nave de la FG ]"},  // 758
-    {3, "[ Skytown ]", "[ Cielolab ]"},  // 759
-    {3, "MP2 - Promo Art Package", "MP2 - Arte promocional"},  // 760
-    {3, "MP2 - Character Package", "MP2 - Personajes"},  // 761
-    {3, "MP2 - Creature Package", "MP2 - Criaturas"},  // 762
-    {3, "MP2 - Boss Package", "MP2 - Jefes"},  // 763
-    {3, "MP2 - Sketch Package", "MP2 - Bocetos"},  // 764
-    {3, "MP2 - Storyboard Package", "MP2 - Guiones gráficos"},  // 765
-    {3, "Music from", "Música de"},  // 766
-    {3, "Flaaghra", "Flaahgra"},  // 767
-    {3, "Use the Nunchuk Control Stick to scroll list", "Usa la palanca de control del Nunchuk para desplazarte por la lista."},  // 768
-    {3, "MP1 - World Gallery", "MP1 - Galería de mundos"},  // 769
-    {3, "MP1 - Biology Gallery", "MP1 - Galería de biología"},  // 770
-    {3, "MP1 - Samus Gallery", "MP1 - Galería de Samus"},  // 771
-    {3, "MP1 - Extra Gallery", "MP1 - Galería de extras"},  // 772
-    {3, "MP1 Fusion Suit", "MP1 - Traje Fusión"},  // 773
-    {3, "Metroid Prime Theme", "Tema de Metroid Prime"},  // 774
-    {3, "Parasite Queen", "Parásito Reina"},  // 775
-    {3, "Tallon Overworld", "Superficie de Tallon"},  // 776
-    {3, "Chozo Shrine", "Templo Chozo"},  // 777
-    {3, "Chozo Ruins", "Ruinas Chozo"},  // 778
-    {3, "Magmoor Caverns", "Cavernas Magmoor"},  // 779
-    {3, "Phendrana Drifts", "Phendrana"},  // 780
-    {3, "Phendrana Battle", "Combate en Phendrana"},  // 781
-    {3, "Crashed Ship", "Nave estrellada"},  // 782
-    {3, "Phazon Mines", "Minas de Phazon"},  // 783
-    {3, "Space Pirates", "Piratas espaciales"},  // 784
-    {3, "Omega Pirate", "Pirata Omega"},  // 785
-    {3, "Metroid Prime Battle", "Combate contra Metroid Prime"},  // 786
-    {3, "Metroid Prime Credits", "Créditos de Metroid Prime"},  // 787
-    {3, "Metroid Prime 2: Echoes Theme", "Tema de Metroid Prime 2: Echoes"},  // 788
-    {3, "Splinter Hive", "Colmena de esquirlas"},  // 789
-    {3, "Dark Trooper", "Soldado oscuro"},  // 790
-    {3, "Luminoth Temple", "Templo luminario"},  // 791
-    {3, "The Luminoth", "Los Luminarios"},  // 792
-    {3, "Dark Temple", "Templo Oscuro"},  // 793
-    {3, "Agon Wastes", "Yermos de Agón"},  // 794
-    {3, "Dark Agon Wastes", "Yermos de Agón Oscuro"},  // 795
-    {3, "Torvus Catacombs", "Catacumbas de Torvus"},  // 796
-    {3, "Ing Battle", "Combate contra los Oscuros"},  // 797
-    {3, "Sanctuary Fortress", "Fortaleza del Santuario"},  // 798
-    {3, "Dark Samus", "Samus Oscura"},  // 799
-    {3, "MP3: Corruption Theme", "Tema de MP3: Corruption"},  // 800
-    {3, "Aurora Unit 313", "Unidad Aurora 313"},  // 801
-    {3, "MP1 Track", "MP1 - Pista"},  // 802
-    {3, "MP2 Track", "MP2 - Pista"},  // 803
-    {3, "MP3 Track", "MP3 - Pista"},  // 804
-    {3, "File 1&endif;", "Archivo 1&endif;"},  // 805
-    {3, "&else;Slot 1&endif;", "&else;Partida 1&endif;"},  // 806
-    {3, "File 2&endif;", "Archivo 2&endif;"},  // 807
-    {3, "&else;Slot 2&endif;", "&else;Partida 2&endif;"},  // 808
-    {3, "File 3&endif;", "Archivo 3&endif;"},  // 809
-    {3, "&else;Slot 3&endif;", "&else;Partida 3&endif;"},  // 810
-    {4, "[ Play Game ]", "[ Gioca ]"},  // 811
-    {4, "[ Start Game ]", "[ Inizia a giocare ]"},  // 812
-    {4, "[ Play Single Player ]", "[ Giocatore singolo ]"},  // 813
-    {4, "[ Start Single Player ]", "[ Inizia giocatore singolo ]"},  // 814
-    {4, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Multigiocatore ]"},  // 815
-    {4, "Select game to be erased…", "Scegli la partita da cancellare."},  // 816
-    {4, "Single Player Games", "Partite giocatore singolo"},  // 817
-    {4, "[ Back ]", "[ Indietro ]"},  // 818
-    {4, "[ Erase ]", "[ Cancella ]"},  // 819
-    {4, "Select Level", "Seleziona livello"},  // 820
-    {4, "[ GF Ship ]", "[ Nave della FG ]"},  // 821
-    {4, "[ Skytown ]", "[ Etra ]"},  // 822
-    {4, "&space;Locked&pop;", "&space;Bloccato&pop;"},  // 823
-    {4, "MP2 - Promo Art Package", "MP2 - Arte promozionale"},  // 824
-    {4, "MP2 - Character Package", "MP2 - Personaggi"},  // 825
-    {4, "MP2 - Creature Package", "MP2 - Creature"},  // 826
-    {4, "MP2 - Boss Package", "MP2 - Boss"},  // 827
-    {4, "MP2 - Sketch Package", "MP2 - Bozzetti"},  // 828
-    {4, "MP2 - Storyboard Package", "MP2 - Storyboard"},  // 829
-    {4, "Music from", "Musiche di"},  // 830
-    {4, "Flaaghra", "Flaahgra"},  // 831
-    {4, "Use the Nunchuk Control Stick to scroll list", "Usa il Control Stick del Nunchuk per scorrere la lista."},  // 832
-    {4, "&space;Unlocked&endif;", "&space;Sbloccato&endif;"},  // 833
-    {4, "MP1 - World Gallery", "MP1 - Galleria dei mondi"},  // 834
-    {4, "MP1 - Biology Gallery", "MP1 - Galleria biologica"},  // 835
-    {4, "MP1 - Samus Gallery", "MP1 - Galleria di Samus"},  // 836
-    {4, "MP1 - Extra Gallery", "MP1 - Galleria extra"},  // 837
-    {4, "MP1 Fusion Suit", "MP1 - Tuta Fusione"},  // 838
-    {4, "Metroid Prime Theme", "Tema di Metroid Prime"},  // 839
-    {4, "Parasite Queen", "Parassita Regina"},  // 840
-    {4, "Tallon Overworld", "Superficie di Tallon"},  // 841
-    {4, "Chozo Shrine", "Santuario Chozo"},  // 842
-    {4, "Chozo Ruins", "Rovine Chozo"},  // 843
-    {4, "Magmoor Caverns", "Grotte Magmoor"},  // 844
-    {4, "Phendrana Drifts", "Phendrana"},  // 845
-    {4, "Phendrana Battle", "Battaglia a Phendrana"},  // 846
-    {4, "Crashed Ship", "Fregata precipitata"},  // 847
-    {4, "Phazon Mines", "Miniere di Phazon"},  // 848
-    {4, "Space Pirates", "Pirati Spaziali"},  // 849
-    {4, "Omega Pirate", "Pirata Omega"},  // 850
-    {4, "Metroid Prime Battle", "Battaglia contro Metroid Prime"},  // 851
-    {4, "Metroid Prime Credits", "Titoli di coda di Metroid Prime"},  // 852
-    {4, "Metroid Prime 2: Echoes Theme", "Tema di Metroid Prime 2: Echoes"},  // 853
-    {4, "Splinter Hive", "Nido degli Splinter"},  // 854
-    {4, "Dark Trooper", "Soldato Oscuro"},  // 855
-    {4, "Luminoth Temple", "Tempio Luminoth"},  // 856
-    {4, "The Luminoth", "I Luminoth"},  // 857
-    {4, "Dark Temple", "Tempio Oscuro"},  // 858
-    {4, "Agon Wastes", "Deserto di Agon"},  // 859
-    {4, "Dark Agon Wastes", "Deserto di Agon Oscuro"},  // 860
-    {4, "Torvus Catacombs", "Catacombe di Torvus"},  // 861
-    {4, "Ing Battle", "Battaglia contro gli Ing"},  // 862
-    {4, "Sanctuary Fortress", "Fortezza del Santuario"},  // 863
-    {4, "Dark Samus", "Samus Oscura"},  // 864
-    {4, "MP3: Corruption Theme", "Tema di MP3: Corruption"},  // 865
-    {4, "Aurora Unit 313", "Unità Aurora 313"},  // 866
-    {4, "MP1 Track", "MP1 - Brano"},  // 867
-    {4, "MP2 Track", "MP2 - Brano"},  // 868
-    {4, "MP3 Track", "MP3 - Brano"},  // 869
-    {1, nullptr, "Fusion Suit aktivieren? Samus trägt dann in MP1 den Fusion Suit."},  // 870
-    {1, nullptr, "Fusion Suit erwerben? Samus trägt dann in MP1 den Fusion Suit."},  // 871
-    {1, nullptr, "Die Nutzung der Netzwerkfunktionen ist eingeschränkt. Bitte überprüfe die Einstellungen der Altersbeschränkungen in den Wii-Optionen."},  // 872
-    {2, nullptr, "Activer le costume Fusion? Samus portera le costume Fusion dans MP1."},  // 873
-    {2, nullptr, "Acheter le costume Fusion? Samus portera le costume Fusion dans MP1."},  // 874
-    {2, nullptr, "L'utilisation des fonctions réseau est restreinte. Veuillez vérifier les paramètres du contrôle parental dans les Paramètres Wii."},  // 875
-    {3, nullptr, "¿Quieres activar el Traje Fusión? Samus lo llevará puesto en MP1."},  // 876
-    {3, nullptr, "¿Quieres comprar el Traje Fusión? Samus lo llevará puesto en MP1."},  // 877
-    {3, nullptr, "El uso de las funciones de red está restringido. Revisa la configuración del control parental en las Opciones de Wii."},  // 878
-    {4, nullptr, "Vuoi attivare la Tuta Fusione? Samus la indosserà in MP1."},  // 879
-    {4, nullptr, "Vuoi acquistare la Tuta Fusione? Samus la indosserà in MP1."},  // 880
-    {4, nullptr, "L'uso delle funzioni di rete è limitato. Controlla le impostazioni del Filtro famiglia nelle Opzioni Wii."},  // 881
+    {1, "Frachdock", "Frachtdock"},  // 13
+    {1, "Frieundes", "Freundes"},  // 14
+    {3, "Toggle Bookmark", "Cambiar marcador"},  // 15
+    {3, "Planeta de la Federación", "Muelle de intercambiador Alfa"},  // 16
+    {3, "Semilla de Cielolab", "Semilla de Elysia"},  // 17
+    {3, "mapa de la área", "mapa del área"},  // 18
+    {1, "Piraten-Hussar", "Piraten-Husar"},  // 19
+    {1, "Vaporobot", "Vapobot"},  // 20
+    {1, "Primirobot", "Primibot"},  // 21
+    {1, "Grenngel", "Brenngel"},  // 22
+    {2, "Chasseur Gandrayda", "Chasseuse Gandrayda"},  // 23
+    {3, "Saltón de Phazon", "Saltamontes de Phazon"},  // 24
+    {3, "Señor poseído", "Campeón poseído"},  // 25
+    {3, "Mounted Blast Shield", "Escudo fijo"},  // 26
+    {3, "Puerte", "Puerta"},  // 27
+    {3, "Homgo de Phazon", "Hongo de Phazon"},  // 28
+    {3, "Planet Éter", "Planeta Éter"},  // 29
+    {3, "Planet Tallon IV", "Planeta Tallon IV"},  // 30
+    {3, "Heavy Galactic Federation Crate", "Contenedor pesado de la Federación"},  // 31
+    {3, "via satélite", "vía satélite"},  // 32
+    {3, "Reiniciar al Unidad", "Reiniciar la Unidad"},  // 33
+    {3, "el traje antiácido", "el Campo Aislante"},  // 34
+    {3, "Abodar", "Abordar"},  // 35
+    {3, "Escudo antigas", "Campo Aislante"},  // 36
+    {4, "Mounted Blast Shield", "Scudo Raggi fisso"},  // 37
+    {4, "Multi-Lock Blast Shield", "Scudo Raggi multiblocco"},  // 38
+    {4, "Zipline Cable", "Cavo della Funivia"},  // 39
+    {4, "antiaree", "antiaeree"},  // 40
+    {2, "Selectionner", "Sélectionner"},  // 41
+    {3, "Este de Cielolab, isla", "Cielolab Este, Elysia"},  // 42
+    {3, "Rotar sí", "Mover sí"},  // 43
+    {3, "&space;Restore Default&space;", "&space;Valores predeterminados&space;"},  // 44
+    {3, "&pop; &just=left;", "&pop;\n&just=left;"},  // 45
+    {2, "complétement", "complètement"},  // 46
+    {2, "oméga Ridley a atteint", "Oméga Ridley a atteint"},  // 47
+    {3, "intentará proteger su punto débil, ", "protegerá su punto débil; "},  // 48
+    {3, "adémás de confundir al enemigo", "busca la forma de aturdirlo"},  // 49
+    {3, "y cogerle con la guardia baja.", "y dejarlo expuesto a un ataque mortal."},  // 50
+    {3, "Ridley Omega", "Omega Ridley"},  // 51
+    {1, "weich Körpermasse", "weiche Körpermasse"},  // 52
+    {1, "ausgreift", "ausgereift"},  // 53
+    {3, "repitilicus", "reptilicus"},  // 54
+    {1, "Teleporationen", "Teleportationen"},  // 55
+    {3, ";Son vulnerables", "Son vulnerables"},  // 56
+    {3, "armas de Phazon-.", "armas de Phazon."},  // 57
+    {1, "Schützenden Brustpanzer", "Schützender Brustpanzer"},  // 58
+    {3, "Shriekbat.", "Shriekbat urtragiano."},  // 59
+    {3, "extramadamente", "extremadamente"},  // 60
+    {3, "&main-color=#E67E00FF;Shriekbat&pop;", "&main-color=#E67E00FF;Shriekbat urtragiano&pop;"},  // 61
+    {1, "Luftwabwehr", "Luftabwehr"},  // 62
+    {1, "Überadung", "Überladung"},  // 63
+    {3, "son invulnerables, pero pueden sobrecargarse para", "son vulnerables, aunque sobrecargarlas solo sirve para"},  // 64
+    {1, "Phazooid", "Phaazoid"},  // 65
+    {3, "Red Phaazoid&pop;", "Phaazoide carmesí&pop;"},  // 66
+    {1, "Voteil", "Vorteil"},  // 67
+    {2, "en Hypermode pourrait", "en Hypermode pourraient"},  // 68
+    {3, "Phazee", "Phaaze"},  // 69
+    {3, "un un ataque", "un ataque"},  // 70
+    {1, "Schwebefähigkeit erlaubt es", "Schwebefähigkeit erlauben es"},  // 71
+    {3, "hace132,8", "hace 132,8"},  // 72
+    {2, "unités ennemis", "unités ennemies"},  // 73
+    {2, "nouvelleforme", "nouvelle forme"},  // 74
+    {1, "ihr mobiles Gefechtsschild. Dieser Schild", "ihr mobiler Gefechtsschild. Dieser Schild"},  // 75
+    {1, "Materialen", "Materialien"},  // 76
+    {1, "Föderarion", "Föderation"},  // 77
+    {2, "millitaire", "militaire"},  // 78
+    {1, "großere", "größere"},  // 79
+    {1, "vorrüber", "vorüber"},  // 80
+    {1, "angeordnet sein, umschließen", "angeordnet sind, umschließen"},  // 81
+    {2, "miliers", "milliers"},  // 82
+    {4, "prima di poterle distruggerle", "prima di poterle distruggere"},  // 83
+    {1, "Flugfähigkeit ermöglichen ihnen", "Flugfähigkeit ermöglicht ihnen"},  // 84
+    {1, "widerstandsfähig, bieten ihnen", "widerstandsfähig, bietet ihnen"},  // 85
+    {1, "vorrübergehend", "vorübergehend"},  // 86
+    {1, "All diese Waffensystem lassen", "All diese Waffensysteme lassen"},  // 87
+    {2, "l'infanterie porte une", "l'infanterie portent une"},  // 88
+    {1, "generieren, dass sie effektiv for", "generieren, das sie effektiv vor"},  // 89
+    {2, "Gragnol Adult", "Gragnol adulte"},  // 90
+    {3, "seres mezquinos", "seres feroces"},  // 91
+    {2, "organsime", "organisme"},  // 92
+    {2, "protègeant", "protégeant"},  // 93
+    {1, "Morphology:", "Morphologie:"},  // 94
+    {2, "Morpholgie", "Morphologie"},  // 95
+    {4, "delle forte correnti", "delle forti correnti"},  // 96
+    {1, "Verletzungsfgefahr", "Verletzungsgefahr"},  // 97
+    {3, "entrdo", "entrado"},  // 98
+    {2, "recommendé", "recommandé"},  // 99
+    {2, "recommendée", "recommandée"},  // 100
+    {3, "faacultad", "facultad"},  // 101
+    {3, "arrrogante", "arrogante"},  // 102
+    {3, "solitatario", "solitario"},  // 103
+    {1, "Ebenblider", "Ebenbilder"},  // 104
+    {3, "si no de robots", "sino de robots"},  // 105
+    {3, "kinéticos", "cinéticos"},  // 106
+    {1, "Kyrokinese", "Kryokinese"},  // 107
+    {3, "Escudo invulnerable.", "Crioquinesis limitada activa."},  // 108
+    {1, "zu recht ihren", "zu Recht ihren"},  // 109
+    {2, "d'arbordage", "d'abordage"},  // 110
+    {1, "bespiellose", "beispiellose"},  // 111
+    {4, "la forma peculiari", "la forma peculiare"},  // 112
+    {1, "Charakteristken", "Charakteristiken"},  // 113
+    {1, "begeehrten", "begehrten"},  // 114
+    {2, "un chasseur très prisé", "une chasseuse très prisée"},  // 115
+    {1, "Advanced Aerotrooper&pop;", "Aurora-Einheit 242&pop;"},  // 116
+    {3, "\"Cerebro Padre\"", "\"el Otro Cerebro\""},  // 117
+    {1, "Korrakks", "Korakks"},  // 118
+    {1, "Angiffen", "Angriffen"},  // 119
+    {3, "Pazhita", "Phazita"},  // 120
+    {3, "Saltón del Phazon", "Saltamontes de Phazon"},  // 121
+    {3, "Este tipo de saltones", "Este tipo de saltamontes"},  // 122
+    {1, "emfindlich", "empfindlich"},  // 123
+    {2, "Morphologie: reptilicus", "Morphologie: Reptilicus"},  // 124
+    {2, "pièger", "piéger"},  // 125
+    {1, "konstuiert", "konstruiert"},  // 126
+    {1, "ein Schwam", "ein Schwarm"},  // 127
+    {4, "Vehicle: T.T.C.", "Veicolo: T.T.C."},  // 128
+    {3, "Soldado de choque.\nBlindaje de", "Pirata de choque.\nBlindaje de"},  // 129
+    {3, "sobreexposión", "sobreexposición"},  // 130
+    {3, "y comparte la mayor parte", "y comparten la mayor parte"},  // 131
+    {1, "Aglität", "Agilität"},  // 132
+    {4, "Nuogolobot", "Nugolobot"},  // 133
+    {1, "widerstandfähig", "widerstandsfähig"},  // 134
+    {1, "Offensichtilich", "Offensichtlich"},  // 135
+    {1, "Enwicklungsteams", "Entwicklungsteams"},  // 136
+    {3, "proceso continua", "proceso continúa"},  // 137
+    {4, "riempendo", "riempiendo"},  // 138
+    {2, "Vunérable", "Vulnérable"},  // 139
+    {3, "casi todos tipos de disparo", "casi todo tipo de disparo"},  // 140
+    {1, "Polariserung", "Polarisierung"},  // 141
+    {3, "a dejado un punto", "ha dejado un punto"},  // 142
+    {3, "maquinaria que usada", "maquinaria que usa"},  // 143
+    {3, "Campeón Berseker", "Campeón poseído"},  // 144
+    {3, "surgen algún efecto", "surten algún efecto"},  // 145
+    {3, "devuelven os proyectiles", "devuelven los proyectiles"},  // 146
+    {1, "bezeichet", "bezeichnet"},  // 147
+    {3, "Volador, explosivo y rápido.\nEliminar a distancia.", "Acecha en el techo y se lanza\nen picado sobre quien se acerca."},  // 148
+    {3, "prganismo", "organismo"},  // 149
+    {1, "gifitge", "giftige"},  // 150
+    {2, "bléssés", "blessés"},  // 151
+    {3, "alimeta", "alimenta"},  // 152
+    {3, "loq ue", "lo que"},  // 153
+    {3, "descomposición. normalmente", "descomposición. Normalmente"},  // 154
+    {2, "immobilliser", "immobiliser"},  // 155
+    {2, "nait d", "naît d"},  // 156
+    {1, "Hussaren", "Husaren"},  // 157
+    {1, "Bermerkenswert", "Bemerkenswert"},  // 158
+    {1, "Hussar", "Husar"},  // 159
+    {1, "die starke Bande, die Husaren", "das starke Band, das Husaren"},  // 160
+    {3, "Soldado de choque pavés", "Soldado pirata pavés"},  // 161
+    {3, "los soldados no son excepcionalmente listos y ", ""},  // 162
+    {4, "riservato dalle truppe", "riservato alle truppe"},  // 163
+    {1, "durch enge Bereichen", "durch enge Bereiche"},  // 164
+    {2, "dangeureuse", "dangereuse"},  // 165
+    {1, "morpende", "morphende"},  // 166
+    {1, "Bedrophung", "Bedrohung"},  // 167
+    {1, "Degenaration", "Degeneration"},  // 168
+    {3, "Escupe veneno de Phazon.\nVulnerable a los ataques de frío.", "Ataca con espolones afilados.\nVulnerable a los ataques de frío."},  // 169
+    {3, "son los más ineptos soldados de todos los tiempos", "son, en su mayoría, soldados ineptos que aún no han muerto en combate"},  // 170
+    {3, "dfue", "fue"},  // 171
+    {3, "Phazite Armored Trooper&pop;", "Soldado de phazita&pop;"},  // 172
+    {3, "&just=left;la armadura de Phazita", "&just=left;La armadura de phazita"},  // 173
+    {3, "aún a costa", "aun a costa"},  // 174
+    {3, "con un pila de Phazon", "con una pila de Phazon"},  // 175
+    {3, "Rayo y Morfosfera activos", "Rayo y Turbosfera activos"},  // 176
+    {1, "Kriminiellen", "Kriminellen"},  // 177
+    {1, "Erfassungsystem", "Erfassungssystem"},  // 178
+    {3, "Alerta: nueva habilidad. \nRayo de Phazon detectado.", "Su armadura de phazita se destruye\ncon sus propios ataques de Phazon."},  // 179
+    {1, "Charaktersitk", "Charakteristik"},  // 180
+    {1, "im Nachkampf", "im Nahkampf"},  // 181
+    {1, "Mecha-Ridley", "Meta-Ridley"},  // 182
+    {2, "Morphologie: méta Ridley", "Morphologie: Méta Ridley"},  // 183
+    {3, "muy poco ejemplares", "muy pocos ejemplares"},  // 184
+    {2, "négligable", "négligeable"},  // 185
+    {1, "von unschätzbaren Wert", "von unschätzbarem Wert"},  // 186
+    {3, nullptr, "&push;&main-color=#E67E00FF;Grumete blindado pavés&pop;\n&just=left;Su armadura básica les da más resistencia, aunque es ligera y vulnerable a las explosiones. Sus escudos les resultan muy útiles en combate: resisten casi todas las armas ligeras, pero no los ataques de Phazon. Si se los arrancas, quedan expuestos."},  // 187
+    {1, "immer noch soviel Nährstoffe", "immer noch so viele Nährstoffe"},  // 188
+    {1, "Verteidgungssysteme", "Verteidigungssysteme"},  // 189
+    {3, "además de confundir al enemigo", "busca la forma de aturdirlo"},  // 190
+    {3, "una armadura y su ha sido tratada", "una armadura que ha sido tratada"},  // 191
+    {2, "dégâts.\nvulnérable aux", "dégâts.\nVulnérable aux"},  // 192
+    {2, "la tête endommagé,", "la tête endommagée,"},  // 193
+    {2, "attibuts", "attributs"},  // 194
+    {3, "Boca vulnerable.\nAtaca con tentáculos acorazados.", "Si dañas el interior de su cabeza,\npodrás arrancarle los tentáculos."},  // 195
+    {1, "instandgestetzt", "instandgesetzt"},  // 196
+    {3, "les hacen resistentes a muchos tipo de armas", "los hace resistentes a muchos tipos de armas"},  // 197
+    {2, "recommendées", "recommandées"},  // 198
+    {4, nullptr, "&push;&main-color=#E67E00FF;Scudo Raggi multiblocco&pop;\n&just=left;Questo tipo di Scudo Raggi è dotato di più meccanismi di chiusura. Per disattivarli e rimuovere lo scudo è necessario colpire tutti i bersagli contemporaneamente."},  // 199
+    {1, "ereichen", "erreichen"},  // 200
+    {2, "accélerer", "accélérer"},  // 201
+    {1, "einen Halt zum Hochzuziehen", "einen Halt zum Hochziehen"},  // 202
+    {4, "Phazee", "Phaaze"},  // 203
+    {3, "brites", "brotes"},  // 204
+    {3, "Traje anticontaminación", "Campo Aislante"},  // 205
+    {3, "almecenamiento", "almacenamiento"},  // 206
+    {4, nullptr, "&push;&main-color=#E67E00FF;Scudo Raggi fisso&pop;\n&just=left;Gli Scudi Raggi fissi si distinguono perché spesso dispongono di un sistema di chiusura principale, di solito formato da più blocchi di sgancio da colpire in sequenza. Una volta disattivato il sistema di chiusura, lo scudo può essere rimosso. I colpi delle armi non bastano a danneggiarlo, ma si può strappare facilmente con una trazione decisa."},  // 207
+    {3, "la unidad ya cumplido", "la unidad ya ha cumplido"},  // 208
+    {2, "souffre&pop;", "soufre&pop;"},  // 209
+    {1, "hochentwicklte", "hochentwickelte"},  // 210
+    {3, "mientras uses el modo Lazo.", "mientras uses el modo Liana."},  // 211
+    {1, "Spiderball", "Spider Ball"},  // 212
+    {1, "widerstandsfähgien", "widerstandsfähigen"},  // 213
+    {3, "cantidad grandes", "cantidades grandes"},  // 214
+    {1, "duch", "durch"},  // 215
+    {4, "Sono le armi più pesanti riescono", "Solo le armi più pesanti riescono"},  // 216
+    {1, "mit hochfrequentem Beam-Waffen", "mit hochfrequenten Beam-Waffen"},  // 217
+    {2, "peuvent être soulevé par", "peuvent être soulevés par"},  // 218
+    {1, "Exemplate", "Exemplare"},  // 219
+    {1, "Satelliteninformation zeigen", "Satelliteninformationen zeigen"},  // 220
+    {2, "détruisants", "détruisant"},  // 221
+    {3, "satelite", "satélite"},  // 222
+    {3, "los los habitantes", "los habitantes"},  // 223
+    {3, "ujna", "una"},  // 224
+    {4, "contenitori ha spinto", "contenitori hanno spinto"},  // 225
+    {3, "Cieloab", "Cielolab"},  // 226
+    {3, "Recupera 50 cápsulas.", "Recupera 25 unidades."},  // 227
+    {3, "que les permite resistir los rayos menos potentes", "que no resiste ni los rayos menos potentes"},  // 228
+    {3, "podrá a prueba", "pondrá a prueba"},  // 229
+    {1, "Galactische", "Galaktische"},  // 230
+    {1, "sindÜberfälle", "sind Überfälle"},  // 231
+    {3, "Visor de Combate&pop;&just=left;", "Visor de Combate&pop;\n&just=left;"},  // 232
+    {3, "Selector Rápido", "Visor General"},  // 233
+    {3, "Morfoesfera", "Morfosfera"},  // 234
+    {4, "immagazinato", "immagazzinato"},  // 235
+    {1, "Aufgeladende", "Aufgeladene"},  // 236
+    {1, "Schuß", "Schuss"},  // 237
+    {2, "signfie", "signifie"},  // 238
+    {2, "piel d'énergie", "pile d'énergie"},  // 239
+    {3, "Visor Radiográfico", "Visor de Rayos X"},  // 240
+    {3, "detrás de una armadura de Phazon", "detrás de una armadura de phazita"},  // 241
+    {3, "Escudo Antigás", "Campo Aislante"},  // 242
+    {3, "gel combustible", "Gel Fuel"},  // 243
+    {3, "que puedo dar es limitado", "que puedes dar es limitado"},  // 244
+    {3, "La Bomba&pop;&just=left;", "La Bomba&pop;\n&just=left;"},  // 245
+    {3, "podré permanecer viva.", "podrás permanecer con vida."},  // 246
+    {3, "Puedo recargar los tanques", "Puedes recargar los tanques"},  // 247
+    {3, "Estaciones de Guardado o en mi nave.", "Estaciones de Guardado o en tu nave."},  // 248
+    {3, "Visor de Comando", "Visor de Órdenes"},  // 249
+    {3, "icono de comando", "icono de órdenes"},  // 250
+    {3, "Rayo Grúa - Nave", "Grúa de la nave"},  // 251
+    {1, "Extras-Menu", "Extras-Menü"},  // 252
+    {2, "inconu", "inconnu"},  // 253
+    {3, "puesto de&push;", "puesto de &push;"},  // 254
+    {3, "Puedo usar el Turbo", "Puedes usar el Turbo"},  // 255
+    {3, "lanzándome contra ellos", "lanzándote contra ellos"},  // 256
+    {3, "La Turbosfera&pop;&just=left;", "La Turbosfera&pop;\n&just=left;"},  // 257
+    {3, "de ellas, Mantén", "de ellas, mantén"},  // 258
+    {3, "para no mantener el rayo", "para mantener el rayo"},  // 259
+    {3, "Punto de Enganche Point", "Punto de Enganche"},  // 260
+    {3, "el Stick de Control", "la Palanca de Control"},  // 261
+    {3, "conectada a acceso de personal", "conectada al acceso de personal"},  // 262
+    {3, "Tarjetas de amigo&pop;&just=left;", "Tarjetas de amigo&pop;\n&just=left;"},  // 263
+    {4, "immagazinata", "immagazzinata"},  // 264
+    {3, "A medida que vaya adquiriendo nuevos módulos, podré usar", "A medida que adquieras nuevos módulos, podrás usar"},  // 265
+    {3, "Visor de Comando&pop;&just=left; se utiliza", "Visor de Órdenes&pop;\n&just=left;Se utiliza"},  // 266
+    {3, "iconos de comando", "iconos de órdenes"},  // 267
+    {3, "Misiles que encuentre aumentará", "Misiles que encuentres aumentará"},  // 268
+    {3, "Misiles que puedo llevar.", "Misiles que puedes llevar."},  // 269
+    {3, "no stá", "no está"},  // 270
+    {3, "anteriosres", "anteriores"},  // 271
+    {3, "desconocidoUnknown", "desconocido"},  // 272
+    {3, "Cuando use este visor, no podré disparar ninguna arma.", "Mientras uses este visor, no podrás disparar."},  // 273
+    {1, "Überladungsszustand", "Überladungszustand"},  // 274
+    {3, "permanerce", "permanecer"},  // 275
+    {3, "Necesito controlar mis reservas para lograr", "Controla tus reservas para"},  // 276
+    {3, "permanecer en Hiper-estado", "permanecer en hiperestado"},  // 277
+    {3, "créditos dorado", "créditos dorados"},  // 278
+    {3, "No debo olvidarme de recoger", "Recoge"},  // 279
+    {3, "la energía que encuentre para cargarlo.", "la energía que encuentres para recargarlo."},  // 280
+    {3, "prender reducir a cenizas", "reducir a cenizas"},  // 281
+    {3, "Cada expansión me permite", "Cada expansión te permite"},  // 282
+    {3, "Puedo recargar el Lanzamisiles", "Puedes recargar el Lanzamisiles"},  // 283
+    {3, "Estaciones de Munición o en mi nave.", "Estaciones de Munición o en tu nave."},  // 284
+    {3, "tanto a enemigos y como a", "tanto a enemigos como a"},  // 285
+    {3, ". también puedes", ". También puedes"},  // 286
+    {1, "diesen Rückschlagen", "diesen Rückschlägen"},  // 287
+    {3, "Elyssia", "Elysia"},  // 288
+    {3, "Gohr", "Ghor"},  // 289
+    {3, "estos contratiempo", "estos contratiempos"},  // 290
+    {3, "si no que también", "sino que también"},  // 291
+    {1, "in die Barberei", "in die Barbarei"},  // 292
+    {3, "Bryo", "Bryyo"},  // 293
+    {4, "Dimenticata nel suo esilio, diventata", "Dimenticato nel suo esilio, diventato"},  // 294
+    {4, "l'ultima Signora della Scienza", "l'ultimo Signore della Scienza"},  // 295
+    {4, "me stessa", "me stesso"},  // 296
+    {1, "engültig", "endgültig"},  // 297
+    {1, "Dei Weisheit", "Die Weisheit"},  // 298
+    {2, "Il ne nous fallu", "Il ne nous fallut"},  // 299
+    {2, "stationet", "station et"},  // 300
+    {2, "Pirates eux-même.", "Pirates eux-mêmes."},  // 301
+    {3, "espacieles", "espaciales"},  // 302
+    {3, "enfretamiento", "enfrentamiento"},  // 303
+    {3, "confirmarion", "confirmaron"},  // 304
+    {3, "todo estaban contaminados", "todos estaban contaminados"},  // 305
+    {2, "la scienc,", "la science,"},  // 306
+    {1, "des öfteren", "des Öfteren"},  // 307
+    {3, "Samus oscura", "Samus Oscura"},  // 308
+    {4, "insaguinato", "insanguinato"},  // 309
+    {2, "et la secouru.", "et la secourus."},  // 310
+    {2, "après acalamité", "après calamité"},  // 311
+    {3, "absorbienron las contaminación", "absorbieron la contaminación"},  // 312
+    {1, "grßen", "großen"},  // 313
+    {1, "Loyaliät", "Loyalität"},  // 314
+    {3, "gigantesca nave interestelar", "gigantesca bestia interestelar"},  // 315
+    {3, "nuestra gloria líder", "nuestra gloriosa líder"},  // 316
+    {3, "por los Elysian,", "por los elysios,"},  // 317
+    {1, "Kampfapells", "Kampfappells"},  // 318
+    {1, "Gemäß der Sicherheitsprotokoll", "Gemäß dem Sicherheitsprotokoll"},  // 319
+    {3, "Un flota", "Una flota"},  // 320
+    {1, "modifizerter", "modifizierter"},  // 321
+    {1, "danch", "danach"},  // 322
+    {1, "unseren Feinden Demut lehren", "unsere Feinde Demut lehren"},  // 323
+    {3, "naves. la propia", "naves. La propia"},  // 324
+    {4, "Data moved to Logbook for review.", "Dati scaricati nel Registro per ulteriore consultazione."},  // 325
+    {1, "sukkzessive", "sukzessive"},  // 326
+    {2, "J'ai construis", "J'ai construit"},  // 327
+    {2, "en s'adaptant", "en m'adaptant"},  // 328
+    {4, "l'unica Signora della Scienza", "l'unico Signore della Scienza"},  // 329
+    {3, "600 llego", "600 llegó"},  // 330
+    {1, "fröhnte", "frönte"},  // 331
+    {1, "Pfade der Leere", "Pfade der Lehre"},  // 332
+    {1, "Überzahl wurde der Valhalla", "Überzahl wurden der Valhalla"},  // 333
+    {3, "VH-657", "VH-357"},  // 334
+    {3, "maniobras en Titus", "maniobras en Tivus"},  // 335
+    {1, "Millitär", "Militär"},  // 336
+    {2, "chantiers navaux", "chantiers navals"},  // 337
+    {1, "Kurz Zeit später", "Kurze Zeit später"},  // 338
+    {2, "succés", "succès"},  // 339
+    {2, "developpement", "développement"},  // 340
+    {2, "a enquêté et à récupéré", "a enquêté et a récupéré"},  // 341
+    {3, "Fichero FG AN-044.\n(Incidente Valhalla)", "Fichero FG AN-044.\n(Incidente de Anhur)"},  // 342
+    {3, "acabo cayendo", "acabó cayendo"},  // 343
+    {3, "Incidente de Anhur&pop;&just=left;", "Incidente de Anhur&pop;\n&just=left;"},  // 344
+    {1, "nichts entgegensetzen", "nichts entgegenzusetzen"},  // 345
+    {2, "Fuir n'aurait servir", "Fuir n'aurait servi"},  // 346
+    {2, "nous auraient poursuivi sans", "nous auraient poursuivis sans"},  // 347
+    {3, "un explosión", "una explosión"},  // 348
+    {3, "no puede repeler", "no pude repeler"},  // 349
+    {3, "fin de mundo", "fin del mundo"},  // 350
+    {3, "nuestro nobles", "nuestros nobles"},  // 351
+    {1, "Der Treueeide vergangener", "Den Treueeiden vergangener"},  // 352
+    {3, "reponsabilidad", "responsabilidad"},  // 353
+    {4, "primative", "primitive"},  // 354
+    {3, "camarotas", "camarotes"},  // 355
+    {3, "Como siempre, su plan sorprendentemente sencillo.", "Como siempre, su plan era único y excelente."},  // 356
+    {3, "Modificamos su gran nave y la llenamos", "Modificamos su gran bestia estelar y la llenamos"},  // 357
+    {1, "radioktives", "radioaktives"},  // 358
+    {3, "proviene de fuera del espacio de la Federación", "proviene de fuera de la galaxia"},  // 359
+    {2, "avons été témoin d'", "avons été témoins d'"},  // 360
+    {3, "regaloGift", "regalo"},  // 361
+    {1, "Olypmpus", "Olympus"},  // 362
+    {4, "pianetaNorion", "pianeta Norion"},  // 363
+    {1, "Freudesgesängen", "Freudengesängen"},  // 364
+    {3, "Bryonnis", "Bryyonnis"},  // 365
+    {2, "poursuivimes", "poursuivîmes"},  // 366
+    {3, "ciencia dejo de", "ciencia dejó de"},  // 367
+    {2, "traîté", "traité"},  // 368
+    {3, "Hace hace", "Hace"},  // 369
+    {1, "Mermale", "Merkmale"},  // 370
+    {1, "gößte", "größte"},  // 371
+    {1, "metamorphe Fähigkeit, die denen", "metamorphe Fähigkeiten, die denen"},  // 372
+    {3, "Fichero GD-202.\n(Cazarrecompensas Ghor)", "Fichero GD-202.\n(Cazarrecompensas Gandrayda)"},  // 373
+    {2, "Seul 6%", "Seuls 6%"},  // 374
+    {3, "vuelte", "vuelve"},  // 375
+    {1, "föderierten Freunden bei", "föderierten Freunde bei"},  // 376
+    {3, "cominucarse", "comunicarse"},  // 377
+    {3, "entre ella a grandes", "entre ellas a grandes"},  // 378
+    {1, "Observationssatteliten", "Observationssatelliten"},  // 379
+    {3, "informacióon", "información"},  // 380
+    {3, "hasta los piratas usan trajes especiales.", "los piratas usan un escudo especial en el traje que los protege."},  // 381
+    {3, "Con uno de esos trajes, se podría", "Con uno de esos escudos, se podría"},  // 382
+    {4, "porterla", "poterla"},  // 383
+    {3, "la NF Olimpo", "la NFG Olimpo"},  // 384
+    {1, "Vor ihnen liegt", "Vor Ihnen liegt"},  // 385
+    {3, "reiniciar al Unidad", "reiniciar la Unidad"},  // 386
+    {2, "platefrome", "plateforme"},  // 387
+    {3, "Para dejar de caer la bomba", "Para dejar caer la bomba"},  // 388
+    {4, "La boma", "La bomba"},  // 389
+    {2, "Cèlestius", "Célestius"},  // 390
+    {3, "INFORMATION:", "DATOS:"},  // 391
+    {3, "que hemos recuperado el cañón de plasma hay que", "que tienes el cañón de plasma, hay que"},  // 392
+    {3, "un sonda", "una sonda"},  // 393
+    {3, "La Federación sabía que puede contar contigo.", "Sabía que la Federación podía contar contigo."},  // 394
+    {3, "contigo. ya he dado", "contigo. Ya he dado"},  // 395
+    {1, "können Sie sein Satellitenverbindung", "können Sie seine Satellitenverbindung"},  // 396
+    {3, "se estrello", "se estrelló"},  // 397
+    {3, "tendríamos accedo", "tendríamos acceso"},  // 398
+    {3, "una nave la Federación", "una nave de la Federación"},  // 399
+    {3, "el informa", "el informe"},  // 400
+    {3, "en Bryyo ha revelado", "en Bryyo han revelado"},  // 401
+    {4, "Perquisicilo", "Perquisiscilo"},  // 402
+    {3, "no es posible atacar a la cría.", "no es posible atacar la semilla."},  // 403
+    {3, "obligar a la cría a abrir", "obligar a la nave a abrir"},  // 404
+    {3, "&&push;", "&push;"},  // 405
+    {3, "ontener", "obtener"},  // 406
+    {1, "Postionen", "Positionen"},  // 407
+    {3, "¡Sacad los salvavidas!", "¡Lanzad las naves salvavidas!"},  // 408
+    {3, "volved a posición Zeta", "volved a la posición Theta"},  // 409
+    {1, "erinneren", "erinnern"},  // 410
+    {3, "Hay una Estación de Cargado el otro lado de la pasarela.", "Hay una Estación de Recarga al otro lado de la pasarela."},  // 411
+    {4, "per l'AU.", "per l'UA."},  // 412
+    {3, nullptr, "Gracias por tu ayuda, Samus. Las compuertas blindadas se han cerrado, así que tendrás que buscar otro camino para volver a tu nave."},  // 413
+    {3, "Puesto de observación del puerto", "Mirador de babor"},  // 414
+    {3, "con quienes se juegan los cuartos", "con quién se la están jugando"},  // 415
+    {3, "La escotilla de seguridad están montadas", "Las escotillas de seguridad están montadas"},  // 416
+    {3, "en sentido reloj", "en el sentido de las agujas del reloj"},  // 417
+    {3, "accededar", "acceder"},  // 418
+    {3, "en sentido antirreloj", "en sentido contrario a las agujas del reloj"},  // 419
+    {1, "als Kopfjäger", "als Kopfgeldjäger"},  // 420
+    {1, "Idividuums", "Individuums"},  // 421
+    {3, "punte", "puente"},  // 422
+    {1, "mit angrenzenden Steuerterminal", "mit angrenzendem Steuerterminal"},  // 423
+    {4, "Il terminal controlla", "Il terminale controlla"},  // 424
+    {3, "También hay una Estación de Guardado por si la necesitases.", "También hay una Estación de Recarga por si la necesitas."},  // 425
+    {4, "Accesso accessore", "Accesso ascensore"},  // 426
+    {3, "Un medida", "Una medida"},  // 427
+    {3, "¿como van", "¿cómo van"},  // 428
+    {3, "En ese caso, es ciertamente una lástima.", "Entonces es una pena que no estuvieras."},  // 429
+    {3, "Pero aun somos", "Pero aún somos"},  // 430
+    {3, "Sector Zero", "Sector Cero"},  // 431
+    {4, "ad amministrare il vaccino", "a somministrare il vaccino"},  // 432
+    {4, "Multi torretta", "Multitorretta"},  // 433
+    {1, "während wir ihren Anzug", "während wir Ihren Anzug"},  // 434
+    {1, "welch gewaltigen Kräfte", "welch gewaltige Kräfte"},  // 435
+    {3, "trajes. llevaban", "trajes. Llevaban"},  // 436
+    {3, "desvastador", "devastador"},  // 437
+    {3, "la Pila de Phazon. Úsalo bien.", "la Pila de Phazon. Úsala bien."},  // 438
+    {3, "Puedes irte ya. ¡Gracias!", "Puedes irte ya. ¡Buena suerte!"},  // 439
+    {2, "epuisée", "épuisée"},  // 440
+    {3, "Se han descargando", "Se han descargado"},  // 441
+    {2, "supérieur sont rétractés", "supérieur sont rétractées"},  // 442
+    {3, "mecanismo e las", "mecanismo de las"},  // 443
+    {3, "Despósito", "Depósito"},  // 444
+    {3, "Los controles del casco", "Los controles de navegación"},  // 445
+    {2, "Réorientation du vaisseau terminé.", "Réorientation du vaisseau terminée."},  // 446
+    {3, "Curso fijo.", "Rumbo fijado."},  // 447
+    {2, "réparatations", "réparations"},  // 448
+    {1, "Traningsdrohnen", "Trainingsdrohnen"},  // 449
+    {3, "&just=center;Usar &image=", "&just=center;Usa &image="},  // 450
+    {1, "Wilkommen", "Willkommen"},  // 451
+    {3, "el Phazon que transportaba.", "el Phazon que transportaban."},  // 452
+    {3, "Esta cañón", "Este cañón"},  // 453
+    {3, "Sistema giroscópico activado.", "Sistema giroscópico desactivado."},  // 454
+    {3, "Está en modo automático.", "Parece que lo han apagado."},  // 455
+    {4, "un Salto Bomba", "un salto"},  // 456
+    {2, "brûlures\nfaite par", "brûlures\nfaites par"},  // 457
+    {3, "Los tres raíles estén", "Los tres raíles están"},  // 458
+    {2, "fontionne", "fonctionne"},  // 459
+    {1, "für uns beiden doch", "für uns beide doch"},  // 460
+    {3, "forzaso", "forzoso"},  // 461
+    {4, "&else;Energy Cell&endif;", "&else;Nucleo Energia&endif;"},  // 462
+    {3, "La corteza de los brotes de Phazon parecen ser invulnerables", "La corteza de los brotes de Phazon parece ser invulnerable"},  // 463
+    {3, "suelen mostran", "suelen mostrar"},  // 464
+    {1, "&main-color=#B3B300;schimmernde&pop; Objekte erfassen.", "&push;&main-color=#B3B300;schimmernde&pop; Objekte zu erfassen."},  // 465
+    {1, "Verteidgungssystem", "Verteidigungssystem"},  // 466
+    {1, "Übebrückung", "Überbrückung"},  // 467
+    {3, "Gracias, pastelito.", "Gracias, Sammy."},  // 468
+    {4, "&image=0xE8D9FB7A41321CE6;", "&image=0x669DE4B24CC08FFF;"},  // 469
+    {3, "envia", "envía"},  // 470
+    {3, "Eje del generador", "Pozo del generador"},  // 471
+    {3, "llegar arriba tiempo", "llegar arriba a tiempo"},  // 472
+    {3, nullptr, "¡Tranquila, que somos los buenos! La justicia siempre triunfa y todo eso... ¿verdad, Samus?"},  // 473
+    {1, "Wrack einers", "Wrack eines"},  // 474
+    {3, "grieta en el caso", "grieta en el casco"},  // 475
+    {3, "Parece un objeto", "Parece que un objeto"},  // 476
+    {3, "pedazos. la unidad", "pedazos. La unidad"},  // 477
+    {3, "perdió a vida", "perdió la vida"},  // 478
+    {1, "Steuermechanimus", "Steuermechanismus"},  // 479
+    {1, "ZurAusrichtung", "Zur Ausrichtung"},  // 480
+    {3, "enrgía", "energía"},  // 481
+    {3, "pero aun funciona", "pero aún funciona"},  // 482
+    {3, "Quemaduras de primer grado.", "Quemaduras graves de energía."},  // 483
+    {2, "auxilliaire", "auxiliaire"},  // 484
+    {1, "mit starken Ablagerung von", "mit starken Ablagerungen von"},  // 485
+    {1, "Organimus", "Organismus"},  // 486
+    {1, "Austretrendes", "Austretendes"},  // 487
+    {3, "Cógido", "Código"},  // 488
+    {3, "las estructura", "la estructura"},  // 489
+    {3, "este informa", "este informe"},  // 490
+    {4, "emoraggia", "emorragia"},  // 491
+    {3, "Muerte causa por", "Muerte causada por"},  // 492
+    {3, "un gladiador primario", "un gladiador de los ejércitos primarios"},  // 493
+    {1, "achten", "siebten"},  // 494
+    {2, "Ceci représenté", "Ceci représente"},  // 495
+    {4, "acciacio", "acciaio"},  // 496
+    {2, "de la structure pourraient le faire", "de la structure pourrait le faire"},  // 497
+    {3, "golem", "gólem"},  // 498
+    {2, "Seules ses bulbes", "Seuls ses bulbes"},  // 499
+    {3, "dependen de por completo", "dependen por completo"},  // 500
+    {3, "El panel está conectada", "El panel está conectado"},  // 501
+    {3, "El cañón pirata ha sido destruida", "El cañón pirata ha sido destruido"},  // 502
+    {3, "Necesitas mejor equipamiento para llegar a él.", "Un rayo de alta frecuencia podría atravesarlo."},  // 503
+    {3, "La bese", "La base"},  // 504
+    {3, "Un señal", "Una señal"},  // 505
+    {1, "Störtechologie", "Störtechnologie"},  // 506
+    {3, nullptr, "&just=center;Tira del mando hacia atrás y luego empújalo hacia delante para bombear."},  // 507
+    {3, "cernanas", "cercanas"},  // 508
+    {4, "ghiaccio.\nInvulnerabili alle", "ghiaccio.\nInvulnerabile alle"},  // 509
+    {3, "La sistema", "El sistema"},  // 510
+    {1, "voll auslastet", "voll ausgelastet"},  // 511
+    {4, "immagazinamento", "immagazzinamento"},  // 512
+    {3, "bordes &push;&main-color=#4E9761;verde&pop;", "bordes &push;&main-color=#4E9761;verdes&pop;"},  // 513
+    {3, "enegía", "energía"},  // 514
+    {1, "Endpostition", "Endposition"},  // 515
+    {3, "laviatán", "leviatán"},  // 516
+    {3, "Cuebas", "Cuevas"},  // 517
+    {3, "Una arma", "Un arma"},  // 518
+    {3, "Barrra", "Barra"},  // 519
+    {1, "vereendet", "verendet"},  // 520
+    {3, "ultraresistente", "ultrarresistente"},  // 521
+    {1, "Scans deutet an", "Scan deutet an"},  // 522
+    {3, "estás estatuas", "estas estatuas"},  // 523
+    {3, "Golem", "Gólem"},  // 524
+    {1, "Sicherheitsssperren", "Sicherheitssperren"},  // 525
+    {2, "suffisament", "suffisamment"},  // 526
+    {3, "con al configuración", "con la configuración"},  // 527
+    {2, "retractée", "rétractée"},  // 528
+    {1, "Beam-Geschüz", "Beam-Geschütz"},  // 529
+    {1, "Bombardment", "Bombardement"},  // 530
+    {3, "Para que intenta", "Parece que intenta"},  // 531
+    {3, "de la acantilado", "del acantilado"},  // 532
+    {4, "sorrtto dai", "sorretto dai"},  // 533
+    {3, "en este posición", "en esta posición"},  // 534
+    {3, "Puertas defensivas", "Patio antiguo"},  // 535
+    {3, "suministra energía el escudo", "suministra energía al escudo"},  // 536
+    {3, "estás armas", "estas armas"},  // 537
+    {3, "Pasaje de la torreta norte", "Patio de la torreta norte"},  // 538
+    {2, "Uilisez", "Utilisez"},  // 539
+    {2, "desactivé", "désactivé"},  // 540
+    {3, "Torreta norte", "Pasaje de la torreta norte"},  // 541
+    {1, "Schrapnel", "Schrapnell"},  // 542
+    {1, "DIstanz", "Distanz"},  // 543
+    {4, "Fare detonare", "Far detonare"},  // 544
+    {3, "son\nvulnerable a las explosiones", "son\nvulnerables a las explosiones"},  // 545
+    {1, "Dronen", "Drohnen"},  // 546
+    {3, "mientas", "mientras"},  // 547
+    {1, "Waffenystem", "Waffensystem"},  // 548
+    {3, "las arms de", "las armas de"},  // 549
+    {3, "Golems", "Gólems"},  // 550
+    {1, "erneut aktiveren", "erneut aktivieren"},  // 551
+    {1, "Fließgeschwindgkeit", "Fließgeschwindigkeit"},  // 552
+    {3, "Torreta sur", "Patio de la torreta sur"},  // 553
+    {4, "ausialiaria", "ausiliaria"},  // 554
+    {1, "Gslyss, ein wichtiger und einflussreicher Klan", "Gslyss, einen wichtigen und einflussreichen Klan"},  // 555
+    {1, "entgegenahm", "entgegennahm"},  // 556
+    {3, "para seguir saltando hacia la superficie", "para seguir saltando pared arriba"},  // 557
+    {1, "Errrichtung", "Errichtung"},  // 558
+    {3, "Estación Zipline", "Estación de tirolina"},  // 559
+    {3, "red principal e Cielolab", "red principal de Cielolab"},  // 560
+    {3, "Se detecta signos", "Se detectan signos"},  // 561
+    {1, "Phazon-Versuchung", "Phazon-Verseuchung"},  // 562
+    {3, "conctada", "conectada"},  // 563
+    {3, "Se la interrumpido", "Se ha interrumpido"},  // 564
+    {1, "Leviathans umsetzen.", "Leviathans umzusetzen."},  // 565
+    {3, "componentes necesario", "componentes necesarios"},  // 566
+    {3, "isla espolón. Rápido, no queda mucho tiempo.", "isla espolón y vuelve aquí."},  // 567
+    {3, "Esta tarea debe hacerse en modo manual. Samus.", "Esta tarea debe hacerse manualmente, Samus."},  // 568
+    {4, "sono statti", "sono stati"},  // 569
+    {1, "neu gewonnen Daten", "neu gewonnene Daten"},  // 570
+    {3, "Puente Heras", "Puente Hera"},  // 571
+    {3, "&image=0xF76434386E7D8B5C;Verduga", "Verduga"},  // 572
+    {3, "Verduga con estilo.", "Muerte con estilo."},  // 573
+    {2, "deconseillée", "déconseillée"},  // 574
+    {3, "puerte", "puerta"},  // 575
+    {3, "a las sala de máquinas", "a la sala de máquinas"},  // 576
+    {2, "Puit de", "Puits de"},  // 577
+    {3, "mantenimiendo", "mantenimiento"},  // 578
+    {1, "Sicherheitstation", "Sicherheitsstation"},  // 579
+    {3, "En interruptor", "El interruptor"},  // 580
+    {3, "rampla", "rampa"},  // 581
+    {1, "des Leitungssystem ist", "des Leitungssystems ist"},  // 582
+    {4, "Vaporbot", "Vaporobot"},  // 583
+    {3, "Requiere un flujo de descargas\ncinéticas para su activación.", "Ya se ha activado y está\ndesconectada de forma permanente."},  // 584
+    {1, "Enegiequellen", "Energiequellen"},  // 585
+    {3, "se ha caido", "se ha caído"},  // 586
+    {3, "todos lo blancos", "todos los blancos"},  // 587
+    {1, "der massiven Objekte Platz", "der massiven Objekten Platz"},  // 588
+    {4, "retrattitili", "retrattili"},  // 589
+    {2, "caspule", "capsule"},  // 590
+    {3, "de la la isla", "de la isla"},  // 591
+    {3, "lanzarla la cápsula", "lanzar la cápsula"},  // 592
+    {1, "Stillegung", "Stilllegung"},  // 593
+    {3, "posición. parece que", "posición. Parece que"},  // 594
+    {2, "sécuríté", "sécurité"},  // 595
+    {3, "Haz blanco en todo simultáneamente", "Haz blanco en todos simultáneamente"},  // 596
+    {3, "macanismo", "mecanismo"},  // 597
+    {3, "El parece haber", "El sujeto parece haber"},  // 598
+    {3, "sindica", "indica"},  // 599
+    {3, "la victima", "la víctima"},  // 600
+    {1, "zerstümmelt", "verstümmelt"},  // 601
+    {3, "La forma de vida ha sufrido amputaciones durante el combate.", "La forma de vida quedó malherida en combate y no pudo ponerse a salvo."},  // 602
+    {3, "extraido", "extraído"},  // 603
+    {3, "especimen", "espécimen"},  // 604
+    {3, nullptr, "Organismo desconocido.\nSus tejidos han empezado a disolverse\ndebido a varios experimentos."},  // 605
+    {3, "frágil. un impacto", "frágil. Un impacto"},  // 606
+    {3, "concta", "conecta"},  // 607
+    {4, "riprisitinare", "ripristinare"},  // 608
+    {3, "Puente Atenes", "Puente Atenea"},  // 609
+    {3, "Cuidado..", "Cuidado."},  // 610
+    {3, "La torre fresadora", "La torre de distribución"},  // 611
+    {3, "Mejora del traje:\nCampo de energía.", "Mejora del traje:\nCampo Aislante."},  // 612
+    {3, "El disco fresador", "El disco de distribución"},  // 613
+    {3, "al Stick de Control", "la Palanca de Control"},  // 614
+    {3, "Pastor del tanque metroide activo.", "Barrera del tanque metroide activa."},  // 615
+    {2, "deTallon", "de Tallon"},  // 616
+    {1, "Aktualisierte Statusbericht", "Aktualisierter Statusbericht"},  // 617
+    {1, "Metroid-Project", "Metroid-Projekt"},  // 618
+    {3, "El proyecto metroide \"Terror\"", "El proyecto metroide \"Dread\""},  // 619
+    {4, "sufficiente pe distruggerlo", "sufficiente per distruggerlo"},  // 620
+    {1, "kritischen System der Anlage", "kritischen Systeme der Anlage"},  // 621
+    {1, "Ihre Hife", "Ihre Hilfe"},  // 622
+    {3, "¡Hasta los piratas usan trajes especiales!", "He visto a los piratas usar un escudo especial en el traje que los protege de la lluvia."},  // 623
+    {1, "Position: Transit Station", "Position: Transitstation"},  // 624
+    {3, "tránsito 4-A.\nDestino: Minas.", "tránsito 1-B.\nConecta las zonas del centro de investigación."},  // 625
+    {2, "ingénieurie", "ingénierie"},  // 626
+    {3, "Organismo: gusano de arena.", "Organismo desconocido sin vida."},  // 627
+    {1, "des Gyro-Generator inaktiv", "des Gyro-Generators inaktiv"},  // 628
+    {3, "No se pude", "No se puede"},  // 629
+    {3, "tránsito 2-B.\nDestino: Centro de mando.", "tránsito 3-A.\nDestino: Centro de mando."},  // 630
+    {4, "&image=0x5FC17B1F30BAA7AE;", "&image=0xF4DCD3D318C1156C;"},  // 631
+    {2, "deverrouillée", "déverrouillée"},  // 632
+    {3, "acceder el Visor", "acceder al Visor"},  // 633
+    {1, "angrenzendas", "angrenzenden"},  // 634
+    {2, "surchagée", "surchargée"},  // 635
+    {1, "Verteidgungssystems", "Verteidigungssystems"},  // 636
+    {1, "Verteidigungsystem", "Verteidigungssystem"},  // 637
+    {1, "aller angrenzender Zugangstüren", "aller angrenzenden Zugangstüren"},  // 638
+    {4, "increbibilmente", "incredibilmente"},  // 639
+    {1, "Expresss", "Expresses"},  // 640
+    {3, "esta puerta. mantendremos", "esta puerta. Mantendremos"},  // 641
+    {3, "aleación talonina", "aleación talloniana"},  // 642
+    {3, "electricos", "eléctricos"},  // 643
+    {1, "Anaylse", "Analyse"},  // 644
+    {2, "verrouilée", "verrouillée"},  // 645
+    {3, "semilla. te ayudaremos", "semilla. Te ayudaremos"},  // 646
+    {3, "Estamos tras de ti, ¡Samus! ¡Dales duro!", "¡Estamos contigo, Samus! ¡Dales duro!"},  // 647
+    {4, nullptr, "Il terminale è stato privato dell'energia.\nLo scudo vicino è stato disattivato.\nL'unità non può più essere usata."},  // 648
+    {4, "parete rocciose", "parete rocciosa"},  // 649
+    {1, "ziwschen", "zwischen"},  // 650
+    {3, "La reparación se ha debilitado", "El soporte se ha debilitado"},  // 651
+    {1, "ausgelöste, freie Phazon", "losgelöste, freie Phazon"},  // 652
+    {3, "con bombas. la verdad", "con bombas. La verdad"},  // 653
+    {1, "des ausgelösten Phazons", "des losgelösten Phazons"},  // 654
+    {1, "aktivert", "aktiviert"},  // 655
+    {3, "de de detrás", "de detrás"},  // 656
+    {3, "están blindado con", "están blindados con"},  // 657
+    {1, "Pilzssporen", "Pilzsporen"},  // 658
+    {3, "regista", "registra"},  // 659
+    {4, "Cavern Metroid", "Grotta Metroid"},  // 660
+    {2, "génèse", "genèse"},  // 661
+    {3, "Está cáscara", "Esta cáscara"},  // 662
+    {3, "El bebé de Leviathan", "El bebé de leviatán"},  // 663
+    {3, "Un explosión", "Una explosión"},  // 664
+    {3, "matriz del Leviathan", "matriz del leviatán"},  // 665
+    {2, "Puit incubateur", "Puits incubateur"},  // 666
+    {3, "ha huído", "ha huido"},  // 667
+    {3, "energénicas", "energéticas"},  // 668
+    {3, "generador de gusanos", "generador de agujeros de gusano"},  // 669
+    {3, "Núcleo del leviatán de Elysian", "Núcleo del leviatán de Elysia"},  // 670
+    {3, "esto aun no ha terminado", "esto aún no ha terminado"},  // 671
+    {1, "funktionert", "funktioniert"},  // 672
+    {1, "übermittlen", "übermitteln"},  // 673
+    {3, "por método convencionales", "por métodos convencionales"},  // 674
+    {3, "tele transporte", "teletransporte"},  // 675
+    {3, "abjetivos", "objetivos"},  // 676
+    {3, "Visor de rayos X", "Visor de Rayos X"},  // 677
+    {3, "El Misil de Hielo pueden", "El Misil de Hielo puede"},  // 678
+    {2, "ne peuvent être détruit que", "ne peuvent être détruits que"},  // 679
+    {1, "Rundass", "Rundas'"},  // 680
+    {3, "del robot de asalto parecen frágiles", "del robot de defensa parecen frágiles"},  // 681
+    {3, "de helios", "de Helios"},  // 682
+    {3, "El Rayo Enganche debe usarse con objetos que brillen.", "El Rayo Enganche puede usarse con objetos que brillen."},  // 683
+    {1, "Magnetischiene", "Magnetschiene"},  // 684
+    {1, "manche, kleinere Hindernisse", "manche kleineren Hindernisse"},  // 685
+    {4, "per amministrare il vaccino", "per somministrare il vaccino"},  // 686
+    {1, "jerweiligen", "jeweiligen"},  // 687
+    {4, "l'acesso a deposito", "l'accesso al deposito"},  // 688
+    {1, "ausgerichtetet", "ausgerichtet"},  // 689
+    {3, "Explora tu entorno y con qué objetos", "Explora tu entorno y descubre con qué objetos"},  // 690
+    {2, "sytèmes", "systèmes"},  // 691
+    {2, "Verification", "Vérification"},  // 692
+    {3, "Sobredosis de Phazon", "Sobrecarga de Phazon"},  // 693
+    {4, "Press&image=", "Premi &image="},  // 694
+    {4, "Tieni premuto Hold &image", "Tieni premuto &image"},  // 695
+    {4, "imbrarazzanti", "imbarazzanti"},  // 696
+    {3, "Volver a la pantalla de gestión de datos", "Volver al menú de Wii"},  // 697
+    {4, nullptr, "Questo file appartiene a una versione precedente del gioco. Se non lo elimini, il gioco potrebbe non funzionare correttamente."},  // 698
+    {4, nullptr, "Se salvi ora, questa partita di\nMetroid Prime 3: Corruption terminerà.\nQuando selezionerai di nuovo lo slot,\ninizierai una nuova partita.\n\nVuoi salvare?"},  // 699
+    {4, "Battico cardiaco", "Battito cardiaco"},  // 700
+    {3, "¿me recibe alguien", "¿Me recibe alguien"},  // 701
+    {3, "atravesar al Lluvia ácida", "atravesar la lluvia ácida"},  // 702
+    {3, "cuénto", "cuánto"},  // 703
+    {2, "vous être utile pour", "vous être utiles pour"},  // 704
+    {3, "miles de agujeros de gusano", "cientos de agujeros de gusano"},  // 705
+    {3, "si Phaaze es lo que", "Si Phaaze es lo que"},  // 706
+    {1, "Seite zu kampfen", "Seite zu kämpfen"},  // 707
+    {3, "Espero que esta no sea a la última vez que combato", "Espero volver a combatir"},  // 708
+    {2, "jusqu'á", "jusqu'à"},  // 709
+    {2, "les cables", "les câbles"},  // 710
+    {3, "a a todos", "a todos"},  // 711
+    {3, "Todas provienen de la misma isla.", "Una de las islas emite lecturas de energía misteriosas."},  // 712
+    {3, "Por fin establecemos contacto!", "¡Por fin establecemos contacto!"},  // 713
+    {3, "Me encanta que los planes salgan bien.", "El plan ha funcionado."},  // 714
+    {3, "produce un choque anafiláctico", "reacciona de forma descontrolada"},  // 715
+    {3, "no te será posible enfrentarte", "no podrás enfrentarte"},  // 716
+    {3, "Samus Oscura con la Pila de de Phazon", "Samus Oscura sin la Pila de Phazon"},  // 717
+    {3, "Continua explorando", "Continúa explorando"},  // 718
+    {4, "chiuoa", "chiuso"},  // 719
+    {2, "ont dû détecté", "ont dû détecter"},  // 720
+    {3, "Defiendela", "Defiéndela"},  // 721
+    {1, "zuviele", "zu viele"},  // 722
+    {3, "Informa de estado", "Informe de estado"},  // 723
+    {1, "Use the Nunchuk stick to scroll list", "Bewege den Stick des Nunchuks, um durch die Liste zu blättern."},  // 724
+    {2, "Use the Nunchuk stick to scroll list", "Utilisez le Stick du Nunchuk pour faire défiler la liste."},  // 725
+    {3, "Use the Nunchuk stick to scroll list", "Usa la palanca del Nunchuk para desplazarte por la lista."},  // 726
+    {4, "Use the Nunchuk stick to scroll list", "Usa la levetta del Nunchuk per scorrere la lista."},  // 727
+    {3, "Como siempre, su plan es sorprendentemente sencillo.", "Como siempre, su plan era único y excelente."},  // 728
+    {1, "Anfälllig", "Anfällig"},  // 729
+    {1, "SPECIAL ACCESS CODES:", "SPEZIELLE ZUGANGSCODES:"},  // 730
+    {2, "SPECIAL ACCESS CODES:", "CODES D'ACCES SPECIAUX:"},  // 731
+    {3, "SPECIAL ACCESS CODES:", "CÓDIGOS DE ACCESO ESPECIALES:"},  // 732
+    {4, "SPECIAL ACCESS CODES:", "CODICI DI ACCESSO SPECIALI:"},  // 733
+    {1, nullptr, "Schiffsbefehl empfangen.\nFracht wird an ihren Ursprungsort\nzurückgebracht, neuer\nSchiffsbefehl wird ausgeführt."},  // 734
+    {2, nullptr, "Commande du vaisseau reçue.\nRetour de la cargaison à son\nemplacement d'origine et exécution\nde la nouvelle commande."},  // 735
+    {3, nullptr, "Orden para la nave recibida.\nDevolviendo la carga a su\nubicación original y ejecutando\nla nueva orden."},  // 736
+    {4, nullptr, "Comando della nave ricevuto.\nIl carico torna alla posizione\noriginale e viene eseguito il\nnuovo comando."},  // 737
+    {1, nullptr, "Türsystem mit dem Hauptverteiler\ndieses Raums verbunden.\nVerteiler derzeit außer Betrieb."},  // 738
+    {2, nullptr, "Système de porte relié au\ndistributeur principal de cette salle.\nDistributeur actuellement hors service."},  // 739
+    {3, nullptr, "Sistema de la puerta conectado al\ndistribuidor principal de esta sala.\nDistribuidor desactivado."},  // 740
+    {4, nullptr, "Sistema della porta collegato al\ndistributore principale di questa sala.\nDistributore al momento disattivato."},  // 741
+    {1, nullptr, "Türschild wegen Energieverlust\naktiviert. Verteiler mit Energie\nversorgen, um die Sperre zu öffnen."},  // 742
+    {2, nullptr, "Bouclier de porte activé suite à\nune perte d'énergie. Alimentez le\ndistributeur pour le déverrouiller."},  // 743
+    {3, nullptr, "Escudo de la puerta activado por\npérdida de energía. Restablece la energía\ndel distribuidor para abrirlo."},  // 744
+    {4, nullptr, "Scudo della porta attivato per\nperdita di energia. Ripristina l'energia\ndel distributore per sbloccarlo."},  // 745
+    {3, "Torreta norte", "Patio de la torreta norte"},  // 746
+    {1, nullptr, "Schaltkreis im Projektor repariert.\nProjektor über die Steuereinheit\naktivieren."},  // 747
+    {2, nullptr, "Circuit du projecteur réparé.\nUtilisez l'unité de contrôle\npour activer le projecteur."},  // 748
+    {3, nullptr, "Circuito del proyector reparado.\nUsa la unidad de control\npara activar el proyector."},  // 749
+    {4, nullptr, "Circuito del proiettore riparato.\nUsa l'unità di controllo\nper attivare il proiettore."},  // 750
+    {1, nullptr, "Hauptaufzugssystem aktiv.\nZugang zum Lastenaufzug gestattet.\nHologramm betreten, um den Aufzug zu starten."},  // 751
+    {2, nullptr, "Système d'ascenseur principal opérationnel.\nAccès au monte-charge autorisé.\nEntrez dans l'hologramme pour l'activer."},  // 752
+    {3, nullptr, "Sistema de elevación principal activo.\nAcceso al montacargas permitido.\nEntra en el holograma para activarlo."},  // 753
+    {4, nullptr, "Sistema di sollevamento primario attivo.\nAccesso al montacarichi consentito.\nEntra nell'ologramma per attivarlo."},  // 754
+    {1, nullptr, "Terminal abgeschaltet.\nZugang zum nahen Aufzug\nist jetzt gestattet."},  // 755
+    {2, nullptr, "Terminal hors tension.\nAccès à l'ascenseur voisin\nautorisé."},  // 756
+    {3, nullptr, "Terminal apagado.\nYa se puede acceder al\nascensor cercano."},  // 757
+    {4, nullptr, "Terminale spento.\nOra è possibile accedere\nall'ascensore vicino."},  // 758
+    {1, nullptr, "Aufzug aktiviert.\nSteuerkonsole des Aufzugs\nist jetzt außer Betrieb."},  // 759
+    {2, nullptr, "Ascenseur activé.\nLa console de contrôle de\nl'ascenseur est hors service."},  // 760
+    {3, nullptr, "Ascensor activado.\nLa consola de control del\nascensor ya no funciona."},  // 761
+    {4, nullptr, "Ascensore attivato.\nLa console di controllo\ndell'ascensore è disattivata."},  // 762
+    {1, nullptr, "Steuerkonsole hat die\nZugangstüren geöffnet. Konsole\nkann nicht mehr benutzt werden."},  // 763
+    {2, nullptr, "La console de contrôle a ouvert\nles portes d'accès. Elle ne peut\nplus être utilisée."},  // 764
+    {3, nullptr, "La consola de control ha abierto\nlas puertas de acceso. Ya no\nse puede volver a usar."},  // 765
+    {4, nullptr, "La console di controllo ha aperto\nle porte di accesso. Non può\npiù essere usata."},  // 766
+    {1, nullptr, "Umleitung des Förderbands abgeschlossen.\nSteuerterminal kann nicht\nmehr benutzt werden."},  // 767
+    {2, nullptr, "Redirection du convoyeur terminée.\nLe terminal de contrôle ne peut\nplus être utilisé."},  // 768
+    {3, nullptr, "Desvío de la cinta transportadora completado.\nEl terminal de control ya no\nse puede usar."},  // 769
+    {4, nullptr, "Deviazione del nastro trasportatore completata.\nIl terminale di controllo non può\npiù essere usato."},  // 770
+    {2, "Accés à", "Accès à"},  // 771
+    {1, nullptr, "Terminal hat die Schilde des\nEnergiekerns deaktiviert und kann\nnicht mehr benutzt werden."},  // 772
+    {2, nullptr, "Le terminal a abaissé les boucliers\ndu noyau d'énergie et ne peut\nplus être utilisé."},  // 773
+    {3, nullptr, "El terminal ha desactivado los\nescudos del núcleo de energía y\nya no se puede usar."},  // 774
+    {4, nullptr, "Il terminale ha disattivato gli\nscudi del Nucleo Energia e non\npuò più essere usato."},  // 775
+    {1, nullptr, "Terminal hat den nahen\nEnergieschild deaktiviert. Terminal\nkann nicht mehr benutzt werden."},  // 776
+    {2, nullptr, "Le terminal a désactivé le bouclier\nd'énergie voisin. Il ne peut\nplus être utilisé."},  // 777
+    {3, nullptr, "El terminal ha desactivado el\nescudo de energía cercano. Ya no\nse puede usar."},  // 778
+    {4, nullptr, "Il terminale ha disattivato lo\nscudo di energia vicino. Non può\npiù essere usato."},  // 779
+    {1, nullptr, "Steuerterminal hat die nahe\nTür geöffnet. Steuerterminal kann\nnicht mehr benutzt werden."},  // 780
+    {2, nullptr, "Le terminal de contrôle a ouvert\nla porte voisine. Il ne peut\nplus être utilisé."},  // 781
+    {3, nullptr, "El terminal de control ha abierto\nla puerta cercana. Ya no\nse puede usar."},  // 782
+    {4, nullptr, "Il terminale di controllo ha aperto\nla porta vicina. Non può\npiù essere usato."},  // 783
+    {1, nullptr, "Steuerterminal hat die nahe\nTür geöffnet. Terminal kann\nnicht mehr benutzt werden."},  // 784
+    {2, nullptr, "Le terminal de contrôle a ouvert\nla porte voisine. Le terminal\nne peut plus être utilisé."},  // 785
+    {3, nullptr, "El terminal de control ha abierto\nla puerta cercana. El terminal\nya no se puede usar."},  // 786
+    {4, nullptr, "Il terminale di controllo ha aperto\nla porta vicina. Il terminale\nnon può più essere usato."},  // 787
+    {1, nullptr, "&just=center;Damit die Wii-Pinnwand nicht zu schnell voll wird, mache nicht zu viele Bildschirmfotos."},  // 788
+    {2, nullptr, "&just=center;Pour que le bureau Wii ne se remplisse pas trop vite, évitez de prendre trop de captures d'écran."},  // 789
+    {3, nullptr, "&just=center;Para que el tablón de Wii no se llene demasiado rápido, evita hacer demasiadas capturas de pantalla."},  // 790
+    {4, nullptr, "&just=center;Per evitare che la bacheca Wii si riempia troppo in fretta, non catturare troppe immagini."},  // 791
+    {1, nullptr, "&just=center;Damit die Wii-Pinnwand nicht zu schnell voll wird, veröffentliche nicht zu viele Bildschirmfotos.\n"},  // 792
+    {2, nullptr, "&just=center;Pour que le bureau Wii ne se remplisse pas trop vite, évitez de publier trop de captures d'écran.\n"},  // 793
+    {3, nullptr, "&just=center;Para que el tablón de Wii no se llene demasiado rápido, evita publicar demasiadas capturas de pantalla.\n"},  // 794
+    {4, nullptr, "Sei sicuro?"},  // 795
+    {4, nullptr, "&just=center;Per evitare che la bacheca Wii si riempia troppo in fretta, non pubblicare troppe immagini.\n"},  // 796
+    {1, nullptr, "&just=center;Die Nutzung der Netzwerkfunktionen ist eingeschränkt. Bitte überprüfe die Einstellungen der Altersbeschränkungen in den Wii-Optionen."},  // 797
+    {2, nullptr, "&just=center;L'utilisation des fonctions réseau est restreinte. Veuillez vérifier les paramètres du contrôle parental dans les Paramètres Wii."},  // 798
+    {3, nullptr, "&just=center;El uso de las funciones de red está restringido. Revisa la configuración del control parental en las Opciones de Wii."},  // 799
+    {4, nullptr, "&just=center;L'uso delle funzioni di rete è limitato. Controlla le impostazioni del Filtro famiglia nelle Opzioni Wii."},  // 800
+    {3, "Espero que esta no sea la última vez que combato", "Espero volver a combatir"},  // 801
+    {3, "se produce un choque anafiláctico", "reacciona de forma descontrolada"},  // 802
+    {1, "[ Play Game ]", "[ Spielen ]"},  // 803
+    {1, "[ Start Game ]", "[ Spiel beginnen ]"},  // 804
+    {1, "[ Play Single Player ]", "[ Einzelspieler ]"},  // 805
+    {1, "[ Start Single Player ]", "[ Einzelspieler beginnen ]"},  // 806
+    {1, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Mehrspieler ]"},  // 807
+    {1, "Select game to be erased…", "Welche Datei soll gelöscht werden?"},  // 808
+    {1, "Single Player Games", "Einzelspieler-Spielstände"},  // 809
+    {1, "[ Back ]", "[ Zurück ]"},  // 810
+    {1, "[ Erase ]", "[ Löschen ]"},  // 811
+    {1, "Select Level", "Level wählen"},  // 812
+    {1, "[ GF Ship ]", "[ Schiff der GF ]"},  // 813
+    {1, "[ Skytown ]", "[ Himmelsstadt ]"},  // 814
+    {1, "rollover=menu2_hl;", "rollover=menu1_hl;"},  // 815
+    {1, "rollover=menu1_hl;", "rollover=menu4_hl;"},  // 816
+    {1, "rollover=menu3_hl;", "rollover=menu2_hl;"},  // 817
+    {1, "rollover=menu4_hl;", "rollover=menu3_hl;"},  // 818
+    {1, "rollover=menu3_hl;", "rollover=menu4_hl;"},  // 819
+    {1, "&space;Locked&pop;", "&space;Gesperrt&pop;"},  // 820
+    {1, "MP2 - Promo Art Package", "MP2 - Werbegrafiken"},  // 821
+    {1, "MP2 - Character Package", "MP2 - Charaktere"},  // 822
+    {1, "MP2 - Creature Package", "MP2 - Kreaturen"},  // 823
+    {1, "MP2 - Boss Package", "MP2 - Bosse"},  // 824
+    {1, "MP2 - Sketch Package", "MP2 - Skizzen"},  // 825
+    {1, "MP2 - Storyboard Package", "MP2 - Storyboards"},  // 826
+    {1, "Music from", "Musik aus"},  // 827
+    {1, "Flaaghra", "Flaahgra"},  // 828
+    {1, "Use the Nunchuk Control Stick to scroll list", "Bewege den Control Stick des Nunchuks, um durch die Liste zu blättern."},  // 829
+    {1, "&space;Unlocked&endif;", "&space;Freigeschaltet&endif;"},  // 830
+    {1, "MP1 - World Gallery", "MP1 - Welten"},  // 831
+    {1, "MP1 - Biology Gallery", "MP1 - Lebensformen"},  // 832
+    {1, "MP1 - Samus Gallery", "MP1 - Samus"},  // 833
+    {1, "MP1 - Extra Gallery", "MP1 - Extras"},  // 834
+    {1, "MP1 Fusion Suit", "MP1 - Fusion Suit"},  // 835
+    {1, "Metroid Prime Theme", "Metroid Prime - Thema"},  // 836
+    {1, "Parasite Queen", "Mutterparasit"},  // 837
+    {1, "Tallon Overworld", "Tallon-Oberwelt"},  // 838
+    {1, "Chozo Shrine", "Chozo-Tempel"},  // 839
+    {1, "Chozo Ruins", "Chozo-Ruinen"},  // 840
+    {1, "Magmoor Caverns", "Höhlen von Magmoor"},  // 841
+    {1, "Phendrana Drifts", "Eiswüste von Phendrana"},  // 842
+    {1, "Phendrana Battle", "Kampf in Phendrana"},  // 843
+    {1, "Crashed Ship", "Havarierte Fregatte"},  // 844
+    {1, "Phazon Mines", "Phazon-Minen"},  // 845
+    {1, "Space Pirates", "Weltraumpiraten"},  // 846
+    {1, "Omega Pirate", "Omegapirat"},  // 847
+    {1, "Meta Ridley", "Meta-Ridley"},  // 848
+    {1, "Metroid Prime Battle", "Kampf gegen Metroid Prime"},  // 849
+    {1, "Metroid Prime Credits", "Metroid Prime - Abspann"},  // 850
+    {1, "Metroid Prime 2: Echoes Theme", "Metroid Prime 2: Echoes - Thema"},  // 851
+    {1, "Splinter Hive", "Splinter-Bau"},  // 852
+    {1, "Dark Trooper", "Dunkler Soldat"},  // 853
+    {1, "Luminoth Temple", "Tempel der Luminoth"},  // 854
+    {1, "The Luminoth", "Die Luminoth"},  // 855
+    {1, "Dark Temple", "Dunkler Tempel"},  // 856
+    {1, "Agon Wastes", "Ödland von Agon"},  // 857
+    {1, "Dark Agon Wastes", "Ödland vom dunklen Agon"},  // 858
+    {1, "Torvus Catacombs", "Torvus-Katakomben"},  // 859
+    {1, "Ing Battle", "Kampf gegen die Ing"},  // 860
+    {1, "Sanctuary Fortress", "Geheiligte Festung"},  // 861
+    {1, "Dark Samus", "Dunkle Samus"},  // 862
+    {1, "MP3: Corruption Theme", "MP3: Corruption - Thema"},  // 863
+    {1, "Aurora Unit 313", "Aurora-Einheit 313"},  // 864
+    {1, "MP1 Track", "MP1 - Stück"},  // 865
+    {1, "MP2 Track", "MP2 - Stück"},  // 866
+    {1, "MP3 Track", "MP3 - Stück"},  // 867
+    {1, "File 1&endif;", "Datei 1&endif;"},  // 868
+    {1, "&else;Slot 1&endif;", "&else;Speicherplatz 1&endif;"},  // 869
+    {1, "File 2&endif;", "Datei 2&endif;"},  // 870
+    {1, "&else;Slot 2&endif;", "&else;Speicherplatz 2&endif;"},  // 871
+    {1, "File 3&endif;", "Datei 3&endif;"},  // 872
+    {1, "&else;Slot 3&endif;", "&else;Speicherplatz 3&endif;"},  // 873
+    {1, "&wholepane;&endlink;", "&wholepane;&rollover=menu2_hl;&endlink;"},  // 874
+    {1, "&wholepane;&endlink;", "&wholepane;&rollover=menu4_hl;&endlink;"},  // 875
+    {1, "&wholepane;&endlink;", "&wholepane;&rollover=menu3_hl;&endlink;"},  // 876
+    {1, nullptr, "Freunde in WEISS haben Speicherdaten von &lookup=gamename;."},  // 877
+    {2, "[ Play Game ]", "[ Jouer ]"},  // 878
+    {2, "[ Start Game ]", "[ Commencer ]"},  // 879
+    {2, "[ Play Single Player ]", "[ Un joueur ]"},  // 880
+    {2, "[ Start Single Player ]", "[ Commencer en solo ]"},  // 881
+    {2, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Multijoueur ]"},  // 882
+    {2, "Select game to be erased…", "Choisissez la sauvegarde à effacer."},  // 883
+    {2, "Single Player Games", "Parties en solo"},  // 884
+    {2, "[ Back ]", "[ Retour ]"},  // 885
+    {2, "[ Erase ]", "[ Effacer ]"},  // 886
+    {2, "Select Level", "Sélectionnez un niveau"},  // 887
+    {2, "[ GF Ship ]", "[ Vaisseau de la FG ]"},  // 888
+    {2, "[ Skytown ]", "[ Célestius ]"},  // 889
+    {2, "rollover=menu2_hl;", "rollover=menu1_hl;"},  // 890
+    {2, "rollover=menu1_hl;", "rollover=menu4_hl;"},  // 891
+    {2, "rollover=menu3_hl;", "rollover=menu2_hl;"},  // 892
+    {2, "rollover=menu4_hl;", "rollover=menu3_hl;"},  // 893
+    {2, "rollover=menu3_hl;", "rollover=menu4_hl;"},  // 894
+    {2, "&space;Locked&pop;", "&space;Bloqué&pop;"},  // 895
+    {2, "MP2 - Promo Art Package", "MP2 - Art promotionnel"},  // 896
+    {2, "MP2 - Character Package", "MP2 - Personnages"},  // 897
+    {2, "MP2 - Creature Package", "MP2 - Créatures"},  // 898
+    {2, "MP2 - Boss Package", "MP2 - Boss"},  // 899
+    {2, "MP2 - Sketch Package", "MP2 - Croquis"},  // 900
+    {2, "MP2 - Storyboard Package", "MP2 - Storyboards"},  // 901
+    {2, "Music from", "Musique de"},  // 902
+    {2, "Flaaghra", "Flaahgra"},  // 903
+    {2, "Use the Nunchuk Control Stick to scroll list", "Utilisez le Stick du Nunchuk pour faire défiler la liste."},  // 904
+    {2, "MP1 - World Gallery", "MP1 - Galerie des mondes"},  // 905
+    {2, "MP1 - Biology Gallery", "MP1 - Galerie biologique"},  // 906
+    {2, "MP1 - Samus Gallery", "MP1 - Galerie de Samus"},  // 907
+    {2, "MP1 - Extra Gallery", "MP1 - Galerie bonus"},  // 908
+    {2, "MP1 Fusion Suit", "MP1 - Costume Fusion"},  // 909
+    {2, "Metroid Prime Theme", "Thème de Metroid Prime"},  // 910
+    {2, "Parasite Queen", "Reine parasite"},  // 911
+    {2, "Tallon Overworld", "Surface de Tallon"},  // 912
+    {2, "Chozo Shrine", "Temple Chozo"},  // 913
+    {2, "Chozo Ruins", "Ruines Chozo"},  // 914
+    {2, "Magmoor Caverns", "Cavernes du Magmoor"},  // 915
+    {2, "Phendrana Drifts", "Monts de Phendrana"},  // 916
+    {2, "Phendrana Battle", "Combat dans Phendrana"},  // 917
+    {2, "Crashed Ship", "Frégate échouée"},  // 918
+    {2, "Phazon Mines", "Mines de Phazon"},  // 919
+    {2, "Space Pirates", "Pirates de l'espace"},  // 920
+    {2, "Omega Pirate", "Pirate oméga"},  // 921
+    {2, "Meta Ridley", "Méta Ridley"},  // 922
+    {2, "Metroid Prime Battle", "Combat contre Metroid Prime"},  // 923
+    {2, "Metroid Prime Credits", "Générique de Metroid Prime"},  // 924
+    {2, "Metroid Prime 2: Echoes Theme", "Thème de Metroid Prime 2: Echoes"},  // 925
+    {2, "Splinter Hive", "Ruche de Splinters"},  // 926
+    {2, "Dark Trooper", "Soldat Sombre"},  // 927
+    {2, "Luminoth Temple", "Temple Luminoth"},  // 928
+    {2, "The Luminoth", "Les Luminoth"},  // 929
+    {2, "Dark Temple", "Temple Sombre"},  // 930
+    {2, "Agon Wastes", "Désert d'Agon"},  // 931
+    {2, "Dark Agon Wastes", "Désert d'Agon Sombre"},  // 932
+    {2, "Torvus Catacombs", "Catacombes de Torvus"},  // 933
+    {2, "Ing Battle", "Combat contre les Ing"},  // 934
+    {2, "Sanctuary Fortress", "Forteresse du Sanctuaire"},  // 935
+    {2, "Dark Samus", "Samus Sombre"},  // 936
+    {2, "MP3: Corruption Theme", "Thème de MP3: Corruption"},  // 937
+    {2, "Aurora Unit 313", "Unité Aurora 313"},  // 938
+    {2, "MP1 Track", "MP1 - Piste"},  // 939
+    {2, "MP2 Track", "MP2 - Piste"},  // 940
+    {2, "MP3 Track", "MP3 - Piste"},  // 941
+    {2, "File 1&endif;", "Fichier 1&endif;"},  // 942
+    {2, "&else;Slot 1&endif;", "&else;Emplacement 1&endif;"},  // 943
+    {2, "File 2&endif;", "Fichier 2&endif;"},  // 944
+    {2, "&else;Slot 2&endif;", "&else;Emplacement 2&endif;"},  // 945
+    {2, "File 3&endif;", "Fichier 3&endif;"},  // 946
+    {2, "&else;Slot 3&endif;", "&else;Emplacement 3&endif;"},  // 947
+    {2, "&wholepane;&endlink;", "&wholepane;&rollover=menu2_hl;&endlink;"},  // 948
+    {2, "&wholepane;&endlink;", "&wholepane;&rollover=menu4_hl;&endlink;"},  // 949
+    {2, "&wholepane;&endlink;", "&wholepane;&rollover=menu3_hl;&endlink;"},  // 950
+    {2, nullptr, "Les amis affichés en BLANC ont des données de sauvegarde de &lookup=gamename;."},  // 951
+    {3, "[ Play Game ]", "[ Continuar partida ]"},  // 952
+    {3, "[ Start Game ]", "[ Empezar partida ]"},  // 953
+    {3, "[ Play Single Player ]", "[ Un jugador ]"},  // 954
+    {3, "[ Start Single Player ]", "[ Empezar Un jugador ]"},  // 955
+    {3, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Multijugador ]"},  // 956
+    {3, "Select game to be erased…", "¿Qué partida quieres borrar?"},  // 957
+    {3, "Single Player Games", "Partidas de Un jugador"},  // 958
+    {3, "[ Back ]", "[ Atrás ]"},  // 959
+    {3, "[ Erase ]", "[ Borrar ]"},  // 960
+    {3, "Select Level", "Selecciona un nivel"},  // 961
+    {3, "[ GF Ship ]", "[ Nave de la FG ]"},  // 962
+    {3, "[ Skytown ]", "[ Cielolab ]"},  // 963
+    {3, "rollover=menu2_hl;", "rollover=menu1_hl;"},  // 964
+    {3, "rollover=menu1_hl;", "rollover=menu4_hl;"},  // 965
+    {3, "rollover=menu3_hl;", "rollover=menu2_hl;"},  // 966
+    {3, "rollover=menu4_hl;", "rollover=menu3_hl;"},  // 967
+    {3, "rollover=menu3_hl;", "rollover=menu4_hl;"},  // 968
+    {3, "MP2 - Promo Art Package", "MP2 - Arte promocional"},  // 969
+    {3, "MP2 - Character Package", "MP2 - Personajes"},  // 970
+    {3, "MP2 - Creature Package", "MP2 - Criaturas"},  // 971
+    {3, "MP2 - Boss Package", "MP2 - Jefes"},  // 972
+    {3, "MP2 - Sketch Package", "MP2 - Bocetos"},  // 973
+    {3, "MP2 - Storyboard Package", "MP2 - Guiones gráficos"},  // 974
+    {3, "Music from", "Música de"},  // 975
+    {3, "Flaaghra", "Flaahgra"},  // 976
+    {3, "Use the Nunchuk Control Stick to scroll list", "Usa la palanca de control del Nunchuk para desplazarte por la lista."},  // 977
+    {3, "MP1 - World Gallery", "MP1 - Galería de mundos"},  // 978
+    {3, "MP1 - Biology Gallery", "MP1 - Galería de biología"},  // 979
+    {3, "MP1 - Samus Gallery", "MP1 - Galería de Samus"},  // 980
+    {3, "MP1 - Extra Gallery", "MP1 - Galería de extras"},  // 981
+    {3, "MP1 Fusion Suit", "MP1 - Traje Fusión"},  // 982
+    {3, "Metroid Prime Theme", "Tema de Metroid Prime"},  // 983
+    {3, "Parasite Queen", "Parásito Reina"},  // 984
+    {3, "Tallon Overworld", "Superficie de Tallon"},  // 985
+    {3, "Chozo Shrine", "Templo Chozo"},  // 986
+    {3, "Chozo Ruins", "Ruinas Chozo"},  // 987
+    {3, "Magmoor Caverns", "Cavernas Magmoor"},  // 988
+    {3, "Phendrana Drifts", "Phendrana"},  // 989
+    {3, "Phendrana Battle", "Combate en Phendrana"},  // 990
+    {3, "Crashed Ship", "Nave estrellada"},  // 991
+    {3, "Phazon Mines", "Minas de Phazon"},  // 992
+    {3, "Space Pirates", "Piratas espaciales"},  // 993
+    {3, "Omega Pirate", "Pirata Omega"},  // 994
+    {3, "Metroid Prime Battle", "Combate contra Metroid Prime"},  // 995
+    {3, "Metroid Prime Credits", "Créditos de Metroid Prime"},  // 996
+    {3, "Metroid Prime 2: Echoes Theme", "Tema de Metroid Prime 2: Echoes"},  // 997
+    {3, "Splinter Hive", "Colmena de esquirlas"},  // 998
+    {3, "Dark Trooper", "Soldado oscuro"},  // 999
+    {3, "Luminoth Temple", "Templo luminario"},  // 1000
+    {3, "The Luminoth", "Los Luminarios"},  // 1001
+    {3, "Dark Temple", "Templo Oscuro"},  // 1002
+    {3, "Agon Wastes", "Yermos de Agón"},  // 1003
+    {3, "Dark Agon Wastes", "Yermos de Agón Oscuro"},  // 1004
+    {3, "Torvus Catacombs", "Catacumbas de Torvus"},  // 1005
+    {3, "Ing Battle", "Combate contra los Oscuros"},  // 1006
+    {3, "Sanctuary Fortress", "Fortaleza del Santuario"},  // 1007
+    {3, "Dark Samus", "Samus Oscura"},  // 1008
+    {3, "MP3: Corruption Theme", "Tema de MP3: Corruption"},  // 1009
+    {3, "Aurora Unit 313", "Unidad Aurora 313"},  // 1010
+    {3, "MP1 Track", "MP1 - Pista"},  // 1011
+    {3, "MP2 Track", "MP2 - Pista"},  // 1012
+    {3, "MP3 Track", "MP3 - Pista"},  // 1013
+    {3, "File 1&endif;", "Archivo 1&endif;"},  // 1014
+    {3, "&else;Slot 1&endif;", "&else;Partida 1&endif;"},  // 1015
+    {3, "File 2&endif;", "Archivo 2&endif;"},  // 1016
+    {3, "&else;Slot 2&endif;", "&else;Partida 2&endif;"},  // 1017
+    {3, "File 3&endif;", "Archivo 3&endif;"},  // 1018
+    {3, "&else;Slot 3&endif;", "&else;Partida 3&endif;"},  // 1019
+    {3, "&wholepane;&endlink;", "&wholepane;&rollover=menu2_hl;&endlink;"},  // 1020
+    {3, "&wholepane;&endlink;", "&wholepane;&rollover=menu4_hl;&endlink;"},  // 1021
+    {3, "&wholepane;&endlink;", "&wholepane;&rollover=menu3_hl;&endlink;"},  // 1022
+    {3, nullptr, "Los amigos que aparecen en BLANCO tienen datos guardados de &lookup=gamename;."},  // 1023
+    {4, "[ Play Game ]", "[ Gioca ]"},  // 1024
+    {4, "[ Start Game ]", "[ Inizia a giocare ]"},  // 1025
+    {4, "[ Play Single Player ]", "[ Giocatore singolo ]"},  // 1026
+    {4, "[ Start Single Player ]", "[ Inizia giocatore singolo ]"},  // 1027
+    {4, "[ Play MP2: Echoes Multiplayer ]", "[ MP2: Echoes - Multigiocatore ]"},  // 1028
+    {4, "Select game to be erased…", "Scegli la partita da cancellare."},  // 1029
+    {4, "Single Player Games", "Partite giocatore singolo"},  // 1030
+    {4, "[ Back ]", "[ Indietro ]"},  // 1031
+    {4, "[ Erase ]", "[ Cancella ]"},  // 1032
+    {4, "Select Level", "Seleziona livello"},  // 1033
+    {4, "[ GF Ship ]", "[ Nave della FG ]"},  // 1034
+    {4, "[ Skytown ]", "[ Etra ]"},  // 1035
+    {4, "rollover=menu2_hl;", "rollover=menu1_hl;"},  // 1036
+    {4, "rollover=menu1_hl;", "rollover=menu4_hl;"},  // 1037
+    {4, "rollover=menu3_hl;", "rollover=menu2_hl;"},  // 1038
+    {4, "rollover=menu4_hl;", "rollover=menu3_hl;"},  // 1039
+    {4, "rollover=menu3_hl;", "rollover=menu4_hl;"},  // 1040
+    {4, "&space;Locked&pop;", "&space;Bloccato&pop;"},  // 1041
+    {4, "MP2 - Promo Art Package", "MP2 - Arte promozionale"},  // 1042
+    {4, "MP2 - Character Package", "MP2 - Personaggi"},  // 1043
+    {4, "MP2 - Creature Package", "MP2 - Creature"},  // 1044
+    {4, "MP2 - Boss Package", "MP2 - Boss"},  // 1045
+    {4, "MP2 - Sketch Package", "MP2 - Bozzetti"},  // 1046
+    {4, "MP2 - Storyboard Package", "MP2 - Storyboard"},  // 1047
+    {4, "Music from", "Musiche di"},  // 1048
+    {4, "Flaaghra", "Flaahgra"},  // 1049
+    {4, "Use the Nunchuk Control Stick to scroll list", "Usa il Control Stick del Nunchuk per scorrere la lista."},  // 1050
+    {4, "&space;Unlocked&endif;", "&space;Sbloccato&endif;"},  // 1051
+    {4, "MP1 - World Gallery", "MP1 - Galleria dei mondi"},  // 1052
+    {4, "MP1 - Biology Gallery", "MP1 - Galleria biologica"},  // 1053
+    {4, "MP1 - Samus Gallery", "MP1 - Galleria di Samus"},  // 1054
+    {4, "MP1 - Extra Gallery", "MP1 - Galleria extra"},  // 1055
+    {4, "MP1 Fusion Suit", "MP1 - Tuta Fusione"},  // 1056
+    {4, "Metroid Prime Theme", "Tema di Metroid Prime"},  // 1057
+    {4, "Parasite Queen", "Parassita Regina"},  // 1058
+    {4, "Tallon Overworld", "Superficie di Tallon"},  // 1059
+    {4, "Chozo Shrine", "Santuario Chozo"},  // 1060
+    {4, "Chozo Ruins", "Rovine Chozo"},  // 1061
+    {4, "Magmoor Caverns", "Grotte Magmoor"},  // 1062
+    {4, "Phendrana Drifts", "Phendrana"},  // 1063
+    {4, "Phendrana Battle", "Battaglia a Phendrana"},  // 1064
+    {4, "Crashed Ship", "Fregata precipitata"},  // 1065
+    {4, "Phazon Mines", "Miniere di Phazon"},  // 1066
+    {4, "Space Pirates", "Pirati Spaziali"},  // 1067
+    {4, "Omega Pirate", "Pirata Omega"},  // 1068
+    {4, "Metroid Prime Battle", "Battaglia contro Metroid Prime"},  // 1069
+    {4, "Metroid Prime Credits", "Titoli di coda di Metroid Prime"},  // 1070
+    {4, "Metroid Prime 2: Echoes Theme", "Tema di Metroid Prime 2: Echoes"},  // 1071
+    {4, "Splinter Hive", "Nido degli Splinter"},  // 1072
+    {4, "Dark Trooper", "Soldato Oscuro"},  // 1073
+    {4, "Luminoth Temple", "Tempio Luminoth"},  // 1074
+    {4, "The Luminoth", "I Luminoth"},  // 1075
+    {4, "Dark Temple", "Tempio Oscuro"},  // 1076
+    {4, "Agon Wastes", "Deserto di Agon"},  // 1077
+    {4, "Dark Agon Wastes", "Deserto di Agon Oscuro"},  // 1078
+    {4, "Torvus Catacombs", "Catacombe di Torvus"},  // 1079
+    {4, "Ing Battle", "Battaglia contro gli Ing"},  // 1080
+    {4, "Sanctuary Fortress", "Fortezza del Santuario"},  // 1081
+    {4, "Dark Samus", "Samus Oscura"},  // 1082
+    {4, "MP3: Corruption Theme", "Tema di MP3: Corruption"},  // 1083
+    {4, "Aurora Unit 313", "Unità Aurora 313"},  // 1084
+    {4, "MP1 Track", "MP1 - Brano"},  // 1085
+    {4, "MP2 Track", "MP2 - Brano"},  // 1086
+    {4, "MP3 Track", "MP3 - Brano"},  // 1087
+    {4, "&wholepane;&endlink;", "&wholepane;&rollover=menu2_hl;&endlink;"},  // 1088
+    {4, "&wholepane;&endlink;", "&wholepane;&rollover=menu4_hl;&endlink;"},  // 1089
+    {4, "&wholepane;&endlink;", "&wholepane;&rollover=menu3_hl;&endlink;"},  // 1090
+    {4, nullptr, "Gli amici indicati in BIANCO hanno dati di salvataggio di &lookup=gamename;."},  // 1091
+    {1, nullptr, "Fusion Suit aktivieren? Samus trägt dann in MP1 den Fusion Suit."},  // 1092
+    {1, nullptr, "Fusion Suit erwerben? Samus trägt dann in MP1 den Fusion Suit."},  // 1093
+    {1, nullptr, "Die Nutzung der Netzwerkfunktionen ist eingeschränkt. Bitte überprüfe die Einstellungen der Altersbeschränkungen in den Wii-Optionen."},  // 1094
+    {2, nullptr, "Activer le costume Fusion? Samus portera le costume Fusion dans MP1."},  // 1095
+    {2, nullptr, "Acheter le costume Fusion? Samus portera le costume Fusion dans MP1."},  // 1096
+    {2, nullptr, "L'utilisation des fonctions réseau est restreinte. Veuillez vérifier les paramètres du contrôle parental dans les Paramètres Wii."},  // 1097
+    {3, nullptr, "¿Quieres activar el Traje Fusión? Samus lo llevará puesto en MP1."},  // 1098
+    {3, nullptr, "¿Quieres comprar el Traje Fusión? Samus lo llevará puesto en MP1."},  // 1099
+    {3, nullptr, "El uso de las funciones de red está restringido. Revisa la configuración del control parental en las Opciones de Wii."},  // 1100
+    {4, nullptr, "Vuoi attivare la Tuta Fusione? Samus la indosserà in MP1."},  // 1101
+    {4, nullptr, "Vuoi acquistare la Tuta Fusione? Samus la indosserà in MP1."},  // 1102
+    {4, nullptr, "L'uso delle funzioni di rete è limitato. Controlla le impostazioni del Filtro famiglia nelle Opzioni Wii."},  // 1103

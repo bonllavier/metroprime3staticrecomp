@@ -15,8 +15,8 @@
 // replacements below are. The text is written to a small guest block reserved below the DVD FST
 // (system_bridge.cpp); the view is only read during GetString, so a rotating buffer suffices.
 //
-// The same hook applies the Spanish text fixes (prime_text_fixes.cpp) when the game runs in Spanish,
-// whatever the input mode.
+// The same hook applies the text fixes of the German, French, Spanish and Italian tables
+// (prime_text_fixes.cpp) when the game runs in one of those languages, whatever the input mode.
 #include "hle/prime_gamepad.h"
 #include "hle/prime_gamepad_runtime.h"
 #include "hle/prime_key_bindings.h"
@@ -25,6 +25,8 @@
 #include "memory.h"
 #include "runtime_config.h"
 #include "runtime_log.h"
+
+#include <SDL3/SDL_scancode.h>
 
 #include <algorithm>
 #include <array>
@@ -83,15 +85,15 @@ constexpr Texts kPrompts[] = {
      "Im Morph Ball-Modus {spring_jump} drücken, um einen Sprung auszulösen.",
      "En mode Boule Morphing, appuyez sur {spring_jump} pour effectuer un Saut Boule.",
      "En el modo Morfosfera, pulsa {spring_jump} para hacer un Rotosalto.",
-     "Mentre sei in Morfosfera, premi {spring_jump} per effettuare un Salto Bomba."},
+     "Mentre sei in Morfosfera, premi {spring_jump} per saltare."},
     // 7 lasso pull
     {"Press {lasso_pull}\nto pull with Grapple Lasso.", "{lasso_pull} drücken, um an der Verbindung zu zerren.",
      "Appuyez sur {lasso_pull} pour tirer avec le Grappin Lasso.",
-     "Pulsa {lasso_pull} para enganchar y arrancar el objeto.", "Premi {lasso_pull} per usare il Fascio d'Aggancio."},
+     "Pulsa {lasso_pull} para enganchar y arrancar el objeto.", "Premi {lasso_pull} per tirare con il Fascio d'Aggancio."},
     // 8 lasso throw
     {"Press {lasso_throw} \nto fire the Grapple Lasso.", "{lasso_throw} drücken, um eine Verbindung herzustellen.",
      "Appuyez sur {lasso_throw} pour activer le Grappin Lasso.",
-     "Pulsa {lasso_throw} para lanzar el lazo del Rayo Enganche.", "Premi {lasso_throw} per usare il Fascio d'Aggancio."},
+     "Pulsa {lasso_throw} para lanzar el lazo del Rayo Enganche.", "Premi {lasso_throw} per lanciare il Fascio d'Aggancio."},
     // 9 shake (the key shakes while held)
     {"Hold {shake} to break free!", "{shake} gedrückt halten, um die Umhüllung aufzubrechen.",
      "Maintenez {shake} pour vous libérer!", "¡Mantén {shake} para liberarte!", "Tieni premuto {shake} per liberarti!"},
@@ -101,7 +103,7 @@ constexpr Texts kPrompts[] = {
      "Mit {point} auf den Bildschirm zielen und {pull} gedrückt halten, um den Griff zurückzuziehen.",
      "Visez l'écran avec {point} et maintenez {pull} pour tirer la poignée vers vous.",
      "Apunta a la pantalla con {point} y mantén {pull} para tirar de la palanca hacia ti.",
-     "Mira lo schermo con {point} e tieni premuto {pull} per tirare indietro la leva."},
+     "Punta verso lo schermo con {point} e tieni premuto {pull} per tirare indietro la leva."},
     // 11 twist (either way)
     {"Press {twist_left} or {twist_right} to twist.", "{twist_left} oder {twist_right} drücken, um zu drehen.",
      "Appuyez sur {twist_left} ou {twist_right} pour tourner.", "Pulsa {twist_left} o {twist_right} para girar.",
@@ -157,27 +159,95 @@ bool ReadGuestText(uint32_t address, std::string& out) {
     return false;
 }
 
-// The game font has no arrow glyphs: arrow keys are spelled out.
-std::string Printable(std::string label) {
-    if (label == "\xE2\x86\x91") return "Up";
-    if (label == "\xE2\x86\x93") return "Down";
-    if (label == "\xE2\x86\x90") return "Left";
-    if (label == "\xE2\x86\x92") return "Right";
-    return label;
+// Key and button names written into the prompt, in the game's language. Letters and the other keys
+// keep their keyboard-layout name (PrimeKeyIcons::KeyLabel); the mouse buttons, the arrow keys (the
+// game font has no arrow glyphs) and the space bar are words, so they follow the prompt's language
+// rather than the system's.
+constexpr std::array<std::array<const char*, 6>, kLanguages> kMouseNames = {{
+    {"Mouse", "L-Click", "M-Click", "R-Click", "Mouse 4", "Mouse 5"},
+    {"Maus", "Linksklick", "Mittelklick", "Rechtsklick", "Maustaste 4", "Maustaste 5"},
+    {"Souris", "Clic gauche", "Clic molette", "Clic droit", "Souris 4", "Souris 5"},
+    {"Ratón", "Clic izq.", "Clic med.", "Clic der.", "Ratón 4", "Ratón 5"},
+    {"Mouse", "Clic sinistro", "Clic centrale", "Clic destro", "Mouse 4", "Mouse 5"},
+}};
+// Up, down, left, right (arrow keys; also the pad's directions below).
+constexpr std::array<std::array<const char*, 4>, kLanguages> kArrowKeys = {{
+    {"Up", "Down", "Left", "Right"},
+    {"Pfeiltaste oben", "Pfeiltaste unten", "Pfeiltaste links", "Pfeiltaste rechts"},
+    {"Flèche haut", "Flèche bas", "Flèche gauche", "Flèche droite"},
+    {"Flecha arriba", "Flecha abajo", "Flecha izquierda", "Flecha derecha"},
+    {"Freccia su", "Freccia giù", "Freccia sinistra", "Freccia destra"},
+}};
+constexpr Texts kSpaceKey = {"Space", "Leertaste", "Espace", "Espacio", "Spazio"};
+
+std::string KeyName(uint32_t code, size_t language) {
+    if (code & PrimeKeyBindings::kMouseBit) {
+        const unsigned button = code & 0xFFu;
+        return kMouseNames[language][button < kMouseNames[language].size() ? button : 0];
+    }
+    switch (code) {
+    case SDL_SCANCODE_UP: return kArrowKeys[language][0];
+    case SDL_SCANCODE_DOWN: return kArrowKeys[language][1];
+    case SDL_SCANCODE_LEFT: return kArrowKeys[language][2];
+    case SDL_SCANCODE_RIGHT: return kArrowKeys[language][3];
+    case SDL_SCANCODE_SPACE: return kSpaceKey[language];
+    default: return PrimeKeyIcons::KeyLabel(code);
+    }
 }
 
-std::string KeyFor(const char* action) {
+std::string KeyFor(const char* action, size_t language) {
     for (size_t i = 0; i < PrimeKeyBindings::ActionCount(); ++i) {
         if (std::strcmp(PrimeKeyBindings::Action(i).id, action) != 0) continue;
         for (size_t slot = 0; slot < PrimeKeyBindings::kSlots; ++slot)
-            if (const uint32_t code = PrimeKeyBindings::Binding(i, slot)) return Printable(PrimeKeyIcons::KeyLabel(code));
+            if (const uint32_t code = PrimeKeyBindings::Binding(i, slot)) return KeyName(code, language);
     }
     return {};
 }
 
+// Pad inputs that are words (PlayStation face symbols, d-pad and stick directions, stick clicks) in
+// the prompt's language; letters and shoulder names (A, LB, R1, ZL...) are the same everywhere.
+// English keeps the names of F1 > Controls.
+constexpr std::array<std::array<const char*, 4>, kLanguages> kFaceShapes = {{  // cross, circle, square, triangle
+    {"Cross", "Circle", "Square", "Triangle"},
+    {"Kreuz", "Kreis", "Quadrat", "Dreieck"},
+    {"Croix", "Rond", "Carré", "Triangle"},
+    {"Cruz", "Círculo", "Cuadrado", "Triángulo"},
+    {"Croce", "Cerchio", "Quadrato", "Triangolo"},
+}};
+// "{}" is the d-pad name or the stick's letters; then the direction.
+constexpr std::array<std::array<const char*, 4>, kLanguages> kPadDirections = {{
+    {"up", "down", "left", "right"},
+    {"oben", "unten", "links", "rechts"},
+    {"vers le haut", "vers le bas", "vers la gauche", "vers la droite"},
+    {"arriba", "abajo", "a la izquierda", "a la derecha"},
+    {"su", "giù", "a sinistra", "a destra"},
+}};
+constexpr Texts kDpadName = {"D-pad", "Steuerkreuz", "Croix directionnelle", "Cruceta", "Croce direzionale"};
+constexpr Texts kStickSuffix = {" stick", "-Stick", "", "", ""};
+constexpr Texts kStickClick = {" (click)", " (Klick)", " (clic)", " (clic)", " (clic)"};
+
+std::string PadName(PrimeGamepad::Input input, size_t language) {
+    if (language == 0) return PrimePadBindings::BindingName(input);
+    const auto glyph = PrimeGamepad::GlyphFor(PrimeGamepadRuntime::CurrentStyle(), input);
+    const auto direction = [&] {
+        return kPadDirections[language][glyph.dirY > 0 ? 0 : glyph.dirY < 0 ? 1 : glyph.dirX < 0 ? 2 : 3];
+    };
+    switch (glyph.shape) {
+    case PrimeGamepad::Shape::Cross: return kFaceShapes[language][0];
+    case PrimeGamepad::Shape::Circle: return kFaceShapes[language][1];
+    case PrimeGamepad::Shape::Square: return kFaceShapes[language][2];
+    case PrimeGamepad::Shape::Triangle: return kFaceShapes[language][3];
+    case PrimeGamepad::Shape::Dpad: return std::string(kDpadName[language]) + " " + direction();
+    case PrimeGamepad::Shape::Stick:
+        if (glyph.dirX == 0 && glyph.dirY == 0) return std::string(glyph.text) + kStickClick[language];
+        return std::string(glyph.text) + kStickSuffix[language] + " " + direction();
+    default: return PrimePadBindings::BindingName(input);
+    }
+}
+
 // A pad reaches the gestures through the motion button: push/pull/twists with the right stick while
 // it is held, other gestures by their own input or by a motion-layer combination (prime_gamepad.h).
-std::string PadFor(const char* action) {
+std::string PadFor(const char* action, size_t language) {
     using PrimeGamepad::Input;
     const auto find = [](const char* id) {
         for (size_t i = 0; i < PrimePadBindings::ActionCount(); ++i)
@@ -198,13 +268,13 @@ std::string PadFor(const char* action) {
     const Input motion = bound(PrimeGamepad::kMotionModeAction);
     const auto withMotion = [&](Input input) {
         if (motion == Input::None) return std::string{};
-        return PrimePadBindings::BindingName(motion) + " + " + PrimePadBindings::BindingName(input);
+        return PadName(motion, language) + " + " + PadName(input, language);
     };
     if (std::strcmp(action, "push") == 0) return withMotion(Input::RightStickUp);
     if (std::strcmp(action, "pull") == 0) return withMotion(Input::RightStickDown);
     if (std::strcmp(action, "twist_left") == 0) return withMotion(Input::RightStickLeft);
     if (std::strcmp(action, "twist_right") == 0) return withMotion(Input::RightStickRight);
-    if (const Input input = bound(action); input != Input::None) return PrimePadBindings::BindingName(input);
+    if (const Input input = bound(action); input != Input::None) return PadName(input, language);
     if (const Input input = layer(action); input != Input::None) return withMotion(input);
     return {};
 }
@@ -222,7 +292,7 @@ bool Expand(const char* text, size_t language, bool pad, std::string& out) {
         const std::string name(p + 1, end);
         std::string value;
         if (name == "point") value = (pad ? kPointStick : kPointMouse)[language];
-        else value = pad ? PadFor(name.c_str()) : KeyFor(name.c_str());
+        else value = pad ? PadFor(name.c_str(), language) : KeyFor(name.c_str(), language);
         if (value.empty()) return false;
         out += value;
         p = end + 1;

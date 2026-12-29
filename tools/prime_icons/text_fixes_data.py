@@ -7,7 +7,9 @@ places and creatures are kept as each language calls them.
 Three kinds of rules, per language (GERM, FREN, SPAN, ITAL):
 - FRAGMENTS: a short fragment and its correction, applied to every string of that language where the
   fragment appears at word boundaries.
-- SCOPED: the same, limited to one string ("ASSETID#index") or one table ("ASSETID").
+- SCOPED: the same, limited to one string ("ASSETID#index") or one table ("ASSETID"); a "RM3E01:" or
+  "R3ME01:" prefix limits it to one disc (SCOPED and WHOLE), when the same text needs another
+  correction, or none, on the other disc.
 - WHOLE: the string "ASSETID#index" is replaced as a whole, but only if it contains the short guard
   (so another disc revision with a different text at that index is left alone). A plain text keeps
   the original's leading formatting tags (&just=center; ...) and final newline; ('raw', text) is used
@@ -584,8 +586,10 @@ SCOPED['SPAN'] += [
     ('2D8F16AEDBE5F82C#29', 'Planeta de la Federación', 'Muelle de intercambiador Alfa'),
     ('82A0F6A1919DA5C0#0', 'Verduga con estilo.', 'Muerte con estilo.'),
     ('B3CDCD8809D06344#0', 'Puertas defensivas', 'Patio antiguo'),
-    ('9287F32EBFEBC988#0', 'Pasaje de la torreta norte', 'Patio de la torreta norte'),
-    ('80105CBA62E55B95#0', 'Torreta norte', 'Pasaje de la torreta norte'),
+    # North Jungle Court / Hall: Corruption has both names one room off; Trilogy only the Court's.
+    ('RM3E01:9287F32EBFEBC988#0', 'Pasaje de la torreta norte', 'Patio de la torreta norte'),
+    ('RM3E01:80105CBA62E55B95#0', 'Torreta norte', 'Pasaje de la torreta norte'),
+    ('R3ME01:9287F32EBFEBC988#0', 'Torreta norte', 'Patio de la torreta norte'),
     ('17AFF9D0BDDDC45C#0', 'Torreta sur', 'Patio de la torreta sur'),
     ('CE8ED5D9B43911FE#89', 'Rotar sí', 'Mover sí'),
     ('62522D6D5C1AE24B#0', '&just=center;Usar &image=', '&just=center;Usa &image='),
@@ -599,3 +603,135 @@ WHOLE['SPAN'] += [
      'ligera y vulnerable a las explosiones. Sus escudos les resultan muy útiles en combate: resisten casi todas las armas ligeras, '
      'pero no los ataques de Phazon. Si se los arrancas, quedan expuestos.')),
 ]
+
+# German, French and Italian review of 02/12/2026: typos and grammar errors found with a spell checker
+# (LibreOffice/igerman98 Hunspell dictionaries) over every string of both discs and with a word-level
+# comparison against the European revision. Style changes are left alone; only spelling, agreement,
+# wrong words that change the meaning and broken menu tags are corrected.
+FRAGMENTS['GERM'] += [
+    # Spelling.
+    ('Anaylse', 'Analyse'), ('Anfälllig', 'Anfällig'), ('Angiffen', 'Angriffen'), ('Aufgeladende', 'Aufgeladene'),
+    ('Bermerkenswert', 'Bemerkenswert'), ('Charakteristken', 'Charakteristiken'), ('DIstanz', 'Distanz'),
+    ('Dronen', 'Drohnen'), ('Endpostition', 'Endposition'), ('Enegiequellen', 'Energiequellen'), ('Frieundes', 'Freundes'),
+    ('Beam-Geschüz', 'Beam-Geschütz'), ('Grenngel', 'Brenngel'), ('Ihre Hife', 'Ihre Hilfe'), ('Millitär', 'Militär'),
+    ('Olypmpus', 'Olympus'), ('Organimus', 'Organismus'), ('Sicherheitsssperren', 'Sicherheitssperren'),
+    ('Steuermechanimus', 'Steuermechanismus'), ('Teleporationen', 'Teleportationen'), ('aktivert', 'aktiviert'),
+    ('begeehrten', 'begehrten'), ('bespiellose', 'beispiellose'), ('bezeichet', 'bezeichnet'), ('danch', 'danach'),
+    ('engültig', 'endgültig'), ('funktionert', 'funktioniert'), ('grßen', 'großen'), ('instandgestetzt', 'instandgesetzt'),
+    ('jerweiligen', 'jeweiligen'), ('modifizerter', 'modifizierter'), ('sukkzessive', 'sukzessive'), ('vereendet', 'verendet'),
+    ('Überladungsszustand', 'Überladungszustand'), ('Verteidgungssystem', 'Verteidigungssystem'),
+    ('Verteidigungsystem', 'Verteidigungssystem'), ('Kyrokinese', 'Kryokinese'), ('Hussar', 'Husar'),
+    ('Störtechologie', 'Störtechnologie'), ('zerstümmelt', 'verstümmelt'), ('Sicherheitstation', 'Sicherheitsstation'),
+    ('Frachdock', 'Frachtdock'), ('Primirobot', 'Primibot'), ('Vaporobot', 'Vapobot'), ('Mecha-Ridley', 'Meta-Ridley'),
+    ('ZurAusrichtung', 'Zur Ausrichtung'), ('sindÜberfälle', 'sind Überfälle'), ('zuviele', 'zu viele'),
+    ('Schrapnel', 'Schrapnell'), ('entgegenahm', 'entgegennahm'), ('Dei Weisheit', 'Die Weisheit'), ('Schuß', 'Schuss'),
+    ('Polariserung', 'Polarisierung'), ('fröhnte', 'frönte'), ('Position: Transit Station', 'Position: Transitstation'),
+    ('ereichen', 'erreichen'), ('Bombardment', 'Bombardement'), ('des öfteren', 'des Öfteren'), ('zu recht ihren', 'zu Recht ihren'),
+    # A different word that changes the meaning.
+    ('Phazon-Versuchung', 'Phazon-Verseuchung'),  # temptation -> contamination
+    ('Pfade der Leere', 'Pfade der Lehre'),  # void -> teaching (the ways of Science)
+    ('ausgelöste, freie Phazon', 'losgelöste, freie Phazon'), ('des ausgelösten Phazons', 'des losgelösten Phazons'),
+    ('die starke Bande, die Husaren', 'das starke Band, das Husaren'),
+    ('Vor ihnen liegt', 'Vor Ihnen liegt'), ('während wir ihren Anzug', 'während wir Ihren Anzug'),
+    # Agreement and grammar.
+    ('Schützenden Brustpanzer', 'Schützender Brustpanzer'), ('Schwebefähigkeit erlaubt es', 'Schwebefähigkeit erlauben es'),
+    ('ihr mobiles Gefechtsschild. Dieser Schild', 'ihr mobiler Gefechtsschild. Dieser Schild'),
+    ('angeordnet sein, umschließen', 'angeordnet sind, umschließen'), ('Flugfähigkeit ermöglichen ihnen', 'Flugfähigkeit ermöglicht ihnen'),
+    ('widerstandsfähig, bieten ihnen', 'widerstandsfähig, bietet ihnen'), ('All diese Waffensystem lassen', 'All diese Waffensysteme lassen'),
+    ('generieren, dass sie effektiv for', 'generieren, das sie effektiv vor'), ('durch enge Bereichen', 'durch enge Bereiche'),
+    ('immer noch soviel Nährstoffe', 'immer noch so viele Nährstoffe'), ('unseren Feinden Demut lehren', 'unsere Feinde Demut lehren'),
+    ('Überzahl wurde der Valhalla', 'Überzahl wurden der Valhalla'), ('Kurz Zeit später', 'Kurze Zeit später'),
+    ('Der Treueeide vergangener', 'Den Treueeiden vergangener'), ('metamorphe Fähigkeit, die denen', 'metamorphe Fähigkeiten, die denen'),
+    ('können Sie sein Satellitenverbindung', 'können Sie seine Satellitenverbindung'),
+    ('mit angrenzenden Steuerterminal', 'mit angrenzendem Steuerterminal'), ('welch gewaltigen Kräfte', 'welch gewaltige Kräfte'),
+    ('für uns beiden doch', 'für uns beide doch'), ('mit starken Ablagerung von', 'mit starken Ablagerungen von'),
+    ('Scans deutet an', 'Scan deutet an'),
+    ('Gslyss, ein wichtiger und einflussreicher Klan', 'Gslyss, einen wichtigen und einflussreichen Klan'),
+    ('Leviathans umsetzen.', 'Leviathans umzusetzen.'), ('neu gewonnen Daten', 'neu gewonnene Daten'),
+    ('des Leitungssystem ist', 'des Leitungssystems ist'), ('der massiven Objekte Platz', 'der massiven Objekten Platz'),
+    ('kritischen System der Anlage', 'kritischen Systeme der Anlage'), ('des Gyro-Generator inaktiv', 'des Gyro-Generators inaktiv'),
+    ('aller angrenzender Zugangstüren', 'aller angrenzenden Zugangstüren'), ('manche, kleinere Hindernisse', 'manche kleineren Hindernisse'),
+    ('einen Halt zum Hochzuziehen', 'einen Halt zum Hochziehen'),
+]
+SCOPED['GERM'] += [
+    ('118B8CE14B79D86F#0', 'Spiderball', 'Spider Ball'),  # map label; "Spiderball" elsewhere is an internal id
+    ('5ABEFD8A891927F0#0', 'achten', 'siebten'),  # Oamus I is the 7th emperor
+]
+FRAGMENTS['FREN'] += [
+    # Spelling and accents.
+    ('Uilisez', 'Utilisez'), ('Vunérable', 'Vulnérable'), ('desactivé', 'désactivé'), ('deverrouillée', 'déverrouillée'),
+    ('réparatations', 'réparations'), ('Puit incubateur', 'Puits incubateur'), ('Accés à', 'Accès à'), ('caspule', 'capsule'),
+    ('deTallon', 'de Tallon'), ('deconseillée', 'déconseillée'), ('epuisée', 'épuisée'), ('signfie', 'signifie'),
+    ('stationet', 'station et'), ('suffisament', 'suffisamment'), ('surchagée', 'surchargée'), ('verrouilée', 'verrouillée'),
+    ('nait d', 'naît d'), ('après acalamité', 'après calamité'), ('Selectionner', 'Sélectionner'),
+    ('chantiers navaux', 'chantiers navals'), ('Morpholgie', 'Morphologie'), ('accélerer', 'accélérer'),
+    ('auxilliaire', 'auxiliaire'), ('bléssés', 'blessés'), ('dangeureuse', 'dangereuse'), ('fontionne', 'fonctionne'),
+    ('immobilliser', 'immobiliser'), ('millitaire', 'militaire'), ('nouvelleforme', 'nouvelle forme'),
+    ('négligable', 'négligeable'), ('pièger', 'piéger'), ('protègeant', 'protégeant'), ('sytèmes', 'systèmes'),
+    ('génèse', 'genèse'), ('Verification', 'Vérification'),
+    # Agreement and grammar.
+    ('en Hypermode pourrait', 'en Hypermode pourraient'), ('unités ennemis', 'unités ennemies'),
+    ("l'infanterie porte une", "l'infanterie portent une"), ('Chasseur Gandrayda', 'Chasseuse Gandrayda'),
+    ('un chasseur très prisé', 'une chasseuse très prisée'), ('Pirates eux-même.', 'Pirates eux-mêmes.'),
+    ('et la secouru.', 'et la secourus.'), ('a enquêté et à récupéré', 'a enquêté et a récupéré'),
+    ("Fuir n'aurait servir", "Fuir n'aurait servi"), ('nous auraient poursuivi sans', 'nous auraient poursuivis sans'),
+    ('Seul 6%', 'Seuls 6%'), ('Réorientation du vaisseau terminé.', 'Réorientation du vaisseau terminée.'),
+    ('supérieur sont rétractés', 'supérieur sont rétractées'), ('brûlures\nfaite par', 'brûlures\nfaites par'),
+    ('de la structure pourraient le faire', 'de la structure pourrait le faire'), ('Seules ses bulbes', 'Seuls ses bulbes'),
+    ('ne peuvent être détruit que', 'ne peuvent être détruits que'), ('vous être utile pour', 'vous être utiles pour'),
+    ('ont dû détecté', 'ont dû détecter'), ('la tête endommagé,', 'la tête endommagée,'),
+    ('oméga Ridley a atteint', 'Oméga Ridley a atteint'), ('Morphologie: méta Ridley', 'Morphologie: Méta Ridley'),
+    ('Morphologie: reptilicus', 'Morphologie: Reptilicus'), ('dégâts.\nvulnérable aux', 'dégâts.\nVulnérable aux'),
+]
+FRAGMENTS['ITAL'] += [
+    # Spelling.
+    ('Accesso accessore', 'Accesso ascensore'), ("l'acesso a deposito", "l'accesso al deposito"), ('ausialiaria', 'ausiliaria'),
+    ('emoraggia', 'emorragia'), ('imbrarazzanti', 'imbarazzanti'), ('immagazinamento', 'immagazzinamento'),
+    ('increbibilmente', 'incredibilmente'), ('pianetaNorion', 'pianeta Norion'), ('riprisitinare', 'ripristinare'),
+    ('sorrtto dai', 'sorretto dai'), ('Vaporbot', 'Vaporobot'), ('Battico cardiaco', 'Battito cardiaco'), ('Fare detonare', 'Far detonare'),
+    # A different word that changes the meaning.
+    ('Sono le armi più pesanti riescono', 'Solo le armi più pesanti riescono'),  # "they are" -> "only"
+    ('ad amministrare il vaccino', 'a somministrare il vaccino'), ('per amministrare il vaccino', 'per somministrare il vaccino'),
+    # Agreement and grammar.
+    ('prima di poterle distruggerle', 'prima di poterle distruggere'), ('delle forte correnti', 'delle forti correnti'),
+    ('la forma peculiari', 'la forma peculiare'), ('riservato dalle truppe', 'riservato alle truppe'),
+    ('contenitori ha spinto', 'contenitori hanno spinto'), ('ghiaccio.\nInvulnerabili alle', 'ghiaccio.\nInvulnerabile alle'),
+]
+# Corruption's Italian Bryyo logs: the last Lord of Science speaks as a woman, unlike every other language
+# (and Trilogy's Italian, where it was revised).
+SCOPED['ITAL'] += [
+    ('3569E9C6C18163F6#2', 'Dimenticata nel suo esilio, diventata', 'Dimenticato nel suo esilio, diventato'),
+    ('3569E9C6C18163F6#2', "l'ultima Signora della Scienza", "l'ultimo Signore della Scienza"),
+    ('3569E9C6C18163F6#2', 'me stessa', 'me stesso'),
+    ('3345060903C83E3B#2', "l'unica Signora della Scienza", "l'unico Signore della Scienza"),
+]
+
+# Broken menu tags (both discs; the English text and the European revision agree). Left as they are,
+# because the runtime recognises a string by its text and an identical string elsewhere is right:
+# - Corruption, German: the third button of a three-way option (FC36CD6C4FB05DE5 #3) repeats the second
+#   one, choice=1 included;
+# - Corruption, Spanish and Italian: a two-choice popup (12805554C7EC2D1A) uses the layout of another
+#   popup (73EC9E8F6F7D0005);
+# - Trilogy menu: the Default and Back buttons (FA53C4BF3E3641C6 #20, #21) lack their highlight, but
+#   "Standard", "Zurück", "Atrás"... are also plain labels elsewhere; the corrupted-file notice
+#   E92087CA58AB7B2C #1 is the same text as F82D90109A7F1484 #1.
+
+# Trilogy menu (fe/GuiDVD.PAK): in every language six options light another row's highlight, three
+# friend slots light none, and the friend roster notice names Metroid Prime 3 and the wrong colour
+# instead of the game it is about.
+_ROLLOVER_SWAP = [(86, 2, 1), (89, 1, 4), (90, 3, 2), (91, 4, 3), (108, 3, 4), (109, 4, 3)]
+_SLOT_ROLLOVER = [(405, 2), (406, 4), (407, 3)]
+_FRIENDS = {  # 3F89B06D5E684C6A #424
+    'GERM': 'Freunde in WEISS haben Speicherdaten von &lookup=gamename;.',
+    'FREN': 'Les amis affichés en BLANC ont des données de sauvegarde de &lookup=gamename;.',
+    'SPAN': 'Los amigos que aparecen en BLANCO tienen datos guardados de &lookup=gamename;.',
+    'ITAL': 'Gli amici indicati in BIANCO hanno dati di salvataggio di &lookup=gamename;.',
+}
+for _lang in _LANGS:
+    for _index, _was, _now in _ROLLOVER_SWAP:
+        SCOPED[_lang].append((f'{_MENU}#{_index}', f'rollover=menu{_was}_hl;', f'rollover=menu{_now}_hl;'))
+    for _index, _row in _SLOT_ROLLOVER:
+        SCOPED[_lang].append((f'{_MENU}#{_index}', '&wholepane;&endlink;', f'&wholepane;&rollover=menu{_row}_hl;&endlink;'))
+    WHOLE[_lang].append((f'{_MENU}#424', 'Metroid Prime 3', ('raw', _FRIENDS[_lang])))
+# Corruption's Italian Spring Ball prompt called it "Salto Bomba", the bomb jump (revised in Trilogy).
+SCOPED['ITAL'].append(('389AF5C99B9E4714#0', 'un Salto Bomba', 'un salto'))

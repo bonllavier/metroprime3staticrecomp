@@ -34,10 +34,13 @@ errores; no se copia su texto ni el runtime los lee.
   Llama a `PrimeMotionTextOverride` (`runtime/src/hle/prime_motion_text.cpp`) con la dirección del texto
   UTF-8.
 - **Correcciones.** Con un idioma distinto del inglés, `PrimeTextFixes::Apply`
-  (`runtime/src/hle/prime_text_fixes.cpp`) busca el FNV-1a 64 del texto exacto y el idioma en
-  `prime_text_fixes_table.inc`. Si está, aplica sus reglas de `prime_text_fixes_rules.inc`:
+  (`runtime/src/hle/prime_text_fixes.cpp`) busca el FNV-1a 64 del texto exacto, el idioma y el disco
+  en `prime_text_fixes_table.inc`. Si está, aplica sus reglas de `prime_text_fixes_rules.inc`:
   - un fragmento y su corrección, solo en límites de palabra (para que "Bryo" no toque "Bryyo");
   - o la cadena entera.
+- **Disco.** Cada entrada lleva los discos en que vale (1 Corruption, 2 Trilogy; casi todas, los dos).
+  El runtime lee el código del juego que `system_bridge.cpp` deja en 0x80000000 (`RM3E` o `R3ME`).
+  Sirve para los pocos textos que en un disco están mal y en el otro bien o mal de otra manera.
 - **Copia.** La copia corregida se escribe en el bloque de 16 KiB bajo la FST (anillo de tamaño
   variable, como los textos de gestos) y el juego construye su cadena desde ahí.
 - **Límite.** Se leen hasta 8 KiB por cadena; la más larga de los discos USA tiene 5,6 KB.
@@ -54,7 +57,8 @@ Las dos `.inc` las genera `tools/prime_icons/text_fixes.py` a partir de
 `tools/prime_icons/text_fixes_data.py`, que contiene las reglas:
 
 - `FRAGMENTS`: fragmento → corrección, por idioma;
-- `SCOPED`: lo mismo, limitado a una tabla o a una cadena (`ASSETID#índice`);
+- `SCOPED`: lo mismo, limitado a una tabla o a una cadena (`ASSETID#índice`); con el prefijo `RM3E01:` o
+  `R3ME01:` (también en `WHOLE`), solo en ese disco;
 - `WHOLE`: cadena completa, identificada por `ASSETID#índice` y una guarda corta que debe aparecer en
   el original. La guarda evita tocar otra revisión del disco con otro texto en ese índice.
 
@@ -70,7 +74,9 @@ TEXT_FIX_ROOTS="<RM3E01 files>:<R3ME01 files>" python tools/prime_icons/text_fix
 - `TEXT_FIX_REPORT=<archivo>` escribe cada cambio con el texto antes y después, para revisarlo. Ese
   archivo contiene texto del juego: no publicarlo.
 - El script se detiene si una regla global no encuentra nada, si un texto corregido supera 8 KiB o si
-  una cadena recibe dos correcciones distintas. Las reglas del menú que ya estaban traducidas en un
+  una cadena recibe dos correcciones distintas en el mismo disco. Avisa ("also applied to an identical
+  string left alone") si la misma cadena, en el mismo disco, queda corregida en un sitio y sin tocar en
+  otro: el runtime reconoce el texto, no el sitio, así que la corrección llegaría a los dos. Las reglas del menú que ya estaban traducidas en un
   idioma salen como "not needed".
 
 ## Comprobado
@@ -123,6 +129,63 @@ datos del satélite "sobre Éter" (uno es de Tallon IV), el proyector "Se ve la 
 recibe señal), "No se puede bombardear la zona…" (uno es "sin acceso") y "Desactiva el mecanismo de
 seguridad" en un ascensor sin energía.
 
+## Revisión del alemán, francés e italiano (2 de diciembre de 2026)
+
+Pedida por el usuario para la 0.1.9. Método, sobre todas las cadenas de los dos discos:
+
+- **Corrector ortográfico** Hunspell con los diccionarios de LibreOffice (de_DE, fr_FR, it_IT), buscando
+  las palabras desconocidas que se parecen a otra palabra del juego.
+- **Comparación palabra a palabra** con la revisión europea (RM3P01, R3MP01): solo para encontrar los
+  cambios pequeños (erratas, concordancia), no se copia su texto.
+- **Etiquetas de menú** (`&rollover`, `&link`, `&if`, `&lookup`) frente al inglés, quedándose con las que
+  la revisión europea igualó al inglés.
+
+Se corrigió (cifras aproximadas; reglas en la sección "German, French and Italian review" de
+`text_fixes_data.py`; la lista privada de análisis está en `/mnt/mp3port/analysis/textos_idiomas/`):
+
+- **Alemán (~110 reglas, sobre todo Corruption):** erratas (Anaylse, Millitär, Frieundes, Dronen,
+  Störtechologie…), palabras que cambian el sentido ("Phazon-Versuchung" por *Verseuchung*, "Pfade der
+  Leere" por *Lehre*, "Mecha-Ridley" por Meta-Ridley, Oamus I "achter" por séptimo emperador), el
+  tratamiento de usted en mayúscula ("Vor Ihnen liegt") y unas 40 faltas de concordancia.
+- **Francés (~60):** erratas y acentos (Uilisez, Vunérable, desactivé, réparatations…), concordancia
+  (*pourraient*, *ennemies*, *portent*, *secourus*…) y Gandrayda como *chasseuse*.
+- **Italiano (~30):** erratas (accessore→ascensore, emoraggia, riprisitinare…), "Sono le armi più
+  pesanti" por *Solo*, "amministrare il vaccino" por *somministrare*, el Señor de la Ciencia de Bryyo en
+  femenino en dos registros (masculino en todos los demás idiomas y en Trilogy) y el aviso del salto en
+  Morfosfera, que lo llamaba "Salto Bomba" (el salto con bomba).
+- **Menú de Trilogy, los cuatro idiomas (también español):** seis opciones iluminaban el resaltado de
+  otra fila, las tres ranuras de amigos no iluminaban ninguno y el aviso de la lista de amigos decía
+  NEGRO (es BLANCO) y "Metroid Prime 3" en lugar del juego que corresponde (`&lookup=gamename;`).
+- **Español, Trilogy:** las reglas del 14/11 de las salas "North Jungle Court/Hall" se escribieron para
+  Corruption, donde los dos nombres van una sala corridos; en Trilogy solo lo está el de Court. Ahora
+  cada disco tiene las suyas.
+
+Errores encontrados que no se pueden corregir con este sistema (el texto es idéntico a otro que está
+bien, en el mismo disco):
+
+- Corruption, alemán: el tercer botón de un selector de tres opciones (`FC36CD6C4FB05DE5` #3) repite el
+  segundo, `choice=1` incluido.
+- Corruption, español e italiano: una ventana emergente de dos opciones (`12805554C7EC2D1A`) usa la
+  plantilla de otra (`73EC9E8F6F7D0005`).
+- Trilogy: los botones Por defecto y Atrás (`FA53C4BF3E3641C6` #20, #21) no tienen resaltado, pero
+  "Standard", "Zurück", "Atrás"… son también etiquetas normales en otros menús; el aviso de datos dañados
+  `E92087CA58AB7B2C` #1 es el mismo texto que `F82D90109A7F1484` #1.
+
+**Avisos de gestos.** Los 16 avisos están reconocidos en los cinco idiomas y en los dos discos
+(comprobado contra las tablas: los 16 por idioma tienen hash). Se revisó la redacción de cada reemplazo
+frente al original de su idioma; cambian tres del italiano (lanzar / tirar con el Fascio d'Aggancio, que
+antes decían lo mismo, y "Punta verso lo schermo"). Los nombres de teclas y botones del aviso salen ahora
+en el idioma del juego: botones del ratón, flechas y barra espaciadora (antes "Up", "L-Click" o "Clic
+izq." según el idioma del sistema) y, con mando, los símbolos de PlayStation, la cruceta, las direcciones
+de los sticks y su clic (antes "D-pad up", "RS stick up", "Cross" en todos los idiomas). En inglés no
+cambia nada. Las letras y el resto de teclas siguen con el nombre de la distribución del teclado.
+
+**Comprobado.** El arnés de C++ (`prime_text_fixes.cpp` suelto, con el disco y el idioma elegidos por
+variable de entorno) da 0 diferencias con el generador en los dos discos y los cinco idiomas, salvo dos
+cadenas que el generador corrige en un disco y el runtime, a propósito, en los dos ("Rotar sí", la misma
+opción "Enable Pan" en Trilogy, y "Are you sure?", que en Corruption italiano también quedó en inglés).
+En inglés no cambia ninguna. 1.362 cadenas y 1.104 reglas.
+
 ## No corregido (limitaciones)
 
 - **Cadenas vacías.** En Trilogy, dos nombres de pistas del menú ("Emperor Ing Spider" y "Metroid
@@ -139,6 +202,10 @@ seguridad" en un ascensor sin energía.
   imperativo frente a infinitivo en los objetivos).
 - **Idioma de redacción.** Las traducciones nuevas en alemán, francés e italiano las ha escrito el
   port; conviene que alguien que hable cada idioma las vea en pantalla.
+- **Cadenas idénticas en el mismo disco** con un uso correcto y otro roto: ver la revisión del 2/12.
+- **Estilo del alemán, francés e italiano.** No se leyó todo el texto par a par como en el español del
+  14/11; se buscaron erratas, concordancia y etiquetas rotas. Las diferencias de estilo con la versión
+  europea (~1.000 a 1.400 cadenas por idioma en Corruption) se dejan.
 
 ## Dónde verlas en una partida nueva (español, Corruption)
 

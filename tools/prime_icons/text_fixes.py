@@ -27,6 +27,7 @@ from lzo_txtr import read_resource_lzo
 import text_fixes_data as data
 
 LANGUAGE_INDEX = {'GERM': 1, 'FREN': 2, 'SPAN': 3, 'ITAL': 4}  # same order as prime_motion_text.cpp
+DISC_BIT = {'RM3E01': 1, 'R3ME01': 2}  # kDiscCorruption / kDiscTrilogy in prime_text_fixes.cpp
 MAX_RULES_PER_STRING = 8  # kMaxRules in prime_text_fixes.cpp
 MAX_TEXT = 8191  # kMaxGuestText - 1 in prime_motion_text.cpp
 
@@ -81,9 +82,15 @@ def strg_tables(blob):
                    for o in offs] for lang, offs in zip(ids, offsets)}
 
 
+def disc_of(root):
+    """Trilogy's tree has its games in MP1/MP2/MP3 and the menu in fe; Corruption's paks are at the top."""
+    return 'R3ME01' if os.path.isdir(os.path.join(root, 'MP3')) or os.path.isdir(os.path.join(root, 'fe')) else 'RM3E01'
+
+
 def tables(roots):
-    """Yields (pak path, asset id, {language: [strings]}) for every STRG under the roots."""
+    """Yields (disc, pak path, asset id, {language: [strings]}) for every STRG under the roots."""
     for root in roots:
+        disc = disc_of(root)
         paks = sorted(p for p in glob.glob(os.path.join(root, '**', '*'), recursive=True)
                       if p.lower().endswith('.pak'))
         for path in paks:
@@ -92,7 +99,7 @@ def tables(roots):
                 if kind == 'STRG':
                     table = strg_tables(read_resource_lzo(f, res, data_off, aid))
                     if table:
-                        yield path, aid, table
+                        yield disc, path, aid, table
             f.close()
 
 
@@ -118,47 +125,75 @@ def build(roots):
             rules.append(key)
         return rule_index[key]
 
+    def scope_of(scope):
+        """'ASSET', 'ASSET#index' or, limited to one disc, 'RM3E01:ASSET...' / 'R3ME01:ASSET...'."""
+        disc, _, rest = scope.rpartition(':')
+        if disc and disc not in DISC_BIT:
+            sys.exit(f'unknown disc in scope {scope}')
+        return disc or None, rest
+
     fragments = {lang: [(f.encode(), r.encode()) for f, r in pairs] for lang, pairs in data.FRAGMENTS.items()}
-    scoped = {lang: [(s, f.encode(), r.encode()) for s, f, r in items] for lang, items in data.SCOPED.items()}
-    whole = {lang: {key: (guard.encode(), text) for key, guard, text in items} for lang, items in data.WHOLE.items()}
+    scoped = {lang: [(*scope_of(s), f.encode(), r.encode()) for s, f, r in items] for lang, items in data.SCOPED.items()}
+    whole = {lang: {} for lang in data.WHOLE}
+    for lang, items in data.WHOLE.items():
+        for key, guard, text in items:
+            disc, bare = scope_of(key)
+            whole[lang].setdefault(bare, []).append((disc, guard.encode(), text))
     used = set()
-    fixes, changes = {}, []
-    for path, aid, table in tables(roots):
+    # (hash, language) -> [(disc mask, rule indices)]. A string gets its fixes on both discs (the same
+    # text is usually wrong on both) unless a rule is limited to one disc; then that entry only applies
+    # on that disc, and the other disc may have its own entry for the same text.
+    fixes, changes, seen = {}, [], {}
+    for disc, path, aid, table in tables(roots):
         asset = '%016X' % aid
         for lang in LANGUAGE_INDEX:
             for index, original in enumerate(table.get(lang, ())):
                 key = f'{asset}#{index}'
-                applied, current = [], original
-                entry = whole.get(lang, {}).get(key)
-                if entry and entry[0] in original:
-                    current = whole_text(original, entry[1])
+                applied, current, limited = [], original, False
+                entries = [e for e in whole.get(lang, {}).get(key, ()) if e[0] in (None, disc)]
+                entry = next((e for e in entries if e[1] in original), None)
+                if entry:
+                    current = whole_text(original, entry[2])
                     applied.append(rule(lang, None, current))
-                    used.add(('W', lang, key))
+                    used.add(('W', lang, (entry[0] + ':' if entry[0] else '') + key))
+                    limited = entry[0] is not None
                 else:
                     for n, (find, repl) in enumerate(fragments.get(lang, ())):
                         current, hits = apply_rule(current, find, repl)
                         if hits:
                             applied.append(rule(lang, find, repl))
                             used.add(('F', lang, n))
-                    for n, (scope, find, repl) in enumerate(scoped.get(lang, ())):
-                        if scope != asset and scope != key:
+                    for n, (only, scope, find, repl) in enumerate(scoped.get(lang, ())):
+                        if (scope != asset and scope != key) or only not in (None, disc):
                             continue
                         current, hits = apply_rule(current, find, repl)
                         if hits:
                             applied.append(rule(lang, find, repl))
                             used.add(('S', lang, n))
+                            limited |= only is not None
+                slot = (fnv1a64(original), LANGUAGE_INDEX[lang])
+                seen.setdefault((slot, disc), set()).add(tuple(applied))
                 if not applied:
                     continue
                 if len(applied) > MAX_RULES_PER_STRING:
                     sys.exit(f'{len(applied)} rules on {key} {lang} (max {MAX_RULES_PER_STRING})')
                 if len(current) > MAX_TEXT:
                     sys.exit(f'{key} {lang}: corrected text is {len(current)} bytes (max {MAX_TEXT})')
-                slot = (fnv1a64(original), LANGUAGE_INDEX[lang])
-                if slot in fixes and fixes[slot] != applied:
-                    sys.exit(f'two corrections for one string: {key} {lang}')
-                if slot not in fixes:
-                    fixes[slot] = applied
-                    changes.append((os.path.basename(path), key, lang, original, current))
+                mask = DISC_BIT[disc] if limited else sum(DISC_BIT.values())
+                entries = fixes.setdefault(slot, [])
+                same = next((e for e in entries if e[1] == applied), None)
+                if same:
+                    same[0] |= mask
+                    continue
+                if any(e[0] & mask for e in entries):
+                    sys.exit(f'two corrections for one string: {key} {lang} ({disc})')
+                entries.append([mask, applied])
+                changes.append((disc, os.path.basename(path), key, lang, original, current))
+    # The same text left alone elsewhere on the same disc also gets the fix (strings are matched by
+    # text): listed so that a rule meant for one string does not go unnoticed on another.
+    for slot_disc in sorted(((slot, disc) for (slot, disc), outcomes in seen.items() if () in outcomes and len(outcomes) > 1)):
+        print(f'also applied to an identical string left alone: {lang_of(slot_disc[0][1])} {slot_disc[1]} '
+              f'fnv={slot_disc[0][0]:016X}', file=sys.stderr)
     unused_fragments = [(lang, f) for lang, pairs in data.FRAGMENTS.items()
                         for n, (f, _) in enumerate(pairs) if ('F', lang, n) not in used]
     if unused_fragments:
@@ -167,6 +202,10 @@ def build(roots):
               if ('S', lang, n) not in used]
     unused += [(lang, key) for lang, items in data.WHOLE.items() for key, _, _ in items if ('W', lang, key) not in used]
     return rules, fixes, changes, unused
+
+
+def lang_of(index):
+    return next(lang for lang, i in LANGUAGE_INDEX.items() if i == index)
 
 
 def c_string(text: bytes) -> str:
@@ -192,17 +231,19 @@ def main():
             find_text = 'nullptr' if find is None else c_string(find)
             f.write(f'    {{{LANGUAGE_INDEX[lang]}, {find_text}, {c_string(repl)}}},  // {i}\n')
     with open(os.path.join(out, 'prime_text_fixes_table.inc'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(header + '// {FNV-1a 64 of the original string, language, rule indices}, sorted by hash and language\n')
-        for (h, lang), applied in sorted(fixes.items()):
-            f.write(f'    {{0x{h:016X}ull, {lang}, {{{", ".join(map(str, applied))}}}}},\n')
+        f.write(header + '// {FNV-1a 64 of the original string, language, discs (1 RM3E01, 2 R3ME01), rule indices},\n'
+                         '// sorted by hash, language and discs\n')
+        for (h, lang), entries in sorted(fixes.items()):
+            for mask, applied in sorted(entries):
+                f.write(f'    {{0x{h:016X}ull, {lang}, {mask}, {{{", ".join(map(str, applied))}}}}},\n')
     report = os.environ.get('TEXT_FIX_REPORT')
     if report:  # every change, for review (contains game text: keep it private)
         with open(report, 'w', encoding='utf-8') as f:
-            for pak, key, lang, before, after in sorted(changes):
-                f.write(f'## {pak} {key} {lang}\n- {before.decode()!r}\n+ {after.decode()!r}\n')
+            for disc, pak, key, lang, before, after in sorted(changes):
+                f.write(f'## {disc} {pak} {key} {lang}\n- {before.decode()!r}\n+ {after.decode()!r}\n')
     for item in unused:
         print('not needed on these discs:', item, file=sys.stderr)
-    print(f'{len(fixes)} strings, {len(rules)} rules', file=sys.stderr)
+    print(f'{sum(len(e) for e in fixes.values())} strings, {len(rules)} rules', file=sys.stderr)
 
 
 if __name__ == '__main__':

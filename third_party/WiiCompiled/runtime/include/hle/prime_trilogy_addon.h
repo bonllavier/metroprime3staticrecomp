@@ -22,19 +22,24 @@ inline constexpr const char* kBaseVersionVariable = "CORRUPTION3_BASE_VERSION";
 #if defined(_WIN32)
 inline constexpr const char* kMenuExecutable = "Corruption_3 Trilogy Menu.exe";
 inline constexpr const char* kGameExecutable = "Corruption_3 Trilogy MP3.exe";
-inline constexpr const char* kPlatformSuffix = "win64.zip";
+inline constexpr const char* kPlatform = "win64";
+inline constexpr const char* kArchiveExtension = ".zip";
 #else
 inline constexpr const char* kMenuExecutable = "Corruption_3 Trilogy Menu";
 inline constexpr const char* kGameExecutable = "Corruption_3 Trilogy MP3";
-inline constexpr const char* kPlatformSuffix = "linux-x86_64.tar.gz";
+inline constexpr const char* kPlatform = "linux-x86_64";
+inline constexpr const char* kArchiveExtension = ".tar.gz";
 #endif
 
 // The add-on archive of `version` (package_release.ps1 / package_release_linux.sh write these names).
+// "-Trilogy-addon" goes after the platform, since v0.1.9: RecompLauncher's catalog finds the game by
+// "Corruption_3-PC-*-win64.zip" and "Corruption_3-PC-*-linux-x86_64.tar.gz", and the old name
+// (...-Trilogy-addon-win64.zip) matched them too and scored the same as the game.
 inline std::string ArchiveName(std::string_view version = PRIME_PORT_VERSION) {
-    return "Corruption_3-PC-v" + std::string(version) + "-Trilogy-addon-" + kPlatformSuffix;
+    return "Corruption_3-PC-v" + std::string(version) + "-" + kPlatform + "-Trilogy-addon" + kArchiveExtension;
 }
 inline std::string MainArchiveName(std::string_view version = PRIME_PORT_VERSION) {
-    return "Corruption_3-PC-v" + std::string(version) + "-" + kPlatformSuffix;
+    return "Corruption_3-PC-v" + std::string(version) + "-" + kPlatform + kArchiveExtension;
 }
 inline std::string ReleasePage(std::string_view version = PRIME_PORT_VERSION) {
     return std::string(PRIME_PORT_REPOSITORY) + "/releases/tag/v" + std::string(version);

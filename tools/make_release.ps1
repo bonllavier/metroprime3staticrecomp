@@ -176,8 +176,8 @@ Step 'Package' {
     $script:addonHash = $Matches[1]
     $script:zipPath = Join-Path $root "dist\Corruption_3-PC-v$releaseVersion-win64.zip"
     $script:stagePath = Join-Path $root "dist\Corruption_3-PC-v$releaseVersion-win64"
-    $script:addonZipPath = Join-Path $root "dist\Corruption_3-PC-v$releaseVersion-Trilogy-addon-win64.zip"
-    $script:addonStagePath = Join-Path $root "dist\Corruption_3-PC-v$releaseVersion-Trilogy-addon-win64"
+    $script:addonZipPath = Join-Path $root "dist\Corruption_3-PC-v$releaseVersion-win64-Trilogy-addon.zip"
+    $script:addonStagePath = Join-Path $root "dist\Corruption_3-PC-v$releaseVersion-win64-Trilogy-addon"
     "{0} ({1:N0} MB) + {2} ({3:N0} MB)" -f (Split-Path $zipPath -Leaf), ((Get-Item -LiteralPath $zipPath).Length / 1MB),
         (Split-Path $addonZipPath -Leaf), ((Get-Item -LiteralPath $addonZipPath).Length / 1MB)
 }

@@ -31,11 +31,11 @@ $version = $Matches[1]
 $tag = "v$version"
 $assetName = "Corruption_3-PC-$tag-win64.zip"
 $zip = Join-Path $root "$OutputDirectory/$assetName"
-$addonAssetName = "Corruption_3-PC-$tag-Trilogy-addon-win64.zip"
+$addonAssetName = "Corruption_3-PC-$tag-win64-Trilogy-addon.zip"
 $addonZip = Join-Path $root "$OutputDirectory/$addonAssetName"
 # Linux archives of the same version (built on Linux, copied here): uploaded when present.
 $linuxAssetName = "Corruption_3-PC-$tag-linux-x86_64.tar.gz"
-$linuxAddonAssetName = "Corruption_3-PC-$tag-Trilogy-addon-linux-x86_64.tar.gz"
+$linuxAddonAssetName = "Corruption_3-PC-$tag-linux-x86_64-Trilogy-addon.tar.gz"
 $linuxArchive = Join-Path $root "$OutputDirectory/$linuxAssetName"
 $linuxAddonArchive = Join-Path $root "$OutputDirectory/$linuxAddonAssetName"
 $withLinux = (Test-Path -LiteralPath $linuxArchive) -and (Test-Path -LiteralPath $linuxAddonArchive)
@@ -104,7 +104,7 @@ if (-not $SkipScan) {
         }
     }
     foreach ($name in 'Corruption_3 Trilogy Menu.exe', 'Corruption_3 Trilogy MP3.exe') {
-        $trilogyExe = Join-Path $root "$OutputDirectory/Corruption_3-PC-$tag-Trilogy-addon-win64/$name"
+        $trilogyExe = Join-Path $root "$OutputDirectory/Corruption_3-PC-$tag-win64-Trilogy-addon/$name"
         if (-not (Test-Path -LiteralPath $trilogyExe)) { throw "Staged executable missing: $trilogyExe (run without -SkipPackage)" }
         $scanned += $trilogyExe
     }

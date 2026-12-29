@@ -27,7 +27,7 @@ $header = Get-Content -LiteralPath (Join-Path $root 'recomp\third_party\WiiCompi
 if ($header -notmatch '#define PRIME_PORT_VERSION "([^"]+)"') { throw 'PRIME_PORT_VERSION not found' }
 $version = $Matches[1]
 $mainZip = Join-Path $dist "Corruption_3-PC-v$version-win64.zip"
-$addonZip = Join-Path $dist "Corruption_3-PC-v$version-Trilogy-addon-win64.zip"
+$addonZip = Join-Path $dist "Corruption_3-PC-v$version-win64-Trilogy-addon.zip"
 if (-not (Test-Path -LiteralPath $Image)) { throw "Disc image not found: $Image" }
 if (@(Get-Process | Where-Object { $_.ProcessName -like 'Corruption_3*' }).Count) { throw 'Close the game first.' }
 
@@ -85,7 +85,7 @@ try {
     $line = RunMain 'add-on missing'
     StopPlayerProcesses
     $text = LogsSince (Get-Date).AddMinutes(-10)
-    Result 'missing' ([bool]$line -and $text.Contains("Corruption_3-PC-v$version-Trilogy-addon-win64.zip")) $(if ($line) { $line.Trim() } else { 'no add-on message in the log' })
+    Result 'missing' ([bool]$line -and $text.Contains("Corruption_3-PC-v$version-win64-Trilogy-addon.zip")) $(if ($line) { $line.Trim() } else { 'no add-on message in the log' })
 
     # ---- 3. add-on without its MP3 executable
     Expand-Archive -LiteralPath $addonZip -DestinationPath $player -Force

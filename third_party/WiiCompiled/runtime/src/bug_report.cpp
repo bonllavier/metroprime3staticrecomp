@@ -459,21 +459,27 @@ void Worker(std::string trigger) {
     // 3. Player settings.
     const bool config = CopyInto(RuntimeConfigFile::ResolveConfigPath(), folder, "Config.toml");
 
-    // 3b. Metroid Prime 3 save data (NAND title/00010000/524d3345/data: save.bin
-    //     slots + banner.bin), so a reported spot can be reloaded directly.
-    //     Copied into save/, the same layout the player copies back to restore it.
+    // 3b. Save data, so a reported spot can be reloaded directly. Corruption USA keeps it in
+    //     NAND title/00010000/524d3345/data ("RM3E") and Trilogy USA in .../52334d45/data ("R3ME");
+    //     each goes to its own folder (save/ and save_trilogy/), the layout the player copies back.
     unsigned saveFiles = 0;
     {
-        const fs::path saveDir = RuntimeNandPath::DiscoverNandRootPath() / "title" / "00010000" / "524d3345" / "data";
-        const fs::path saveOut = folder / "save";
-        for (const auto& entry : fs::directory_iterator(saveDir, fs::directory_options::skip_permission_denied, ec)) {
-            if (ec) break;
-            std::error_code fileEc;
-            if (!entry.is_regular_file(fileEc) || fileEc) continue;
-            if (saveFiles == 0) fs::create_directories(saveOut, fileEc);
-            if (CopyInto(entry.path(), saveOut)) ++saveFiles;
+        struct SaveTitle { const char* titleId; const char* folderName; };
+        static constexpr SaveTitle kSaveTitles[] = {{"524d3345", "save"}, {"52334d45", "save_trilogy"}};
+        const fs::path titles = RuntimeNandPath::DiscoverNandRootPath() / "title" / "00010000";
+        for (const auto& title : kSaveTitles) {
+            const fs::path saveOut = folder / title.folderName;
+            bool created = false;
+            for (const auto& entry : fs::directory_iterator(titles / title.titleId / "data",
+                                                            fs::directory_options::skip_permission_denied, ec)) {
+                if (ec) break;
+                std::error_code fileEc;
+                if (!entry.is_regular_file(fileEc) || fileEc) continue;
+                if (!created) { fs::create_directories(saveOut, fileEc); created = true; }
+                if (CopyInto(entry.path(), saveOut)) ++saveFiles;
+            }
+            ec.clear();
         }
-        ec.clear();
     }
 
     // 4. System summary.
@@ -545,7 +551,8 @@ void Worker(std::string trigger) {
                   "   The area name is the most useful detail: with it the problem can be reproduced directly.\n\n"
                   "The zip contains only: a screenshot, this run's console.log, crash_*.txt if the game crashed,\n"
                   "your Config.toml (settings and key bindings), system.txt (OS version, CPU, RAM, GPU) and\n"
-                  "save/ with your Metroid Prime 3 save (save.bin, banner.bin) so the reported spot can be loaded.\n"
+                  "save/ (Corruption) and save_trilogy/ (Trilogy) with your saves (save.bin, banner.bin) so the\n"
+                  "reported spot can be loaded.\n"
                   "No game data and no personal files are included; feel free to open the files first.\n";
     }
 

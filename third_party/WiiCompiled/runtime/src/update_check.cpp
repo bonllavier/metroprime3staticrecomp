@@ -191,7 +191,14 @@ void Worker() {
     g_running.store(false);
 }
 
+// RecompLauncher (issue #29) installs and updates releases itself and sets RECOMPLAUNCHER=1.
+bool StartedByRecompLauncher() {
+    const char* value = std::getenv("RECOMPLAUNCHER");
+    return value && std::string_view(value) == "1";
+}
+
 bool Enabled() {
+    if (StartedByRecompLauncher()) return false;
     return RuntimeConfigFile::PrimeOption(&RuntimeUserConfig::primeCheckUpdates, "WII_COMPILED_PRIME_CHECK_UPDATES", true);
 }
 
@@ -199,7 +206,8 @@ bool Enabled() {
 
 void Start() {
     if (!Enabled()) {
-        Status status; status.state = State::Disabled; status.message = "disabled in Config.toml ([prime] check_updates)";
+        Status status; status.state = State::Disabled;
+        status.message = StartedByRecompLauncher() ? "managed by RecompLauncher" : "disabled in Config.toml ([prime] check_updates)";
         Set(status);
         return;
     }

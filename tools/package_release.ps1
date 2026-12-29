@@ -4,7 +4,7 @@
 
  Produces, with their staged folders and .sha256 files:
    dist\Corruption_3-PC-vX.Y.Z-win64.zip                everything for Metroid Prime 3: Corruption (USA)
-   dist\Corruption_3-PC-vX.Y.Z-Trilogy-addon-win64.zip  only the two Metroid Prime Trilogy (USA) executables,
+   dist\Corruption_3-PC-vX.Y.Z-win64-Trilogy-addon.zip  only the two Metroid Prime Trilogy (USA) executables,
                                                          unzipped by the player into the main folder
  The add-on shares the main folder's DLLs, shader seed and UserData, so both are always the same version
  (runtime check: hle/prime_trilogy_addon.h). The version comes from prime_port_version.h, the only place
@@ -44,7 +44,7 @@ $out = Join-Path $root $OutputDirectory
 $stage = Join-Path $out $name
 if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stage, (Join-Path $stage 'docs') | Out-Null
-$addonName = "Corruption_3-PC-v$version-Trilogy-addon-win64"
+$addonName = "Corruption_3-PC-v$version-win64-Trilogy-addon"
 $addonStage = Join-Path $out $addonName
 if (Test-Path -LiteralPath $addonStage) { Remove-Item -LiteralPath $addonStage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $addonStage | Out-Null
@@ -313,7 +313,8 @@ Remove-Item -LiteralPath (Join-Path $stage 'reshade\ReShade.log') -ErrorAction S
 Get-ChildItem (Join-Path $stage 'reshade\Screenshots') -File -ErrorAction SilentlyContinue | Remove-Item
 
 # Player-facing documentation, straight from the published repository.
-foreach ($doc in 'README.md', 'CHANGELOG.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md') {
+# recomplauncher.json (issue #29) goes at the top of the main archive, next to the executable.
+foreach ($doc in 'README.md', 'CHANGELOG.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'recomplauncher.json') {
     $path = Join-Path $publish $doc
     if (-not (Test-Path -LiteralPath $path)) { throw "Missing document: $path" }
     Copy-Item -LiteralPath $path -Destination $stage

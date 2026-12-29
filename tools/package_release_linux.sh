@@ -2,7 +2,7 @@
 # Packages the public Linux release of Corruption_3 PC: two archives of the same version, as on Windows
 # (package_release.ps1; decision of 16/11/2026, recomp/docs/publicacion_github.md):
 #   dist/Corruption_3-PC-vX.Y.Z-linux-x86_64.tar.gz                everything for Metroid Prime 3: Corruption (USA)
-#   dist/Corruption_3-PC-vX.Y.Z-Trilogy-addon-linux-x86_64.tar.gz  only the two Metroid Prime Trilogy (USA) binaries,
+#   dist/Corruption_3-PC-vX.Y.Z-linux-x86_64-Trilogy-addon.tar.gz  only the two Metroid Prime Trilogy (USA) binaries,
 #                                                                  extracted by the player into the main folder
 # Each with a .sha256. tar keeps the executable bit, which a zip would lose.
 #
@@ -41,7 +41,7 @@ version=$(sed -n 's/^#define PRIME_PORT_VERSION "\([^"]*\)".*/\1/p' "$header")
 [[ -n $version ]] || die "PRIME_PORT_VERSION not found in $header"
 main_name=Corruption_3-PC-v$version-linux-x86_64
 (( perf_capture )) && main_name=Corruption_3-PC-v$version-perf-capture-linux-x86_64
-addon_name=Corruption_3-PC-v$version-Trilogy-addon-linux-x86_64
+addon_name=Corruption_3-PC-v$version-linux-x86_64-Trilogy-addon
 main_stage=$out/$main_name
 addon_stage=$out/$addon_name
 rm -rf "$main_stage" "$addon_stage"
@@ -104,7 +104,8 @@ echo 'Put your Metroid Prime 3: Corruption (USA) or Metroid Prime Trilogy (USA) 
     > "$main_stage/game/PUT_YOUR_DISC_IMAGE_HERE.txt"
 
 
-for doc in README.md CHANGELOG.md LICENSE THIRD-PARTY-NOTICES.md; do
+# recomplauncher.json (issue #29) goes next to the executable, as on Windows.
+for doc in README.md CHANGELOG.md LICENSE THIRD-PARTY-NOTICES.md recomplauncher.json; do
     [[ -f $publish/$doc ]] || die "missing $publish/$doc"
     cp -f "$publish/$doc" "$main_stage/"
 done

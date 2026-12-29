@@ -344,6 +344,10 @@ Probado con el paquete descomprimido en una carpeta nueva (RTX 3050, X11): preca
 
 Pendiente: la captura del reportero.
 
+## RecompLauncher y nombre del complemento (2026-12-01, issue #29)
+
+Desde la v0.1.9, `package_release_linux.sh` copia `publish/recomplauncher.json` junto a `Corruption_3 PC` en el `.tar.gz` principal, y el complemento se llama `Corruption_3-PC-vX.Y.Z-linux-x86_64-Trilogy-addon.tar.gz`. Con el nombre anterior, RecompLauncher instalaba en Linux el complemento en lugar del juego. La carpeta raíz del `.tar.gz` se mantiene: el lanzador la quita. Detalles y fuentes en "RecompLauncher (issue #29, 1/12/2026)" de `publicacion_github.md`.
+
 ## Paquete de Linux v0.1.8 (2026-11-26)
 
 Generados en `$MP3PORT/dist` y copiados a `dist/` del árbol de Windows. **Publicados el 27/11/2026** (ver `publicacion_github.md`). Al publicar se cambiaron en Windows el README y el CHANGELOG del principal, que pasó a `51a73d27959ceeba27a226c8b605f87cfc0a75d5eb7e4978c8db0c42c744d89a`. Los demás miembros quedaron byte a byte iguales y con los mismos permisos. El complemento se subió tal cual. VirusTotal: 0 detecciones en los dos archivos y en los tres binarios (63 motores).

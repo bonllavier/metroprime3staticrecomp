@@ -53,7 +53,10 @@ extraction=recomp/.tools/disc-extraction-rm3e01
 echo '3e81f9b09dfb1e7c02e22b9c6c48a4a1390224b2  decomp/orig/RM3E01_00/sys/main.dol' | sha1sum -c --quiet ||
     die 'main.dol is not RM3E01_00'
 [[ -f recomp/generated/RM3E01_00_conservative/base_translation_output.json ]] ||
-    die 'Missing generated/RM3E01_00_conservative base translation.'
+    die 'Missing generated/RM3E01_00_conservative base translation (DEVELOPING.md, section 5).'
+python3 -B recomp/tools/link_generated.py || die 'Could not link third_party/WiiCompiled/generated'
+python3 -B recomp/tools/fetch_rcheevos.py ||
+    echo 'WARNING: rcheevos could not be fetched; building WITHOUT RetroAchievements.' >&2
 
 # --- translators --------------------------------------------------------------
 step 'translators'
@@ -110,6 +113,7 @@ done
 # --- hooks, pipeline seed, shards ---------------------------------------------
 step 'runtime hooks'
 python3 -B recomp/tools/prepare_prime_runtime_hooks.py || die 'Runtime overlay verification failed'
+python3 -B recomp/tools/audit_prime_dol_switches.py --strict || die 'DOL switch audit failed'
 # Fold pipelines this machine has recorded into the shipped seed (portable recipes only).
 python3 -B recomp/tools/prime_pipeline_seed.py merge --cache "$build_dir/UserData/Cache/pipeline_cache.db" ||
     die 'Pipeline seed merge failed'
@@ -148,35 +152,7 @@ cmake -S recomp/third_party/WiiCompiled/runtime -B "$build_dir" -G Ninja \
 step 'build'
 cmake --build "$build_dir" --target WiiCompiled --parallel "$jobs" || die 'Runtime build failed'
 
-# The port's two start-up screens that replace the Wii Remote strap screen (same list
-# as package_release.ps1: RM3E01 English/French/Spanish and Trilogy R3ME01 hashes).
-# The executable installs them into UserData/texture_replacements on start-up.
-step 'start-up screens'
-strap_source=recomp/third_party/WiiCompiled/runtime/assets/texture_replacements/strap_screen
-strap_target=$build_dir/texture_replacements/strap_screen
-mkdir -p "$strap_target"
-for image in tex1_832x456_0a2f3408cab0cbcc_14.png tex1_832x456_550dd77642afbb04_14.png \
-             tex1_832x456_ad15d2f8f67a24d8_14.png tex1_832x456_daf65c9d00a79c85_14.png \
-             tex1_832x456_ad8eb16a5f40d2e2_14.png tex1_832x456_0dd8e2ea1b2d67da_14.png \
-             tex1_832x456_f6c8146f6a1af236_14.png tex1_832x456_9a1135bd0715a8fe_14.png; do
-    [[ -f "$strap_source/$image" ]] || die "Start-up screen missing: $strap_source/$image"
-    cp -f "$strap_source/$image" "$strap_target/"
-done
-
-# Release default configuration (keyboard/mouse, key and pad icons, renderer and effects),
-# taken from the template in package_release.ps1 so both platforms ship the same defaults.
-# The runtime copies it to UserData/Config.toml on the first run only. ReShade is not part
-# of the Linux port, so its section is dropped.
-step 'default configuration'
-python3 -I - recomp/tools/package_release.ps1 "$build_dir/Config.default.toml" <<'PY' || die 'Default configuration extraction failed'
-import re, sys
-source = open(sys.argv[1], encoding='utf-8-sig').read().replace('\r\n', '\n')
-match = re.search(r"@'\n(# Corruption_3 PC - default configuration.*?)\n'@ \| Set-Content[^\n]*Config\.default\.toml", source, re.S)
-if not match:
-    sys.exit('Config.default.toml template not found in package_release.ps1')
-text = re.sub(r"\[reshade\]\n(?:[^\[\n][^\n]*\n|\n)*", "", match.group(1) + "\n")
-if '[prime]' not in text or 'keyboard_icons = true' not in text or '[reshade]' in text:
-    sys.exit('Unexpected Config.default.toml template')
-open(sys.argv[2], 'w', encoding='utf-8', newline='\n').write(text)
-PY
+# Start-up screens and default configuration. ReShade is not part of the Linux port.
+step 'start-up screens and default configuration'
+python3 -B recomp/tools/install_runtime_defaults.py "$build_dir" --no-reshade || die 'Default files failed'
 echo "built: $(find "$build_dir" -maxdepth 1 -type f -name 'Corruption_3 PC' -print)"

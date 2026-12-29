@@ -6,6 +6,8 @@
   "80303B3C",
   "80307D30",
   "80317008",
+  "80454F2C",
+  "804B9340",
   "804D3FA4",
   "804E0B50",
   "804EEB6C",
@@ -209,6 +211,67 @@
     "803172A0",
     "803172B0",
     "803172C0"
+   ]
+  },
+  {
+   "bctr": "804550C8",
+   "function": "80454F2C",
+   "table": "8059FE70",
+   "targets": [
+    "80455334",
+    "80455334",
+    "804550CC",
+    "804550EC",
+    "80455104",
+    "80455118",
+    "80455334",
+    "80455118",
+    "80455104",
+    "80455334",
+    "80455334",
+    "80455134",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "8045515C",
+    "804551B4",
+    "80455334",
+    "80455334",
+    "80455334",
+    "80455334",
+    "804551F4",
+    "804551F4",
+    "80455270",
+    "8045519C",
+    "80455174",
+    "80455334",
+    "80455294",
+    "80455334",
+    "80455334",
+    "804552B4"
+   ]
+  },
+  {
+   "bctr": "804B9458",
+   "function": "804B9340",
+   "table": "805A0898",
+   "targets": [
+    "804B945C",
+    "804B946C",
+    "804B9498",
+    "804B94C4",
+    "804B94F0",
+    "804B951C",
+    "804B9548",
+    "804B9574"
    ]
   },
   {
@@ -492,5 +555,9 @@
    "sha256": "781aa57157179757ea52247575d93a6bd33e79d1ddfe8d4db37010b32323f47b",
    "note": "Base body regenerated in place on 2026-10-20 without a metadata update; plain translator output (no HLE edits), missing case 0x804D414C used by 5 of 15 table entries."
   }
+ },
+ "notes": {
+  "804B9340": "The 2026-10-20 base has these cases; the current translator drops them (its slwi comes before the cmplwi guard). Needed by every fresh translation (issue #1).",
+  "80454F2C": "The 2026-10-20 base lacks 12 of the 14 targets; the current translator finds them. The audit cannot see this dispatch (table address relative to r31), so the entry was added by hand from the cmplwi r25,38 guard at 804550B0."
  }
 }

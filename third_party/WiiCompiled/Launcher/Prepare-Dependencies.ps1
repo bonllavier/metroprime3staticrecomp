@@ -9,7 +9,9 @@ param(
     [string]$Destination,
     # Windows metadata source for cppwinrt.exe: 'local' (this machine's WinMetadata), 'sdk', or an
     # installed SDK version such as 10.0.26100.0.
-    [string]$CppWinRtInput = 'local'
+    [string]$CppWinRtInput = 'local',
+    # Only the C++/WinRT headers (recomp/tools/build_prime_runtime.ps1; CMake fetches the rest itself).
+    [switch]$CppWinRtOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -165,6 +167,7 @@ function Expand-Package([string]$Archive, [string]$Target) {
     if (Test-Path -LiteralPath $extract) { Remove-Item -LiteralPath $extract -Recurse -Force }
 }
 
+if ($CppWinRtOnly) { $packages = @() }
 foreach ($package in $packages) {
     Assert-Pinned $package
     $target = Join-Path $Destination $package.Name

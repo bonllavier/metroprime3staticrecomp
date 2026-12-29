@@ -38,6 +38,7 @@ def main():
     parser.add_argument("--output")
     parser.add_argument("--original-repairs-only", action="store_true",
                         help="audit against the base plus only the repairs reviewed before this audit")
+    parser.add_argument("--strict", action="store_true", help="exit with an error when a case is missing")
     parser.add_argument("--emit-overrides", help="write dol_jump_tables.json for the functions with missing cases")
     args = parser.parse_args()
     raw, sections = load_dol()
@@ -122,7 +123,11 @@ def main():
         path = Path(args.emit_overrides)
         tables = {f["bctr"]: {"bctr": f["bctr"], "function": f["function"], "table": f["table"], "targets": f["targets"]}
                   for f in findings}
+        # Keep what the file already has: hand-added tables this audit cannot see, notes and accepted bases.
+        previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        tables = {**{t["bctr"]: t for t in previous.get("tables", [])}, **tables}
         path.write_text(json.dumps({
+            **previous,
             "description": "MWCC switch tables in main.dol whose translated case labels were incomplete; bound from "
                            "the cmplwi/bgt guard, entries read from the DOL. Produced by audit_prime_dol_switches.py.",
             "repair_functions": sorted({t["function"] for t in tables.values()}),
@@ -133,6 +138,9 @@ def main():
     print(json.dumps({k: result[k] for k in ("checked_dispatches", "functions_with_missing_cases")}))
     for f in findings:
         print(f["function"], f["bctr"], f"{len(f['missing'])}/{f['cases']} missing")
+    if args.strict and findings:
+        raise SystemExit("Switch cases missing: the game would stop with missing_jump_target. Add them to "
+                         "config/RM3E01_00/dol_jump_tables.json (see --original-repairs-only --emit-overrides).")
 
 
 if __name__ == "__main__":

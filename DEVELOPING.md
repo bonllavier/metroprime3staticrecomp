@@ -59,7 +59,7 @@ of them (nod revision, Rust version on Linux).
 | clang / lld / llvm-ar | 22.1.8 | llvm-mingw 20260616 (UCRT) | official LLVM release |
 | CMake, Ninja | 4.3.3, 1.13.2 | portable bundle | portable bundle |
 | .NET SDK | 8.0.x | `recomp/.tools/dotnet` | any location on `PATH` |
-| Rust (for nod) | 1.99.1 stable | `stable-x86_64-pc-windows-gnu` | `stable-x86_64-unknown-linux-gnu` |
+| Rust (for nod) | 1.99.1 | `1.99.1-x86_64-pc-windows-gnu` | `1.99.1-x86_64-unknown-linux-gnu` |
 | Python | 3.10+ | on `PATH` as `python` | `python3` |
 | Git | any recent | | |
 
@@ -76,7 +76,7 @@ powershell -ExecutionPolicy Bypass -File dotnet-install.ps1 -Channel 8.0 -Instal
 
 # Rust for the GNU target, kept inside recomp\.tools\rust
 $env:RUSTUP_HOME = "$PWD\recomp\.tools\rust\rustup-home"; $env:CARGO_HOME = "$PWD\recomp\.tools\rust\cargo-home"
-rustup-init.exe -y --profile minimal --default-toolchain stable-x86_64-pc-windows-gnu --no-modify-path
+rustup-init.exe -y --profile minimal --default-toolchain 1.99.1-x86_64-pc-windows-gnu --no-modify-path
 
 # nod (disc image reader) as a static library, pinned to commit 6a54b418
 powershell -ExecutionPolicy Bypass -File recomp\tools\build_nod_ffi.ps1
@@ -96,9 +96,9 @@ sudo apt-get install build-essential pkg-config git python3 libasound2-dev libx1
 
 Then:
 
-1. Run `recomp/third_party/WiiCompiled/Launcher/prepare-portable-tools.sh`. It prepares clang 22, CMake and Ninja. Put the `bin/` of its x86-64 toolchain first on `PATH`.
-2. Install the .NET 8 SDK (`dotnet-install.sh --channel 8.0`) and Rust 1.99.1 (`rustup`).
-3. Copy [`tools/env.example.sh`](tools/env.example.sh), adjust the paths, and `source` it in every shell. It keeps the tools, caches and temporary files on a disk of your choice.
+1. Copy [`tools/env.example.sh`](tools/env.example.sh), adjust the paths, and `source` it in every shell. It keeps the tools, caches and temporary files on a disk of your choice, and puts the tools below on `PATH`.
+2. Run `recomp/third_party/WiiCompiled/Launcher/prepare-portable-tools.sh --arch x86_64 --destination "$MP3PORT/tools/portable"`. It prepares clang 22, CMake and Ninja. The LLVM download is 1.9 GB and is unpacked next to the script before it is trimmed to about 0.5 GB, so leave some 12 GB free there; delete `Launcher/artifacts/downloads` afterwards.
+3. Install the .NET 8 SDK (`dotnet-install.sh --channel 8.0 --install-dir "$DOTNET_ROOT"`) and Rust 1.99.1 (`rustup-init -y --profile minimal --default-toolchain 1.99.1 --no-modify-path`).
 4. Run `recomp/tools/build_nod_ffi.sh`, which builds `libnod.a` with the zstd/zlib/bzip2/lzma compressors needed for `.rvz`/`.wia`/`.gcz`.
 
 ## 4. Extract the build inputs from your disc
@@ -150,19 +150,23 @@ This takes under a minute and about 3 GB of RAM. It writes the 21,712 functions 
 
 > **Known difference.** The translation the maintainer validated in game was produced on 2026-10-20.
 > The current translator generates 102 functions differently: it saves more registers around some
-> calls. They are expected to be equivalent but have not been played through. If a crash points at
+> calls. One of them, `fn_804B9340`, loses the 8 cases of a switch
+> and stopped a new game at the opening cutscene; `config/RM3E01_00/dol_jump_tables.json` restores them, and the
+> build now runs `tools/audit_prime_dol_switches.py --strict` to catch others of that kind. The rest are expected
+> to be equivalent but have not been played through. If a crash points at
 > translated code, compare against that note in [`docs/linux_port.md`](docs/linux_port.md)
 > ("Base de traducción").
 
 ## 6. Build
 
 The build scripts run every step after the base translation:
-1. They build the translators and run their self-tests.
-2. They convert, translate and independently verify the 74 RSO modules.
-3. They apply the DOL jump-table repairs and the runtime hooks.
-4. They generate the data-section blobs and the build shards.
-5. They configure and build with CMake/Ninja.
-6. They copy the start-up screens and the default configuration next to the executable.
+1. They check the inputs of sections 3 to 5, link `third_party/WiiCompiled/generated` to the translation and fetch rcheevos (RetroAchievements) into `.tools/rcheevos`. Without a connection the build goes on without achievements, with a warning.
+2. They build the translators and run their self-tests.
+3. They convert, translate and independently verify the 74 RSO modules.
+4. They apply the DOL jump-table repairs and the runtime hooks, and audit the switches.
+5. They generate the data-section blobs and the build shards.
+6. They configure and build with CMake/Ninja (on Windows, also generating the C++/WinRT headers). CMake downloads SDL3, Dawn and the other pinned libraries, so the first run needs a connection.
+7. They copy the start-up screens and the default configuration next to the executable.
 
 ```powershell
 # Windows, from <workspace>: output in recomp\build\RM3E01_00_runtime_link_probe
@@ -175,9 +179,10 @@ recomp/tools/build_prime_runtime.sh -j 8 --qa
 ```
 
 - **First build:** compiles about 13,500 objects. It takes hours on a 4-core CPU.
+- **ReShade (Windows, optional):** `ReShade64.dll` is not in the repository. The game runs without it; to use the F1 option, put the file from <https://reshade.me> (add-on version) in a `reshade` folder next to the executable, with the contents of `third_party/reshade`.
 - **Later builds:** after changing the runtime or Aurora, rebuild only the target with `cmake --build <build-dir> --target WiiCompiled`. That takes minutes.
 - **When to run the full script again:** when the translation, the RSO modules, the hooks or the default configuration change.
-- **`--qa` / `-DMKW_PRIME_QA_TOOLS=ON`:** adds the test tools:
+- **`--qa` (Linux) / `-Qa` (Windows):** adds the test tools:
   - F5/F7 draw dumps;
   - F4 captures of the inserted frames that frame interpolation adds;
   - the F8 stack profiler;

@@ -64,6 +64,12 @@ Dependencias externas al repo `recomp` que el pipeline lee por ruta relativa (co
 
 `generated/RM3E01_00_conservative` se usa tal como la produjo Windows el 20 de octubre de 2026, que es la base validada en juego. El traductor actual genera 101 funciones distintas (guarda más registros); esa salida está aparte, en `builds/translation_linux_current`, para revisarla. El script de Windows tampoco regenera la base.
 
+**Corrección (28/12/2026, issue #1):** no todas las diferencias son registros guardados. `fn_804B9340` pierde los 8 casos de su switch con el traductor actual (el `slwi` va antes del `cmplwi` y `JumpTableDetector` no encuentra el límite): una compilación desde cero se cerraba al empezar partida. A la base del 20/10 le faltan, al revés, 12 destinos de `fn_80454F2C`. Las dos tablas están en `config/RM3E01_00/dol_jump_tables.json`, y los scripts de build ejecutan `audit_prime_dol_switches.py --strict`.
+
+Una base traducida en Linux tampoco pasaba `prepare_prime_runtime_hooks.py`: 7 hashes fijados son de archivos con CRLF (la base de Windows) y el traductor escribe LF en Linux. Ahora se comparan sin depender del final de línea. No se había visto porque Linux reutilizaba la base de Windows.
+
+**Validación en Windows (29/12/2026, issue #1):** compilación desde cero en una carpeta nueva (traducción de `main.dol` y nod incluidos; herramientas enlazadas a las ya instaladas), 14.137 pasos en 105 min con 6 trabajos. La grabación de QA `desde_inicio1` (partida nueva, 26.409 fotogramas) termina sin errores con esa compilación y con la de trabajo. Control negativo: sin los 8 casos de `fn_804B9340`, la misma grabación se cierra con `missing_jump_target 0x804B94F0`, como en el issue. Fallo añadido que se corrigió: `build_prime_runtime.ps1` se detenía en carpetas configuradas por versiones anteriores, porque la caché de CMake guardaba la ruta de `windres` con barras invertidas. Sin probar en Windows: la descarga de las herramientas en una PC sin ellas y los ejecutables de Trilogy.
+
 ### Verificaciones
 
 - Pruebas de plataforma (`MKW_PLATFORM_TESTS_ONLY`): 30/30 PASS.

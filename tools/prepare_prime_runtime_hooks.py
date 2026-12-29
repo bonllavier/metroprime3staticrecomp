@@ -18,6 +18,11 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def pinned_digest(data):
+    """Hash of a translated file with CRLF line endings, as in the Windows base the pins below were taken from."""
+    return digest(data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+
+
 def replace_once(source: str, old: str, new: str) -> str:
     if source.count(old) != 1:
         raise ValueError(f"Runtime hook anchor must occur exactly once: {old!r}")
@@ -180,7 +185,7 @@ def main() -> None:
             raise ValueError(f"Raw translation hash mismatch at {address:08X}")
         source = original.decode("utf-8").replace("\r\n", "\n")
         if address == 0x803BBF38:
-            assert digest(original) == "c2ad19826a2db3c04855930700c410015c86e65c6b1d11b8cd8b5c9e9a404cbd"
+            assert pinned_digest(original) == "c2ad19826a2db3c04855930700c410015c86e65c6b1d11b8cd8b5c9e9a404cbd"
             source=replace_once(source,'#include "guest_abi/guest_abi.h"',
                 '#include "guest_abi/guest_abi.h"\n#include "hle/prime_resource_trace.h"')
             anchor='extern "C" void func_803BBF38(CpuContext* MKW_RESTRICT ctx)\n{'
@@ -190,7 +195,7 @@ def main() -> None:
                 '    PrimeTraceResourceStream(1,r30,r3,r4,r5,MemoryInline::FlatRead32(r6));\n'+anchor+
                 '\n    PrimeTraceResourceStream(2,r30,ctx->gpr[3],ctx->gpr[4],ctx->gpr[5],MemoryInline::FlatRead32(ctx->gpr[6]));')
         elif address == 0x8054A6D8:
-            assert digest(original) == "076c760f86a8f8ec4d8b92d91a04961997b46a7c8ec1fe485d079f5812ce4435"
+            assert pinned_digest(original) == "076c760f86a8f8ec4d8b92d91a04961997b46a7c8ec1fe485d079f5812ce4435"
             source=replace_once(source,'#include "guest_abi/guest_abi.h"',
                 '#include "guest_abi/guest_abi.h"\n#include "hle/prime_mii_trace.h"')
             anchor='extern "C" void func_8054A6D8(CpuContext* MKW_RESTRICT ctx)\n{'
@@ -198,7 +203,7 @@ def main() -> None:
             source=replace_once(source,'    return;',
                 '    PrimeTraceMiiLookup(prime_mii_index,ctx->gpr[3]);\n    return;')
         elif address == 0x805013D4:
-            assert digest(original) == "ccce60fbd481bc9be609c918fcfe106ab9ecf754da6930f40caafc3ccd893c35"
+            assert pinned_digest(original) == "ccce60fbd481bc9be609c918fcfe106ab9ecf754da6930f40caafc3ccd893c35"
             source=replace_once(source,'#include "guest_abi/guest_abi.h"',
                 '#include "guest_abi/guest_abi.h"\n#include "hle/prime_nand_trace.h"')
             anchor='extern "C" void func_805013D4(CpuContext* MKW_RESTRICT ctx)\n{'
@@ -458,14 +463,14 @@ def main() -> None:
             # game's draws; 15/11/2026, console.log of the F5 bursts: 182 aborts, all but a few inside
             # a burst). The port's GPU thread always finishes, so the wait is lengthened to 30 s: a
             # slow frame is shown late instead of being thrown away.
-            assert digest(original) == "046196fab8441789f4052b8d0c44d3042792481b35ff575fefb1225bc19e6e10"
+            assert pinned_digest(original) == "046196fab8441789f4052b8d0c44d3042792481b35ff575fefb1225bc19e6e10"
             source=replace_once(source,'    r21 = 250;\n','    r21 = 30000;\n')
         elif address == 0x803E9A34:
             # End-of-scene filler: 96 triangles of half an EFB pixel at the screen centre, with
             # whatever TEV state the last draw left. Above 1x they rasterize into a dark dot
             # (recomp/docs/copias_efb_y_cache.md). Every 1.0 becomes 0.0: same GX state and vertex
             # stream, no area at any resolution.
-            assert digest(original) == "5ec10200d7b28ee21b1fe540b3b1b037f7036f03b950e25f3e3749155fd3f21b"
+            assert pinned_digest(original) == "5ec10200d7b28ee21b1fe540b3b1b037f7036f03b950e25f3e3749155fd3f21b"
             one='f0.d = MemoryInline::ReadResolvedFloat32(guest_range_0, 4u, (r2 + -13180));'
             start,end=source.index('loc_803E9B40:'),source.index('loc_803E9F64:')
             if source[start:end].count(one)!=40 or source.count('(r2 + -13180)')!=40:
@@ -479,7 +484,7 @@ def main() -> None:
             # enough to fall under the limit at the top of a throw: the targets stayed in mid-air. At native
             # 120 the block runs on every second step of the object's life (+0x2D8 / logic step), so the
             # samples again span 8/60 s at 1/60 s apart. At 60 nothing changes.
-            assert digest(original) == "7212cfe9f33762490310a6369ab22dfc7b1c5d567740bab708fa85f04c5d9ea3"
+            assert pinned_digest(original) == "7212cfe9f33762490310a6369ab22dfc7b1c5d567740bab708fa85f04c5d9ea3"
             source=replace_once(source,'#include "guest_abi/guest_abi.h"',
                 '#include "guest_abi/guest_abi.h"\nint VI_HLE_NativeRateFactor();')
             source=replace_once(source,'loc_80206478:\n{\n',
@@ -498,7 +503,7 @@ def main() -> None:
             # half speed: the sparks of the shooting-range targets lived twice as long, and more systems
             # stayed alive at once. On the snap path the left-over time goes to the children as on the
             # other path (which then also stores the same 1.0 time scale); at 60 it is zero and nothing runs.
-            assert digest(original) == "ab002082885231bd02719f0caee8a9bc21998bb51cd80c1a9f4ac7510eef6502"
+            assert pinned_digest(original) == "ab002082885231bd02719f0caee8a9bc21998bb51cd80c1a9f4ac7510eef6502"
             source=replace_once(source,'#include "guest_abi/guest_abi.h"',
                 '#include "guest_abi/guest_abi.h"\nint VI_HLE_NativeRateFactor();')
             source=replace_once(source,
